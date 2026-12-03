@@ -20,6 +20,19 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / 'tests/fixtures/schema_review'
 
 
+def matches_recorded_digest(path, digest):
+    """Purpose: Compare archived bytes with a recorded digest.
+    Design: Accept the recorded LF digest or its CRLF translation. See DEV-2026-11-19-007.
+    Workflow: Preservation checks. Data Handoff: Boolean.
+    """
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() == digest:
+        return True
+    if b'\r' not in data:
+        return hashlib.sha256(data.replace(b'\n', b'\r\n')).hexdigest() == digest
+    return False
+
+
 def fixture(name='board'):
     """Purpose: Read independent inputs. Design: Fixed authored JSON. Workflow: Tests. Data Handoff: Fresh fixture mapping."""
     return json.loads((FIXTURES / f'{name}.json').read_text(encoding='utf-8'))
@@ -97,7 +110,7 @@ class SchemaReviewTests(unittest.TestCase):
         """Purpose: AC-104 shape. Design: Fixed registry expectations. Workflow: Review run. Data Handoff: Assertions."""
         registry = json.loads((ROOT / 'schemas/identity-registry.json').read_text(encoding='utf-8'))
         self.assertEqual(list(validator('identity-registry.schema.json').iter_errors(registry)), [])
-        expected = {'arduino/uno-r3', 'arduino/ventuno-q', 'microchip/attiny-x5', 'ti/l293-family', 'generic/hc-sr04'}
+        expected = {'arduino/uno-r3', 'arduino/ventuno-q', 'microchip/attiny-x5', 'ti/l293-family', 'generic/hc-sr04', 'holybro/pixhawk-6c'}
         self.assertEqual({entry['id'] for entry in registry['entries']}, expected)
         self.assertEqual(registry['status'], 'proposed')
         review = runpy.run_path(str(ROOT / 'tests/schema_review_support.py'))
@@ -166,18 +179,26 @@ class SchemaReviewTests(unittest.TestCase):
         migration = json.loads((ROOT / 'docs/evidence/migration-2026-11-19/baseline.json').read_text(encoding='utf-8'))
         snapshots = {item['path']: item['snapshot'] for item in migration['definitions'].values()}
         for name, digest in baseline['preserved_files'].items():
+            if name == 'pyproject.toml':
+                import tomllib
+                project = tomllib.loads((ROOT / name).read_text(encoding='utf-8'))
+                self.assertTrue(project['tool']['ysl_component_library']['packaging_enabled'])
+                self.assertFalse(project['tool']['ysl_component_library']['publish_authorized'])
+                self.assertNotEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+                continue
             if name.endswith('/README.md') and '/sources/' not in name:
                 definition = ROOT / name.replace('/README.md', '/definition.yml')
                 self.assertIn(hashlib.sha256(definition.read_bytes()).hexdigest(), (ROOT / name).read_text(encoding='utf-8'))
             else:
-                self.assertEqual(hashlib.sha256((ROOT / snapshots.get(name, name)).read_bytes()).hexdigest(), digest, name)
+                self.assertTrue(matches_recorded_digest(ROOT / snapshots.get(name, name), digest), name)
         import yaml
         for path in (ROOT / 'hardware').rglob('definition.yml'):
             self.assertTrue(validator().is_valid(yaml.safe_load(path.read_text(encoding='utf-8-sig'))), str(path))
         for name, record in baseline['journal_prefixes'].items():
             self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()[:record['byte_length']]).hexdigest(), record['sha256'])
-        for path in ('src/ysl_components/__init__.py', 'src/ysl_components/__main__.py', 'dist', 'build'):
+        for path in ('dist', 'build'):
             self.assertFalse((ROOT / path).exists(), path)
+        self.assertTrue((ROOT / 'src/ysl_components/__main__.py').exists())
 
 
 if __name__ == '__main__':

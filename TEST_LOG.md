@@ -960,3 +960,1001 @@ Retest of TEST-2026-11-19-008, TEST-2026-11-19-009 and TEST-2026-11-19-010. Reta
 #### Disposition
 
 P2 is ready for G2 review. Do not infer G2 acceptance or G4 packaging approval from this local PASS; stop before P3 query/CLI implementation.
+
+---
+
+---
+
+### TEST-2026-11-19-012 — P3 module compilation
+
+**Date:** 2026-11-19  
+**Time:** 14:46 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T0  
+**Result:** PASS
+
+#### Scope
+
+Static compilation of the new development package modules.
+
+#### Files Under Validation
+
+- src/ysl_components/__init__.py
+- src/ysl_components/__main__.py
+- src/ysl_components/loader.py
+- src/ysl_components/query.py
+- src/ysl_components/cli.py
+
+#### Objective
+
+Verify that the new modules compile under the local interpreter.
+
+#### Preconditions
+
+Linux, Python 3.12.3. No package installation.
+
+#### Procedure
+
+Run `python3 -B -m py_compile` on the five modules listed above.
+
+#### Expected Result
+
+The compiler exits 0 and reports no syntax error.
+
+#### Actual Result
+
+Compilation completed with exit 0. Bytecode created during the compile was deleted and is not part of the change.
+
+#### Evidence
+
+- `python3 -B -m py_compile src/ysl_components/__init__.py src/ysl_components/__main__.py src/ysl_components/loader.py src/ysl_components/query.py src/ysl_components/cli.py`
+
+#### Failures / Observations
+
+Compilation does not exercise query behavior.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-006.
+
+#### Related Tests
+
+Runtime coverage is TEST-2026-11-19-013 and TEST-2026-11-19-014.
+
+#### Disposition
+
+Static compilation is complete. Runtime results are recorded separately.
+
+---
+
+---
+
+### TEST-2026-11-19-013 — P3 query contract cases AC-301 through AC-308
+
+**Date:** 2026-11-19  
+**Time:** 14:48 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T2  
+**Result:** PASS
+
+#### Scope
+
+Subprocess behavior of `python -m ysl_components` for validation, list, search, show, pin, pins, interface, and export.
+
+#### Files Under Validation
+
+- src/ysl_components/cli.py
+- src/ysl_components/loader.py
+- src/ysl_components/query.py
+- tests/test_query_contract.py
+- The five migrated hardware definitions
+- tests/fixtures/schema_review/board.json
+- tests/fixtures/schema_review/module.json
+
+#### Objective
+
+Observe the frozen exit codes, JSON envelope, diagnostic codes, and read-only query results for AC-301 through AC-308 on Linux.
+
+#### Preconditions
+
+Linux 6.12.113+, Python 3.12.3, PyYAML 6.0.1, jsonschema 4.23.0, referencing 0.30.2. `PYTHONPATH=src` is supplied by the test. No wheel, editable install, or installed command. Windows was not available. Results are self-evaluated.
+
+#### Procedure
+
+Run `python3 -B -m unittest tests.test_query_contract -v`, and then the same eight methods as part of `python3 -B -m unittest discover -s tests -v`. The cases call the module as a subprocess. They do not import query helpers. Networked sockets are blocked for the AC-307 subprocess. Catalog file hashes are compared before and after read-only commands.
+
+#### Expected Result
+
+Eight methods pass. Valid catalogs exit 0. Invalid data exits 2 and still lists every definition file. Unsupported schema version exits 5. Missing selectors exit 3. Uno pin alias D18 exits 4 with candidates A4 and SDA and no selected pin. Stdout parses as one JSON document. Success writes no stderr. Export round-trips the synthetic board, refuses an existing file without `--force`, and refuses a path inside the catalog. A stale or invalid `catalog-index.json` exits 2 and does not return component entries. VENTUNO D5 maps to PB5, Uno D5 maps to PD5, Bluetooth claims stay 5.3 and 5.1 with no selected value, and verification stays `not_verified`.
+
+#### Actual Result
+
+All eight methods passed inside the final 30-test run. The behaviors listed above were observed, including identical repeated VENTUNO show output, L293D continuous current 0.6 with integrated clamp diodes true, and L293 continuous current 1.0 with integrated clamp diodes false. An earlier local expectation that L293 pins used the exact capability token `pwm` was corrected to the stored tokens `pwm_input` and `pwm_output_conditional` before this pass; the product filter stayed exact.
+
+#### Evidence
+
+- `python3 -B -m unittest discover -s tests -v` — 30 tests, OK, about 44 seconds
+- Command shape: `PYTHONPATH=src python3 -B -m ysl_components --catalog <path> <operation>`
+
+#### Failures / Observations
+
+Linux only. Windows AC-307 was not executed; see TEST-2026-11-19-015. No independent reviewer ran these cases. The fault seam `YSL_COMPONENTS_FAULT=unexpected` is what produced exit 1. JSON Schema library sentences are not asserted. No definition or source file was modified by the queries.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-006.
+
+#### Related Tests
+
+TEST-2026-11-19-012, TEST-2026-11-19-014, TEST-2026-11-19-015.
+
+#### Disposition
+
+Linux query behavior matches the frozen contract in this self-evaluated run. G3 is not accepted by this record. Packaging remains unauthorized.
+
+---
+
+---
+
+### TEST-2026-11-19-014 — P3 regression of the existing local suite
+
+**Date:** 2026-11-19  
+**Time:** 14:48 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T3  
+**Result:** PASS
+
+#### Scope
+
+Milestone regression after the query module and the Linux newline comparison for preserved bytes.
+
+#### Files Under Validation
+
+- tests/test_query_contract.py
+- tests/test_migration.py
+- tests/test_schema_review.py
+- tests/test_repository_content.py
+- src/ysl_components/
+- pyproject.toml remained without a build backend
+
+#### Objective
+
+Run the existing unittest suite together with the new query cases and confirm packaging is still disabled.
+
+#### Preconditions
+
+Same Linux interpreter and libraries as TEST-2026-11-19-013. Journal prefixes and schema bytes were not rewritten. DEV-2026-11-19-007 allows a pure LF-to-CRLF digest match for the Windows baseline.
+
+#### Procedure
+
+Run `python3 -B -m unittest discover -s tests -v` from the repository root after the query modules and preservation comparison were in place.
+
+#### Expected Result
+
+30 tests, no failures, no errors, and no skips. `pyproject.toml` still has no project or build-system table.
+
+#### Actual Result
+
+Ran 30 tests in 44.051 seconds. OK. No failures, errors, or skips. The packaging guard still saw `packaging_enabled` false and no `dist` directory.
+
+#### Evidence
+
+- `python3 -B -m unittest discover -s tests -v`
+- Output ended with `Ran 30 tests in 44.051s` and `OK`
+
+#### Failures / Observations
+
+Self-evaluated on Linux. The preservation checks accept the recorded CRLF digest when the LF git blob differs only by newline translation, as decided in DEV-2026-11-19-007. That is not a new Windows execution. Generated pages were not regenerated.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-006, DEV-2026-11-19-007.
+
+#### Related Tests
+
+TEST-2026-11-19-011, TEST-2026-11-19-013, TEST-2026-11-19-015.
+
+#### Disposition
+
+The local Linux regression may be used as P3 evidence for G3. It does not close G3, authorize packaging, or establish bench verification.
+
+---
+
+---
+
+### TEST-2026-11-19-015 — Windows execution of AC-307
+
+**Date:** 2026-11-19  
+**Time:** 14:48 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T2  
+**Result:** NOT_EXECUTED
+
+#### Scope
+
+AC-307 on Windows: catalog paths, working directory, read-only hashes, and no network.
+
+#### Files Under Validation
+
+- src/ysl_components/cli.py
+
+#### Objective
+
+Record that the Windows half of AC-307 was not run.
+
+#### Preconditions
+
+This session had a Linux checkout only. No Windows runner was available.
+
+#### Procedure
+
+No Windows command was run.
+
+#### Expected Result
+
+The same query observations as the Linux AC-307 case, on Windows.
+
+#### Actual Result
+
+The procedure was not started. Linux coverage is TEST-2026-11-19-013. Windows is unverified.
+
+#### Evidence
+
+- `platform.platform()` during the Linux run: `Linux-6.12.113+-x86_64-with-glibc2.39`
+
+#### Failures / Observations
+
+Missing platform coverage is not a Linux pass.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-006.
+
+#### Related Tests
+
+TEST-2026-11-19-013.
+
+#### Disposition
+
+Leave Windows unverified for G3. Do not mark AC-307 fully covered.
+
+---
+
+---
+
+### TEST-2026-11-19-016 — P4 page contract before the generator adaptation
+
+**Date:** 2026-11-19  
+**Time:** 16:31 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T1  
+**Result:** FAIL
+
+#### Scope
+
+AC-401 through AC-405 and the AC-501 denial, against the generator as it stood after G3 and before the P4 adaptation.
+
+#### Files Under Validation
+
+- src/ysl_components/reference_pages.py
+- tests/test_page_contract.py
+- tests/page_checks.py
+
+#### Objective
+
+Observe whether the existing generator already satisfies the frozen page contract.
+
+#### Preconditions
+
+Linux 6.12.113+, Python 3.12.3, PyYAML 6.0.1. The page contract and tests existed. `src/ysl_components/packaging.py` did not. Generated pages were the P2 output.
+
+#### Procedure
+
+Run `python3 -B -m unittest tests.test_page_contract -v` from the repository root.
+
+#### Expected Result
+
+Seven methods pass: fact oracle, planted link/image/fact faults, manual-image inventory, two clean generations, escaped labels, manifest tamper detection, and six packaging denials with no distribution.
+
+#### Actual Result
+
+Ran 7 tests in 1.425 seconds. FAILED: 2 failures, 1 error. AC-402 manual images, AC-403 determinism, AC-404 escaping, and AC-405 manifest tamper passed. AC-401 and the clean half of AC-402 failed. The catalog did not contain the five stable IDs, the regeneration command, `Packaging is disabled`, the G3 record name, or `authored separately`. Component pages had no `**Verification limits:**` line and no `**Declared pin capabilities:**` line. The ATtiny and L293 pages had no `**Family selectors:**` line. The discriminating hardware literals already on the pages, including Uno `PD5`, VENTUNO `PB5`, the six conflict topics, L293/L293D currents and clamp diodes, and the HC-SR04 echo facts, were not in the failure list. AC-501 raised `FileNotFoundError` for `src/ysl_components/packaging.py`.
+
+#### Evidence
+
+- `python3 -B -m unittest tests.test_page_contract -v`
+- Summary: `Ran 7 tests in 1.425s` and `FAILED (failures=2, errors=1)`
+
+#### Failures / Observations
+
+The failure is the missing P4 adaptation, not a changed hardware fact. No distribution was created.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-009.
+
+#### Related Tests
+
+None.
+
+#### Disposition
+
+Do not treat the pages as the P4 candidate. Adapt the generator and add the denial module, then rerun. Packaging remains closed.
+
+---
+
+---
+
+### TEST-2026-11-19-017 — P4 module file validation
+
+**Date:** 2026-11-19  
+**Time:** 16:45 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T0  
+**Result:** PASS
+
+#### Scope
+
+Parse and compile the P4 implementation files.
+
+#### Files Under Validation
+
+- src/ysl_components/reference_pages.py
+- src/ysl_components/packaging.py
+- tests/page_checks.py
+- tests/test_page_contract.py
+- tests/collect_page_evidence.py
+
+#### Objective
+
+Verify that the adapted generator, denial module, checks, and evidence collector compile.
+
+#### Preconditions
+
+Python 3.12.3 on Linux. No package installation of this repository.
+
+#### Procedure
+
+Run `python3 -m py_compile` on the five files listed above.
+
+#### Expected Result
+
+The command exits 0 and writes no diagnostic.
+
+#### Actual Result
+
+The command exited 0 with no output.
+
+#### Evidence
+
+- `python3 -m py_compile src/ysl_components/reference_pages.py src/ysl_components/packaging.py tests/page_checks.py tests/test_page_contract.py tests/collect_page_evidence.py`
+
+#### Failures / Observations
+
+Compilation does not exercise page generation. Runtime coverage is TEST-2026-11-19-018 and TEST-2026-11-19-020.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-009.
+
+#### Related Tests
+
+TEST-2026-11-19-016.
+
+#### Disposition
+
+File validation passed. Runtime results are recorded separately.
+
+---
+
+---
+
+### TEST-2026-11-19-018 — Adapted pages, fact oracle, and packaging denial
+
+**Date:** 2026-11-19  
+**Time:** 16:36 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T1  
+**Result:** PASS
+
+#### Scope
+
+AC-401 through AC-405 and AC-501 after adapting `reference_pages.py` and adding `packaging.py`.
+
+#### Files Under Validation
+
+- src/ysl_components/reference_pages.py
+- src/ysl_components/packaging.py
+- tests/test_page_contract.py
+- tests/page_checks.py
+- docs/catalog.md
+- hardware/controllers/arduino/uno_r3/README.md
+- hardware/controllers/arduino/ventuno_q/README.md
+- hardware/controllers/microchip/attiny_x5/README.md
+- hardware/drivers/ti/l293_family/README.md
+- hardware/sensors/generic/hc_sr04/README.md
+
+#### Objective
+
+Generate the six pages from the migrated definitions and observe the frozen fact, link, determinism, escaping, manifest, and denial behavior.
+
+#### Preconditions
+
+Pages were regenerated with `python3 src/ysl_components/reference_pages.py`. Linux, Python 3.12.3, PyYAML 6.0.1. `pyproject.toml` had no build backend. `dist/` was absent.
+
+#### Procedure
+
+1. Regenerate the catalog and five component pages.
+2. Run `python3 -B -m unittest tests.test_page_contract -v`.
+
+#### Expected Result
+
+Seven methods pass. The fact oracle holds, planted faults are reported, 45 missing manual images stay out of the generated-asset count, two clean directories match, labels stay escaped, manifest tamper is detected, and every packaging request is denied without calling a builder.
+
+#### Actual Result
+
+Ran 7 tests in 3.671 seconds. OK. The regenerated catalog lists `arduino/uno-r3`, `arduino/ventuno-q`, `microchip/attiny-x5`, `ti/l293-family`, and `generic/hc-sr04`. VENTUNO records 6 source issues. No distribution was written.
+
+#### Evidence
+
+- `python3 src/ysl_components/reference_pages.py`
+- `python3 -B -m unittest tests.test_page_contract -v`
+- Summary: `Ran 7 tests in 3.671s` and `OK`
+
+#### Failures / Observations
+
+This run is self-evaluated. It does not include Windows or an independent reviewer. The same seven methods ran again inside TEST-2026-11-19-020.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-009.
+
+#### Related Tests
+
+TEST-2026-11-19-016.
+
+#### Disposition
+
+The adapted generator and denial module meet the frozen page contract in this Linux run. G4 is not approved. The full suite still had to be rerun.
+
+---
+
+---
+
+### TEST-2026-11-19-019 — Full suite before jsonschema was installed
+
+**Date:** 2026-11-19  
+**Time:** 16:40 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T3  
+**Result:** FAIL
+
+#### Scope
+
+First P4 regression of the existing suite plus the new page cases, through `tests/collect_page_evidence.py`.
+
+#### Files Under Validation
+
+- tests/
+- src/ysl_components/
+
+#### Objective
+
+Run the repository unittest suite in the evidence collector.
+
+#### Preconditions
+
+The page adaptation was in place. This Linux environment did not have the `jsonschema` distribution installed. PyYAML 6.0.1 was installed. The P3 journal names jsonschema 4.23.0 and referencing 0.30.2.
+
+#### Procedure
+
+Run `python3 -B tests/collect_page_evidence.py`. The collector starts `python3 -B -m unittest discover -s tests -v`.
+
+#### Expected Result
+
+The suite completes with no failures. Query cases import `jsonschema` inside the `python -m ysl_components` subprocess.
+
+#### Actual Result
+
+The unittest process exited 1. The captured summary was `Ran 31 tests in 10.265s` and `FAILED (failures=11, errors=8)`. The export case stderr contained `ModuleNotFoundError: No module named 'jsonschema'` from `src/ysl_components/loader.py`. The collector then stopped with `PackageNotFoundError: No package metadata was found for jsonschema` before it wrote the final manifest. That raw log was replaced by the later successful collector run.
+
+#### Evidence
+
+- `python3 -B tests/collect_page_evidence.py`
+- Subprocess traceback ending at `from jsonschema import Draft202012Validator, FormatChecker`
+
+#### Failures / Observations
+
+The failure is a missing test dependency in this environment, not a page-generation assertion. No wheel was built.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-009.
+
+#### Related Tests
+
+TEST-2026-11-19-013, TEST-2026-11-19-018.
+
+#### Disposition
+
+Install jsonschema 4.23.0 and referencing 0.30.2, matching the versions named by the P3 run, and rerun. Do not treat this failure as a hardware-fact change. The rerun is TEST-2026-11-19-020.
+
+---
+
+---
+
+### TEST-2026-11-19-020 — P4 evidence run and repository regression
+
+**Date:** 2026-11-19  
+**Time:** 16:44 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T3  
+**Result:** PASS
+
+#### Scope
+
+Milestone regression for P4: AC-401 through AC-405, the AC-501 denial, and the existing AC-101 through AC-308 cases, plus link, fact, determinism, tamper, and view capture.
+
+#### Files Under Validation
+
+- src/ysl_components/reference_pages.py
+- src/ysl_components/packaging.py
+- tests/collect_page_evidence.py
+- tests/test_page_contract.py
+- tests/test_query_contract.py
+- tests/test_migration.py
+- tests/test_schema_review.py
+- tests/test_repository_content.py
+- docs/catalog.md
+- hardware/**/README.md generated pages
+- docs/evidence/pages-2026-11-19/
+
+#### Objective
+
+Execute the full local suite and assemble the P4 evidence bundle without producing a distribution.
+
+#### Preconditions
+
+Linux 6.12.113+, Python 3.12.3, PyYAML 6.0.1, jsonschema 4.23.0, referencing 0.30.2. The last two were installed for this environment after TEST-2026-11-19-019. They are not project packaging. `pyproject.toml` remained a scaffold. Head at collection was `efbe756a74911bf1e9d468756b29c0ca8ba806ec` with the P4 edits uncommitted. Chrome was available for the PNG views. Results are self-evaluated.
+
+#### Procedure
+
+Run `python3 -B tests/collect_page_evidence.py` from the repository root. The collector runs `python3 -B -m unittest discover -s tests -v`, checks the fact oracle and links, inventories manual images, repeats generation, denies packaging, tampers with a temporary manifest, renders four views, and writes `docs/evidence/pages-2026-11-19/manifest.json`.
+
+#### Expected Result
+
+Unittest exit 0. Fact, generated-link, generated-image, and repository-navigation errors are empty. Two generations match the files on disk. Forty-five manual images are missing and none of those paths are present. Packaging denial matches all six reason codes, the builder is not called, and `dist/` does not exist. The tamper copy reports missing and changed. Each PNG view starts with the PNG signature. Manifest verification reports no problems.
+
+#### Actual Result
+
+The collector exited 0. Unittest reported `Ran 37 tests in 49.869s` and `OK`. Fact errors 0, link errors 0, navigation errors 0. Manual images missing 45, present 0. Determinism matched. Packaging denial was ok. Tamper demo was ok. Screenshot errors were empty. Manifest problems were 0. The catalog view shows the five IDs and 6 VENTUNO source issues. The VENTUNO pin view shows D5 mapped to PB5. The conflict view shows the six source conflicts, including Bluetooth 5.3 and 5.1 with no selected version. The ATtiny view shows ATtiny25, ATtiny45, ATtiny85 and the three V profiles. The HTML view of the catalog also prints the regeneration fence markers as text; the Markdown source keeps them as a fence.
+
+#### Evidence
+
+- `python3 -B tests/collect_page_evidence.py`
+- `docs/evidence/pages-2026-11-19/after.stdout.txt`
+- `docs/evidence/pages-2026-11-19/after.stderr.txt`
+- `docs/evidence/pages-2026-11-19/after.exit-code.txt`
+- `docs/evidence/pages-2026-11-19/checks.json`
+- `docs/evidence/pages-2026-11-19/views/catalog.png`
+- `docs/evidence/pages-2026-11-19/views/ventuno-d5-pins.png`
+- `docs/evidence/pages-2026-11-19/views/ventuno-conflicts.png`
+- `docs/evidence/pages-2026-11-19/views/attiny-family.png`
+
+#### Failures / Observations
+
+Linux only. Windows was not run. No independent reviewer ran this collector. The manifest is a local inventory, not a signature. G4 is not approved. The six VENTUNO discrepancies remain unresolved and verification remains `not_verified`.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-009.
+
+#### Related Tests
+
+TEST-2026-11-19-014, TEST-2026-11-19-016, TEST-2026-11-19-018, TEST-2026-11-19-019.
+
+#### Disposition
+
+The local Linux P4 candidate can be reviewed. It does not authorize packaging, close the Windows gap, or establish bench verification. A reviewer outside this workspace has not reproduced the bundle.
+
+---
+
+---
+
+### TEST-2026-11-19-021 — Windows page generation and AC-307
+
+**Date:** 2026-11-19  
+**Time:** 16:45 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T3  
+**Result:** NOT_EXECUTED
+
+#### Scope
+
+Windows execution of page generation and of AC-307 query behavior carried forward from G3.
+
+#### Files Under Validation
+
+- src/ysl_components/reference_pages.py
+- src/ysl_components/cli.py
+
+#### Objective
+
+Record that Windows was not run for the P4 candidate or for the still-open AC-307 gap.
+
+#### Preconditions
+
+This session had a Linux checkout only. No Windows runner was available.
+
+#### Procedure
+
+No Windows command was run.
+
+#### Expected Result
+
+The same page and query observations as the Linux run, on Windows.
+
+#### Actual Result
+
+The procedure was not started. Linux coverage is TEST-2026-11-19-020. Windows is unverified.
+
+#### Evidence
+
+- `platform.platform()` during the Linux evidence run: `Linux-6.12.113+-x86_64-with-glibc2.39`
+
+#### Failures / Observations
+
+Missing platform coverage remains an unresolved item. G3 approval did not include a Windows run.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-009.
+
+#### Related Tests
+
+TEST-2026-11-19-015, TEST-2026-11-19-020.
+
+#### Disposition
+
+Leave Windows unverified. Do not mark AC-307 or the page views as covered on Windows.
+
+---
+
+---
+
+### TEST-2026-11-19-022 — P5 packaging under the Ventuno Q G4 scope
+
+**Date:** 2026-11-19  
+**Time:** 17:03 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T3  
+**Result:** BLOCKED
+
+#### Scope
+
+P5 packaging for the G4 statement that authorizes `arduino/ventuno-q` only. AC-502 through AC-505.
+
+#### Files Under Validation
+
+- docs/planning/CLI_IMPLEMENTATION_PLAN.md
+- docs/planning/CLI_ACCEPTANCE_TESTS.md
+- docs/planning/CLI_PAGE_CONTRACT.md
+- docs/reviews/g4-approval-2026-11-19.md
+- pyproject.toml
+
+#### Objective
+
+Determine whether the frozen packaging contract can build a distribution for `arduino/ventuno-q` without also packaging the other four definitions.
+
+#### Preconditions
+
+Clean checkout of commit `bbf013354b3ac7d4fdc9be8b44090634b431b118`. The user statement is "authorized for the Ventuno Q." No broader packaging approval was received.
+
+#### Procedure
+
+1. Bind the statement to that commit and to `hardware/controllers/arduino/ventuno_q/definition.yml`.
+2. Compare the statement with P5, AC-502, AC-503, AC-401, the page-contract denial table, and the five-entry identity registry.
+3. Parse `pyproject.toml` and check for a build backend, a project table, `packaging_enabled`, and a `dist/` directory.
+4. Do not invoke a builder.
+
+#### Expected Result
+
+A contract path that packages the authorized definition alone would allow a wheel and sdist. A contract that packages the five-definition catalog would block that build.
+
+#### Actual Result
+
+The contract packages the five-definition catalog as one unit. AC-502 requires the installed command to serve that catalog and to include all approved schemas and data. AC-503 treats missing catalog data as a failure. No row defines a one-component distribution. The build was not started. `pyproject.toml` has only the tool table, `packaging_enabled` is false, and `dist/` is absent. The Ventuno Q definition digest is `db3c7fe1af1a69a61dae54787cf7f70b5222a9c066284c75e7f83e455d6826c2`.
+
+#### Evidence
+
+- Candidate commit `bbf013354b3ac7d4fdc9be8b44090634b431b118`, tree `4eb01ea1ec9bea7bf7d537da5495890f9e03f0f3`, clean before this record.
+- `python3` `tomllib` parse of `pyproject.toml`: keys `['tool']`, `packaging_enabled` false, no project table, no build backend, `dist/` absent.
+- `pyproject.toml` SHA-256 `5d5782d73c9c2ea0630b2090b7739ac30f055919032f5dba7d186e1f8fe6ec18`, unchanged from the candidate.
+
+#### Failures / Observations
+
+AC-502 through AC-505 were not executed. Windows remains not executed. No independent reviewer ran this inspection. The six VENTUNO discrepancies remain unresolved and verification remains `not_verified`. The existing unittest suite was not re-run.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-011.
+
+#### Related Tests
+
+TEST-2026-11-19-020, TEST-2026-11-19-021.
+
+#### Disposition
+
+Do not implement P5 on this statement. Do not publish. Packaging remains on the AC-501 denial path. A later human decision has to cover the catalog package, or revise the contract, before a wheel or sdist is built.
+
+---
+
+---
+
+### TEST-2026-11-19-023 — First installed-command launch
+
+**Date:** 2026-11-19  
+**Time:** 17:20 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T2  
+**Result:** FAIL
+
+#### Scope
+
+First wheel install of `ysl-components` 1.0.0a1 and the `list` command outside the repository.
+
+#### Files Under Validation
+
+- pyproject.toml
+- src/ysl_components/cli.py
+
+#### Objective
+
+The installed command starts and lists the packaged catalog.
+
+#### Preconditions
+
+Wheel built with hatchling `only-include` set to `ysl_components` and a source map. Virtual environment created outside the repository.
+
+#### Procedure
+
+1. Run `python3 -m unittest tests.test_packaging_contract -v`.
+2. The test builds the wheel, installs it, and runs `ysl-components list` from a temporary directory.
+
+#### Expected Result
+
+Exit 0 and the five catalog IDs.
+
+#### Actual Result
+
+The installed script exited 1. stderr was `ModuleNotFoundError: No module named 'ysl_components.cli'`. The wheel contained packaged data and metadata, and it did not contain the Python modules.
+
+#### Evidence
+
+- unittest `tests.test_packaging_contract.PackagingContractTests.test_ac502_installed_command_matches_approved_inputs`
+- Exit code 1. The assertion showed the traceback from `/tmp/.../venv/bin/ysl-components`.
+
+#### Failures / Observations
+
+The wheel file selection omitted `src/ysl_components`. Packaged definition bytes were not reached.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-012.
+
+#### Related Tests
+
+None.
+
+#### Disposition
+
+Block the installed-command claim. Correct the wheel package selection and retest. Do not publish.
+
+---
+
+---
+
+### TEST-2026-11-19-024 — Linux package install and catalog digest check
+
+**Date:** 2026-11-19  
+**Time:** 17:22 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T3  
+**Result:** PASS
+
+#### Scope
+
+P5 wheel and sdist for the five-definition catalog, then the installed `ysl-components` command away from the repository. AC-501 boundary, AC-502, AC-503, Linux AC-504, and the no-publish part of AC-505.
+
+#### Files Under Validation
+
+- pyproject.toml
+- src/ysl_components/packaging.py
+- src/ysl_components/cli.py
+- src/ysl_components/loader.py
+- hardware/controllers/arduino/uno_r3/definition.yml
+- hardware/controllers/arduino/ventuno_q/definition.yml
+- hardware/controllers/microchip/attiny_x5/definition.yml
+- hardware/drivers/ti/l293_family/definition.yml
+- hardware/sensors/generic/hc_sr04/definition.yml
+- schemas/common.schema.json
+- schemas/component.schema.json
+- schemas/hardware.schema.json
+- schemas/identity-registry.schema.json
+- schemas/provenance.schema.json
+- schemas/relations.schema.json
+- schemas/identity-registry.json
+
+#### Objective
+
+Confirm the installed command lists, shows, queries, and exports the approved catalog without the working tree, and that packaged bytes match the G4 digests.
+
+#### Preconditions
+
+Clean checkout continuing from `cursor/g4-ventuno-scope-5aea`. Python 3.12.3. Build tools hatchling 1.26.3 and build 1.2.2. The widened G4 statement is recorded. No upload credentials were used.
+
+#### Procedure
+
+1. Run `python3 -m unittest discover -s tests -v`.
+2. Build a wheel and sdist outside the repository, install the wheel in a new virtual environment, and run `list`, `show`, `pin`, and `export` from a directory that is not the repository.
+3. Repeat `list` with socket connects blocked.
+4. Compare packaged definition and schema SHA-256 values with the literals in the packaging contract.
+5. Rebuild a wheel from the sdist and compare those digests again.
+
+#### Expected Result
+
+The suite passes. The installed commands exit 0. The five stable IDs are listed. VENTUNO D5 maps to PB5. Packaged digests match the approved inputs. The manual snapshot is absent. Nothing is uploaded.
+
+#### Actual Result
+
+40 tests passed in 69.094 seconds, including the packaging methods. A separate install wrote the transcripts below. `list`, `show`, `pin`, `export`, and the socket-blocked `list` each exited 0. Listed IDs were `arduino/uno-r3`, `arduino/ventuno-q`, `generic/hc-sr04`, `microchip/attiny-x5`, and `ti/l293-family`. The pin result mapped D5 to PB5. `checks.json` records the packaged digests. `user_manual.md` was not in the wheel. `dist/` and `build/` were not left in the repository. No upload command was run.
+
+#### Evidence
+
+- `python3 -m unittest discover -s tests -v` on Linux-6.12.113+-x86_64-with-glibc2.39, Python 3.12.3. Result: Ran 40 tests, OK.
+- docs/evidence/packaging-2026-11-19/list.stdout.txt
+- docs/evidence/packaging-2026-11-19/show.stdout.txt
+- docs/evidence/packaging-2026-11-19/pin.stdout.txt
+- docs/evidence/packaging-2026-11-19/export.stdout.txt
+- docs/evidence/packaging-2026-11-19/offline-list.stdout.txt
+- docs/evidence/packaging-2026-11-19/checks.json
+- Installed distribution: `ysl-components` 1.0.0a1. Wheel name: `ysl_components-1.0.0a1-py3-none-any.whl`.
+
+#### Failures / Observations
+
+Windows was not run. No independent reviewer ran the install. Generated pages still say packaging is disabled. The six VENTUNO discrepancies remain unresolved and verification remains `not_verified`.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-012.
+
+#### Related Tests
+
+TEST-2026-11-19-020, TEST-2026-11-19-022, TEST-2026-11-19-023.
+
+#### Disposition
+
+The Linux package can be reviewed at G5. Do not publish. Do not treat this result as Windows coverage, bench verification, or an independent evaluation.
+
+---
+
+---
+
+### TEST-2026-11-19-025 — Windows installed-command coverage
+
+**Date:** 2026-11-19  
+**Time:** 17:22 America/New_York  
+**Tester:** Cursor cloud agent  
+**Level:** T3  
+**Result:** NOT_EXECUTED
+
+#### Scope
+
+Windows half of AC-504 for the installed `ysl-components` command.
+
+#### Files Under Validation
+
+- pyproject.toml
+- src/ysl_components/cli.py
+
+#### Objective
+
+Record that the wheel was not installed or run on Windows.
+
+#### Preconditions
+
+This session had a Linux checkout only. No Windows runner was available.
+
+#### Procedure
+
+No Windows command was run.
+
+#### Expected Result
+
+The same installed-command observations as TEST-2026-11-19-023, on Windows.
+
+#### Actual Result
+
+The procedure was not started. Linux coverage is TEST-2026-11-19-024. Windows is unverified.
+
+#### Evidence
+
+- `platform.platform()` during the Linux run: `Linux-6.12.113+-x86_64-with-glibc2.39`
+
+#### Failures / Observations
+
+Missing platform coverage remains an unresolved item.
+
+#### Related DEVNOTES
+
+DEV-2026-11-19-012.
+
+#### Related Tests
+
+TEST-2026-11-19-021, TEST-2026-11-19-024.
+
+#### Disposition
+
+Leave Windows unverified. Do not mark AC-504 as covered on Windows.
+
+---
+
+---
+
+
+### TEST-2026-12-03-001 — Pixhawk representation parity
+
+**Date:** 2026-12-03  
+**Tester:** ChatGPT  
+**Level:** T0  
+**Result:** PASS
+
+#### Scope
+
+Approved YAML and JSON representation.
+
+#### Files Under Validation
+
+Pixhawk 6C definition.yml and definition.json.
+
+#### Objective
+
+Check serialization parity and base connector references.
+
+#### Preconditions
+
+Approved sourced YAML available locally.
+
+#### Procedure
+
+Load with PyYAML, serialize JSON, reload JSON, compare parsed objects and check connector references.
+
+#### Expected Result
+
+Equal objects and resolved base connector references.
+
+#### Actual Result
+
+Passed locally. Full repository validation was not executed; direct git network access was unavailable.
+
+#### Evidence
+
+YAML Git blob `7e4322a56310b04ecaa0384f39673f91c5e89ccf`; JSON Git blob `876c14c8f309e3b982f4651d434e289f8edb833c`.
+
+#### Failures / Observations
+
+No physical test; full regression pending.
+
+#### Related DEVNOTES
+
+DEV-2026-12-03-001.
+
+#### Related Tests
+
+None.
+
+#### Disposition
+
+Review branch only; no package or release authorization.
+
+---

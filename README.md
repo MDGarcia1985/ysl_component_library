@@ -16,6 +16,7 @@ logic, and project-specific wiring assignments are outside the current scope.
 | Controllers | [ATtiny x5](hardware/controllers/microchip/attiny_x5/definition.yml) | ATtiny25/45/85 family, pin mapping, power pins, interfaces, reset constraints, and V profiles |
 | Controllers | [Arduino Uno R3](hardware/controllers/arduino/uno_r3/definition.yml) | Board pin names, MCU signal mappings, aliases, special pins, and ICSP interface |
 | Controllers | [Arduino VENTUNO Q](hardware/controllers/arduino/ventuno_q/definition.yml) | Dual-processor board, UNO and expansion pin mappings, interfaces, power limits, and source discrepancies |
+| Controllers | [Pixhawk 6C](hardware/controllers/holybro/pixhawk_6c/definition.yml) | Dual processors, 113 pin records, 19 connectors, sensor and pinout revisions; [JSON](hardware/controllers/holybro/pixhawk_6c/definition.json) |
 | Drivers | [TI L293 / L293D](hardware/drivers/ti/l293_family/definition.yml) | Shared PDIP-16 pinout, variant ratings, H-bridge interfaces, logic states, and constraints |
 | Sensors | [HC-SR04](hardware/sensors/generic/hc_sr04/definition.yml) | Trigger/echo interface, pinout, electrical and timing characteristics, ranging, and dimensions |
 
@@ -32,7 +33,7 @@ README.md
 CONTRIBUTING.md
 DEVNOTES.md
 TEST_LOG.md
-pyproject.toml                 Inactive tooling scaffold; packaging disabled
+pyproject.toml                 Package metadata for ysl-components 1.0.0a1; upload not authorized
 hardware/
   controllers/
     arduino/
@@ -50,8 +51,9 @@ hardware/
   sensors/generic/hc_sr04/README.md
   actuators/                  Reserved; no definitions yet
 schemas/                      Approved schema/ID snapshot and adoption guide
-src/ysl_components/reference_pages.py
+src/ysl_components/           Development package: loader, queries, and python -m entry
 tests/test_repository_content.py
+tests/test_query_contract.py  Local AC-301–AC-308 cases
 docs/
   catalog.md                  Generated browsing index
   standards/                  Annotation, decision, and verification standards
@@ -75,10 +77,20 @@ to record reviews against an exact candidate and evidence bundle.
 
 The user-authorized layout preparation and source enrichment have been completed.
 The user [approved the schemas and IDs](docs/reviews/schema-approval-2026-11-19.md).
-All five definitions now use that contract. The [P2 migration evidence](docs/evidence/migration-2026-11-19/README.md)
+The original five definitions use that contract; Pixhawk 6C is the sixth catalog candidate. The [P2 migration evidence](docs/evidence/migration-2026-11-19/README.md)
 includes original bytes, a complete field map, source checks, and corruption tests.
-Migration is ready for G2 review. Query CLI and packaging remain unimplemented;
-`pyproject.toml` still has no build backend or project entry point.
+The user approved G2 for that draft; the cross-reference is
+[g2-approval-2026-11-19.md](docs/reviews/g2-approval-2026-11-19.md). Local catalog
+queries run as `PYTHONPATH=src python -m ysl_components --catalog . <operation>`
+under the [query contract](docs/planning/CLI_QUERY_CONTRACT.md). The user approved
+G3 for that query draft; the cross-reference is
+[g3-approval-2026-11-19.md](docs/reviews/g3-approval-2026-11-19.md). Windows query
+coverage was not run. Generated pages follow the
+[page contract](docs/planning/CLI_PAGE_CONTRACT.md). The user authorized G4
+packaging for the five-definition catalog; the cross-reference is
+[g4-catalog-approval-2026-11-19.md](docs/reviews/g4-catalog-approval-2026-11-19.md).
+The installed command is `ysl-components` at version `1.0.0a1`. Publishing is
+not authorized. G5 has not accepted the installed package.
 
 The schema set includes six modular schemas and synthetic board/family/module
 examples. Historical [schema review evidence](docs/evidence/schema-review-2026-11-19/README.md)
@@ -99,13 +111,14 @@ available in the migration evidence snapshots.
 With Python 3.11 or newer and PyYAML available, run from the repository root:
 
 ```shell
-python src/ysl_components/reference_pages.py
+python tools/refresh_catalog.py
+python tools/refresh_catalog.py --check
 python -m unittest discover -s tests -v
 ```
 
 The full test command also runs schema-review tests, which require jsonschema and
 referencing in addition to PyYAML. No project package installation is required.
-The generator writes the five component READMEs and `docs/catalog.md` from YAML.
+The refresh tool generates JSON mirrors and the catalog index from YAML. It also writes the component READMEs and `docs/catalog.md` from YAML.
 Edit hardware facts in `definition.yml`, then regenerate; do not edit generated
 pages directly. These local preparation tests are self-evaluated checks, separate
 from the future reviewer-controlled CLI acceptance suite.

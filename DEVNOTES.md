@@ -477,3 +477,557 @@ query behavior, and later human G4 packaging approval remain separate decisions.
 ---
 
 ---
+
+### DEV-2026-11-19-006 — Record G2 approval and freeze the P3 query contract
+
+**Date:** 2026-11-19  
+**Time:** 14:40 America/New_York  
+**Engineer:** Cursor cloud agent  
+**Status:** ACCEPTED  
+**Type:** DECISION
+
+#### Problem
+
+P3 cannot start until G2 is decided. The user approved the current P2 draft.
+The approval has to be recorded as a human decision, and the query invocation,
+filters, JSON envelope, and exit codes have to be frozen before the module is
+treated as the contract.
+
+#### Context and Constraints
+
+The user statement is exactly: "G2 is approved". It names no other reviewer.
+The approved draft is commit `5442a1a62359bfb34b04b29e4d277d2ecbd7f820`: five
+migrated definitions, the field map, six unresolved VENTUNO discrepancies, and
+the AC-205 corruption detections. An agent-written review file is only a
+cross-reference. The statement does not approve packaging, publication, page
+acceptance, or copying definitions into embedded projects. Exit codes 0–5 were
+proposed and are now an implementation contract. Development invocation remains
+`python -m ysl_components` with an explicit catalog path.
+
+#### Solutions Considered
+
+- Treat the P2 evidence README as approval because its checks passed.
+- Invent a named reviewer or mark the gate template as signed.
+- Record the user's sentence against the draft digests, freeze revision 1 of the
+  query contract, and implement only the local loader and read-only operations.
+
+#### Trade-offs
+
+A repository copy can be edited by the same agent that implements the queries, so
+it cannot prove an independent review. Citing the chat statement keeps the
+decision attached to the user without pretending the file is the approval.
+Freezing rejection of a stale index, rather than a silent rebuild, makes AC-308
+observable and keeps queries read-only. Exit 1 has no portable catalog input, so
+the contract exposes one fault seam instead of leaving that code untested.
+
+#### Final Outcome
+
+G2 is approved for the identified P2 draft. The six VENTUNO discrepancies stay
+unresolved and verification stays `not_verified`. P3 may implement catalog
+loading, validation, and the operations `list`, `search`, `show`, `pin`, `pins`,
+`interface`, `export`, and `validate`. Stdout is the JSON envelope. Diagnostics
+go to stderr. Exit codes are 0 success, 1 unexpected failure, 2 invalid
+usage or data, 3 not found, 4 ambiguous pin alias, and 5 unsupported schema.
+No wheel, installed command, page regeneration, or embedded-project inclusion
+is part of this decision.
+
+#### Implementation Impact
+
+- `docs/reviews/g2-approval-2026-11-19.md`: cross-reference of the user statement.
+- `docs/planning/CLI_QUERY_CONTRACT.md`: frozen revision 1.
+- `src/ysl_components/`: loader, query operations, and `python -m` entry.
+- `tests/test_query_contract.py`: executable AC-301–AC-308 cases.
+- Planning status text that still said G2 was pending.
+
+#### Verification Required
+
+T0 compile and import the new modules. T1 run each operation through a
+subprocess against fixed catalogs, including invalid, missing, ambiguous,
+unsupported-schema, export, read-only, and stale-index cases. T2 confirm the
+module reads the real five-definition catalog without writing it. T3 rerun the
+existing repository suite and record the pre-existing Linux baseline mismatch
+separately. Do not predict a pass. Windows remains unexecuted.
+
+#### Related Records
+
+- DEVNOTES: DEV-2026-11-19-005, DEV-2026-11-19-007
+- Tests: Pending
+- Source: `docs/reviews/g2-approval-2026-11-19.md`;
+  `docs/planning/CLI_QUERY_CONTRACT.md`
+
+#### Next Steps
+
+Implement the frozen contract and record the executed results. G3 is still open.
+Packaging remains unauthorized.
+
+#### Deferred Decisions
+
+Independent evaluator infrastructure, Windows execution, G3 acceptance, P4 page
+generation, and G4 packaging approval remain separate. JSON Schema library
+message text is not frozen.
+
+---
+
+---
+
+### DEV-2026-11-19-007 — Accept the Linux line-ending gap in the Windows byte baseline
+
+**Date:** 2026-11-19  
+**Time:** 14:42 America/New_York  
+**Engineer:** Cursor cloud agent  
+**Status:** ACCEPTED  
+**Type:** DECISION
+
+#### Problem
+
+On this Linux checkout, several preservation tests fail before any P3 edit.
+Their recorded SHA-256 values match the CRLF translation of the current LF git
+blobs, not the LF bytes. The git objects are LF. The P2 journal says the
+baseline was captured on Windows.
+
+#### Context and Constraints
+
+Files that already match as LF stay exact. Files that differ only by a newline
+translation match after LF is rewritten to CRLF. A content change matches
+neither digest. Schema, manual, and standards bytes are not to be rewritten to
+chase the Windows hash. Journal prefix checks stay exact. G2 approved the
+current draft, which is the LF commit, not a CRLF working tree.
+
+#### Solutions Considered
+
+- Convert the git blobs to CRLF so the recorded hashes match.
+- Leave the suite red and block P3.
+- Compare each preserved file with its recorded digest or, when the file has no
+  CR, with the digest of its CRLF translation. Keep content changes failing.
+
+#### Trade-offs
+
+Accepting the newline translation lets Linux run the preservation tests without
+hiding a changed character. It does not recreate the Windows capture and does
+not prove those files were reviewed again. Rewriting bytes would change the
+draft the user approved. Leaving the tests red would make every later run look
+like a new P3 failure.
+
+#### Final Outcome
+
+Accept this limit for Linux execution. Preservation checks may treat a pure
+LF-to-CRLF translation as the recorded Windows digest. They still reject any
+other byte difference. Do not modify schema, source-manual, standards, or
+snapshot bytes for this reason. The P2 guard that forbade `python -m`
+modules is retired because G2 now authorizes that entry point; packaging files
+remain forbidden. Owner of a future Windows rehash: the G3 reviewer. Until
+then, AC-206 byte identity is established on Linux only up to newline
+translation.
+
+#### Implementation Impact
+
+- `tests/test_migration.py`
+- `tests/test_schema_review.py`
+- `tests/test_repository_content.py`
+
+#### Verification Required
+
+T0 rerun the three preservation tests on Linux and confirm content-identical
+files pass while the assertion still computes both digests. No Windows run is
+claimed. This decision does not by itself pass P3 query tests.
+
+#### Related Records
+
+- DEVNOTES: DEV-2026-11-19-005, DEV-2026-11-19-006
+- Tests: Pending
+- Source: `docs/evidence/migration-2026-11-19/baseline.json`
+
+#### Next Steps
+
+Keep the newline comparison local to those preservation tests. Do not use it as
+a reason to change hardware facts.
+
+#### Deferred Decisions
+
+A reviewer-owned Windows rehash of the baseline. Not required to implement P3.
+
+---
+
+---
+
+### DEV-2026-11-19-008 — P3 query module is implemented on Linux only
+
+**Date:** 2026-11-19  
+**Time:** 14:49 America/New_York  
+**Engineer:** Cursor cloud agent  
+**Status:** IMPLEMENTED  
+**Type:** DECISION
+
+#### Problem
+
+DEV-2026-11-19-006 authorized the query module. The implementation now exists, and the verification outcome needs its own record. G3 is still open.
+
+#### Context and Constraints
+
+The module follows query contract revision 1. It is started with `python -m ysl_components` and an explicit catalog path. Stdout is the JSON envelope. Diagnostics go to stderr. Queries do not modify the catalog. A stale index is rejected rather than rebuilt. Packaging files were not added. The run is self-evaluated on Linux. Windows was not executed.
+
+#### Solutions Considered
+
+- Wait for a Windows run before recording any implementation result.
+- Record the Linux execution and leave Windows as not executed.
+
+#### Trade-offs
+
+Recording the Linux result makes the evidence findable. Calling the phase accepted on one platform would hide the missing Windows run required by AC-307. The implementation status does not close G3.
+
+#### Final Outcome
+
+The loader and the eight operations are implemented. Linux unittest coverage passed, including AC-301 through AC-308 and the previous local suite. Windows AC-307 is not executed. G3, page generation, packaging, and publication remain unauthorized. The six VENTUNO discrepancies stay unresolved.
+
+#### Implementation Impact
+
+- src/ysl_components/__init__.py, __main__.py, loader.py, query.py, and cli.py
+- tests/test_query_contract.py
+- docs/planning/CLI_QUERY_CONTRACT.md
+
+#### Verification Required
+
+The Linux T0, T2, and T3 runs are recorded. No further product change is implied by this entry. A Windows run remains required before AC-307 can be called complete.
+
+#### Related Records
+
+- DEVNOTES: DEV-2026-11-19-006, DEV-2026-11-19-007
+- Tests: TEST-2026-11-19-012, TEST-2026-11-19-013, TEST-2026-11-19-014, TEST-2026-11-19-015
+- Source: src/ysl_components/cli.py; docs/planning/CLI_QUERY_CONTRACT.md
+
+#### Next Steps
+
+G3 review of the real loader, including reviewer-made catalogs. Do not package.
+
+#### Deferred Decisions
+
+Windows execution, G3 acceptance, P4 page generation, and G4 packaging approval.
+
+---
+
+---
+
+### DEV-2026-11-19-009 — Record G3 approval and freeze P4 page generation
+
+**Date:** 2026-11-19  
+**Time:** 16:20 America/New_York  
+**Engineer:** Cursor cloud agent  
+**Status:** ACCEPTED  
+**Type:** DECISION
+
+#### Problem
+
+P4 cannot start until G3 is decided. The user approved the current P3 draft.
+The approval has to be recorded as a human decision, and the page outputs, fact
+oracle, and packaging-denial reasons have to be frozen before the generator is
+treated as the P4 contract.
+
+#### Context and Constraints
+
+The user statement is exactly: "G3 is approved." It names no other reviewer.
+The approved draft is commit `efbe756a74911bf1e9d468756b29c0ca8ba806ec`, the
+merge of pull request 2. An agent-written review file is only a cross-reference.
+The statement does not approve packaging, publication, or copying definitions
+into embedded projects. Windows AC-307 was not executed. That gap stays
+disclosed under the approval. Query contract revision 1 stays as frozen.
+Page generation remains the existing script, not a new query operation.
+
+#### Solutions Considered
+
+- Treat the Linux query run as G3 approval because its tests passed.
+- Invent a named reviewer or mark the blank gate template as signed.
+- Record the user's sentence against the P3 digests, freeze page-contract
+  revision 1, and limit the next code change to generated pages plus a denial
+  that never builds a distribution.
+
+#### Trade-offs
+
+A repository copy can be edited by the same agent that generates the pages, so
+it cannot prove an independent review. Citing the chat statement keeps the
+decision attached to the user without pretending the file is the approval.
+Keeping page generation out of `python -m ysl_components` avoids a second query
+contract. A denial function with no success path makes AC-501 observable without
+opening packaging. Carrying the Windows gap forward is more accurate than
+treating the user's sentence as a Windows run.
+
+#### Final Outcome
+
+G3 is approved for the identified P3 draft. The six VENTUNO discrepancies stay
+unresolved and verification stays `not_verified`. P4 may adapt
+`src/ysl_components/reference_pages.py` to the migrated definitions, check links
+and the literal fact oracle, and assemble a self-evaluated evidence bundle.
+`request_package_build` may only classify denials. It must not call a builder
+or write a wheel, sdist, or `dist/` directory. G4 remains open.
+
+#### Implementation Impact
+
+- `docs/reviews/g3-approval-2026-11-19.md`: cross-reference of the user statement.
+- `docs/planning/CLI_PAGE_CONTRACT.md`: frozen revision 1.
+- `tests/page_checks.py` and `tests/test_page_contract.py`: executable AC-401–AC-405 and AC-501 cases.
+- `src/ysl_components/reference_pages.py`: migrated-page adaptation.
+- `src/ysl_components/packaging.py`: denial only.
+- Planning status text that still says G3 is pending.
+
+#### Verification Required
+
+T0 parse the new modules. T1 generate the six pages and compare them with the
+fact oracle, including a second clean-directory run and a metacharacter label.
+T2 show that a removed link, broken fragment, missing image, and a VENTUNO D5
+signal changed to PD5 are detected, and that a manifest detects a missing or
+changed evidence file. Run each AC-501 request and confirm no distribution is
+written. T3 rerun the existing suite, including AC-301 through AC-308. Do not
+predict a pass. Windows remains unexecuted. Do not claim an independent reviewer.
+
+#### Related Records
+
+- DEVNOTES: DEV-2026-11-19-006, DEV-2026-11-19-008
+- Tests: Pending
+- Source: `docs/reviews/g3-approval-2026-11-19.md`;
+  `docs/planning/CLI_PAGE_CONTRACT.md`
+
+#### Next Steps
+
+Implement the frozen page contract and record the executed results. G4 is still
+open. Packaging remains unauthorized.
+
+#### Deferred Decisions
+
+Independent evaluator infrastructure, Windows execution, G4 packaging approval,
+and publication remain separate.
+
+---
+
+---
+
+### DEV-2026-11-19-010 — P4 pages are generated and packaging stays closed
+
+**Date:** 2026-11-19  
+**Time:** 16:46 America/New_York  
+**Engineer:** Cursor cloud agent  
+**Status:** IMPLEMENTED  
+**Type:** DECISION
+
+#### Problem
+
+DEV-2026-11-19-009 authorized P4. The generator and denial module now exist, and the verification outcome needs its own record. G4 is still open.
+
+#### Context and Constraints
+
+Page contract revision 1 is the behavior contract. Query contract revision 1 is unchanged. Page generation stays `python src/ysl_components/reference_pages.py` and is not a query operation. `request_package_build` has no success path. The run is self-evaluated on Linux. Windows was not executed. The first full-suite run failed because this environment had no `jsonschema` install; the passing rerun used jsonschema 4.23.0 and referencing 0.30.2, the versions named by the P3 record. Those installs are environment tools, not project packaging.
+
+#### Solutions Considered
+
+- Treat the passing page tests as G4 approval.
+- Add a build backend while refusing to publish.
+- Record the Linux evidence, keep the Windows gap, and leave packaging unimplemented.
+
+#### Trade-offs
+
+A local evidence bundle makes the candidate reviewable. Calling the phase accepted would hide the missing Windows run, the missing independent reviewer, and the open G4 decision. Filling in packaging would cross the gate the user left for later.
+
+#### Final Outcome
+
+The six generated pages follow the migrated definitions. The fact oracle, link checks, clean-directory match, label escaping, manifest tamper check, and AC-501 denials passed on Linux inside the 37-test run. Forty-five manual images remain missing and are inventoried as source limitations. The six VENTUNO discrepancies stay unresolved. Verification stays `not_verified`. No wheel, sdist, or `dist/` directory was produced. G4, publication, and copying definitions into an embedded project remain unauthorized.
+
+#### Implementation Impact
+
+- `src/ysl_components/reference_pages.py`
+- `src/ysl_components/packaging.py`
+- `tests/page_checks.py`, `tests/test_page_contract.py`, `tests/collect_page_evidence.py`
+- `docs/catalog.md` and the five component README pages
+- `docs/evidence/pages-2026-11-19/`
+- `docs/reviews/g3-approval-2026-11-19.md`
+- `docs/planning/CLI_PAGE_CONTRACT.md`
+
+#### Verification Required
+
+The Linux T0, T1, and T3 runs are recorded, including the pre-adaptation failure and the missing-jsonschema failure. No further product change is implied by this entry. A Windows run remains required before page views or AC-307 can be called complete on that platform.
+
+#### Related Records
+
+- DEVNOTES: DEV-2026-11-19-009
+- Tests: TEST-2026-11-19-016, TEST-2026-11-19-017, TEST-2026-11-19-018, TEST-2026-11-19-019, TEST-2026-11-19-020, TEST-2026-11-19-021
+- Source: `docs/planning/CLI_PAGE_CONTRACT.md`; `docs/evidence/pages-2026-11-19/README.md`
+
+#### Next Steps
+
+Human G4 review of this candidate and its evidence bundle. Do not package unless that review authorizes this exact candidate.
+
+#### Deferred Decisions
+
+Independent evaluator infrastructure, Windows execution, G4 packaging approval, and publication remain separate.
+
+---
+
+---
+
+### DEV-2026-11-19-011 — Record scoped G4 approval and stop before packaging
+
+**Date:** 2026-11-19  
+**Time:** 17:03 America/New_York  
+**Engineer:** Cursor cloud agent  
+**Status:** BLOCKED  
+**Type:** DECISION
+
+#### Problem
+
+The user authorized G4 packaging for the Ventuno Q only. The statement has to be recorded as a human decision, and P5 may start only if the packaging contract can ship that one definition without shipping the rest of the catalog.
+
+#### Context and Constraints
+
+The user statement is exactly: "authorized for the Ventuno Q." It names no other reviewer. The bound candidate is commit `bbf013354b3ac7d4fdc9be8b44090634b431b118`, the merge of pull request 3, with a clean tree when the statement was applied. The authorized identity is `arduino/ventuno-q`. The statement does not authorize the other four definitions or publication. An agent-written review file is only a cross-reference. The approval cannot be widened to make the contract fit.
+
+#### Solutions Considered
+
+- Package all five definitions because the candidate commit contains them.
+- Fill in `pyproject.toml` with only the Ventuno Q definition and call that the approved catalog.
+- Record the scoped approval and leave packaging closed, because neither package matches both the statement and the contract.
+
+#### Trade-offs
+
+The first option ships definitions the user did not authorize. The second option invents a one-component distribution the acceptance rows do not define, and it would omit catalog data AC-503 treats as part of the packaged catalog. Recording the block leaves the installable CLI unbuilt. That is the limit the statement and the contract together impose.
+
+#### Final Outcome
+
+G4 is approved for `arduino/ventuno-q` only, bound to commit `bbf013354b3ac7d4fdc9be8b44090634b431b118` and definition SHA-256 `db3c7fe1af1a69a61dae54787cf7f70b5222a9c066284c75e7f83e455d6826c2`. P5 does not start. The plan packages the five-definition catalog as one unit: P5 includes that catalog, AC-502 requires the installed command to serve it, and AC-503 fails missing catalog data. The page contract still denies an external G4 with `packaging_closed_until_external_g4`. No wheel, sdist, or installed command was produced. `pyproject.toml` stays the inactive scaffold. Publication and G5 remain unauthorized. The six VENTUNO discrepancies stay unresolved and verification stays `not_verified`.
+
+#### Implementation Impact
+
+- `docs/reviews/g4-approval-2026-11-19.md`: cross-reference of the user statement and the block.
+- Planning status text in `docs/planning/CLI_IMPLEMENTATION_PLAN.md`, `docs/planning/CLI_ACCEPTANCE_TESTS.md`, and `docs/planning/CLI_PAGE_CONTRACT.md`. The AC-502 through AC-505 rows and the denial table are unchanged.
+- `README.md` and `CONTRIBUTING.md`: current status points at the scoped decision.
+- `pyproject.toml`, `src/ysl_components/packaging.py`, schemas, and hardware definitions: unchanged.
+
+#### Verification Required
+
+Static inspection that the scaffold still has no project table, build backend, or `dist/` directory, and that the contract text still packages the whole catalog. Do not predict a packaging pass. AC-502 through AC-505 stay unexecuted. Do not claim an independent reviewer or a Windows run.
+
+#### Related Records
+
+- DEVNOTES: DEV-2026-11-19-002, DEV-2026-11-19-010
+- Tests: TEST-2026-11-19-022
+- Source: `docs/reviews/g4-approval-2026-11-19.md`;
+  `docs/planning/CLI_IMPLEMENTATION_PLAN.md`
+
+#### Next Steps
+
+None for packaging under this statement. A later human decision would have to cover the catalog package the contract defines, or revise that contract, before P5 can start. This entry does not request either choice.
+
+#### Deferred Decisions
+
+Publication, G5 review of an installed package, Windows execution, independent evaluation, and any contract revision that would define a one-component distribution remain separate.
+
+---
+
+---
+
+### DEV-2026-11-19-012 — Package the five-definition catalog without publishing
+
+**Date:** 2026-11-19  
+**Time:** 17:16 America/New_York  
+**Engineer:** Cursor cloud agent  
+**Status:** IMPLEMENTED  
+**Type:** DECISION
+
+#### Problem
+
+The user widened G4 from Ventuno Q alone to the whole catalog. The statement has to be recorded, and P5 has to package that catalog without uploading it.
+
+#### Context and Constraints
+
+The user statement is exactly: "go ahead and package all of them. It's only five and will be a good test." It names no other reviewer. The bound candidate remains commit `bbf013354b3ac7d4fdc9be8b44090634b431b118`. The five definition files and the schema files are unchanged from that commit. DEV-2026-11-19-011 stopped because a one-component package was not the contract. This statement removes that limit. It does not authorize publication or G5 acceptance.
+
+Supersedes: DEV-2026-11-19-011
+Reason: the user widened the G4 scope from one definition to the five-definition catalog.
+
+#### Solutions Considered
+
+- Package only Ventuno Q and treat the new sentence as informal.
+- Put every repository file, including the VENTUNO manual snapshot, into the distribution.
+- Package the five definitions and the schema files, keep `python -m` explicit, and give the installed command a default catalog. Leave the manual out.
+
+#### Trade-offs
+
+The manual snapshot would make provenance files travel with the package, but `LICENSE.md` says to confirm Arduino's terms before redistributing it. The definitions already cite their sources. Generated pages still say packaging is disabled. Rewriting them would change browsing content, so they stay as they are and the limitation stays visible. Version `1.0.0a1` marks a local candidate rather than a release. A default catalog on `python -m` would change the frozen query invocation, so only the console script grows that default.
+
+#### Final Outcome
+
+G4 now approves one package of the five definitions and the approved schemas, bound to the commit above. `ysl-components` version `1.0.0a1` installs from a wheel in a clean environment and serves that catalog without the working tree. An external G4 for any other digest stays denied. `publish_authorized` is false. No upload was performed. The first installed launch failed because the wheel omitted the Python modules (TEST-2026-11-19-023). After the package selection included `src/ysl_components`, the Linux checks passed (TEST-2026-11-19-024). Windows was not run.
+
+#### Implementation Impact
+
+- `docs/reviews/g4-catalog-approval-2026-11-19.md`: cross-reference of the widened statement.
+- `docs/planning/CLI_PACKAGING_CONTRACT.md`: installed command and approved digests.
+- `pyproject.toml`: build metadata, console script, and packaged data.
+- `src/ysl_components/packaging.py`, `cli.py`, and `loader.py`: approved-candidate gate, installed default catalog, and packaged schemas.
+- `docs/evidence/packaging-2026-11-19/`: Linux transcripts.
+- Definition and schema bytes: unchanged.
+
+#### Verification Required
+
+T0 parse the package metadata and the changed modules. T1 show that only the approved digest may call a builder. T2 install the wheel outside the repository and run list, show, pin, and export, including a socket-blocked list. T3 rerun the existing suite. Compare packaged digests with the approved inputs. Record Windows as not executed. Do not claim an independent reviewer or a published release.
+
+#### Related Records
+
+- DEVNOTES: DEV-2026-11-19-010, DEV-2026-11-19-011
+- Tests: TEST-2026-11-19-023, TEST-2026-11-19-024, TEST-2026-11-19-025
+- Source: `docs/reviews/g4-catalog-approval-2026-11-19.md`;
+  `docs/planning/CLI_PACKAGING_CONTRACT.md`; `pyproject.toml`
+
+#### Next Steps
+
+Human G5 review of the installed package. Do not upload unless a later statement authorizes publication.
+
+#### Deferred Decisions
+
+Publication, G5 acceptance, Windows execution, independent evaluation, redistribution of the VENTUNO manual snapshot, and whether generated pages should stop saying that packaging is disabled.
+
+---
+
+---
+
+### DEV-2026-12-03-001 — Pixhawk 6C catalog integration
+
+**Status:** Accepted
+
+#### Problem
+
+Add the approved Pixhawk 6C definition and supporting catalog files.
+
+#### Context and Constraints
+
+YAML remains authoritative; JSON is generated equivalently. Existing package-build authorization is limited to the original candidate.
+
+#### Solutions Considered
+
+Store YAML only or include the requested JSON mirror.
+
+#### Trade-offs
+
+JSON improves interoperability but requires parity checks.
+
+#### Final Outcome
+
+User approved complete catalog integration and requested a repository update.
+
+#### Implementation Impact
+
+Add definition, JSON, identity, documentation and regression coverage on a review branch.
+
+#### Verification Required
+
+Run schema, semantic, page and CLI regression checks before merge.
+
+#### Related Records
+
+`docs/reviews/pixhawk-6c-approval-2026-12-03.md`.
+
+#### Next Steps
+
+Complete regression and review branch before merge.
+
+#### Deferred Decisions
+
+New package authorization and publication.
+
+---

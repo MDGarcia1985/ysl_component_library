@@ -23,6 +23,19 @@ VENTUNO = ROOT / 'hardware/controllers/arduino/ventuno_q/definition.yml'
 MANUAL = 'hardware/controllers/arduino/ventuno_q/sources/user_manual.md'
 
 
+def matches_recorded_digest(path, digest):
+    """Purpose: Compare relocated bytes with the preparation digest.
+    Design: Accept the recorded LF digest or its CRLF translation. See DEV-2026-11-19-007.
+    Workflow: Layout preservation. Data Handoff: Boolean.
+    """
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() == digest:
+        return True
+    if b'\r' not in data:
+        return hashlib.sha256(data.replace(b'\n', b'\r\n')).hexdigest() == digest
+    return False
+
+
 def read_board():
     """Purpose: Load the candidate. Design: Read YAML only. Workflow: Tests. Data Handoff: Board mapping."""
     return yaml.safe_load(VENTUNO.read_text(encoding='utf-8'))
@@ -49,13 +62,13 @@ class RepositoryContentTests(unittest.TestCase):
 
     def test_layout_and_legacy_preservation(self):
         """Purpose: Detect missing moves/loss. Design: Frozen baseline. Workflow: Test run. Data Handoff: Assertions."""
-        self.assertEqual(len(list((ROOT / 'hardware').rglob('definition.yml'))), 5)
+        self.assertEqual(len(list((ROOT / 'hardware').rglob('definition.yml'))), 6)
         for record in BASELINE['files']:
             new = ROOT / record['new_path']
             self.assertTrue(new.is_file(), str(new))
             self.assertFalse((ROOT / record['old_path']).exists(), record['old_path'])
             if record['old_path'].endswith('_STANDARDS.md') or record['new_path'].endswith('user_manual.md') or (record['old_path'].endswith('.yml') and 'ventuno' not in record['old_path']):
-                self.assertEqual(hashlib.sha256((ROOT / SNAPSHOTS.get(record['new_path'], record['new_path'])).read_bytes()).hexdigest(), record['sha256'])
+                self.assertTrue(matches_recorded_digest(ROOT / SNAPSHOTS.get(record['new_path'], record['new_path']), record['sha256']))
         for path, original in BASELINE['definitions'].items():
             assert_preserved(self, original, yaml.safe_load((ROOT / SNAPSHOTS[path]).read_text(encoding='utf-8-sig')))
 
@@ -142,20 +155,27 @@ class RepositoryContentTests(unittest.TestCase):
         renderer = runpy.run_path(str(ROOT / 'src/ysl_components/reference_pages.py'))
         first = renderer['build_pages'](ROOT)
         self.assertEqual(first, renderer['build_pages'](ROOT))
-        self.assertEqual(len(first), 6)
+        self.assertEqual(len(first), 7)
         for relative, content in first.items():
             self.assertEqual((ROOT / relative).read_text(encoding='utf-8'), content, relative)
         page = first['hardware/controllers/arduino/ventuno_q/README.md']
         for fact in ('ATA6563', 'JOMEGA_100', 'PB5', '2.8', 'jhat_bluetooth_uart', 'display_output_mux', 'Bluetooth', 'can_pd0_pd1'):
             self.assertIn(fact, page)
 
-    def test_preparation_does_not_enable_packaging(self):
-        """Purpose: Respect the human gate. Design: Inspect scaffold only. Workflow: Test run. Data Handoff: Assertions."""
+    def test_packaging_metadata_matches_the_catalog_approval(self):
+        """Purpose: Keep the package declaration on the widened G4 scope.
+        Design: Metadata may exist. Schema bytes and publication stay closed.
+        Workflow: Test run. Data Handoff: Assertions.
+        """
         import tomllib
         project = tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))
-        self.assertNotIn('build-system', project)
-        self.assertNotIn('project', project)
-        self.assertFalse(project['tool']['ysl_component_library']['packaging_enabled'])
+        self.assertEqual(project['project']['name'], 'ysl-components')
+        self.assertEqual(project['project']['version'], '1.0.0a1')
+        self.assertEqual(project['project']['scripts']['ysl-components'], 'ysl_components.cli:installed_main')
+        tool = project['tool']['ysl_component_library']
+        self.assertTrue(tool['packaging_enabled'])
+        self.assertFalse(tool['publish_authorized'])
+        self.assertEqual(tool['approved_candidate'], 'bbf013354b3ac7d4fdc9be8b44090634b431b118')
         schema = json.loads((ROOT / 'schemas/component.schema.json').read_text(encoding='utf-8'))
         self.assertEqual(schema['x-ysl-review-status'], 'draft-not-approved')
         self.assertEqual(schema['properties']['schema_version']['const'], '1.0.0-draft.1')

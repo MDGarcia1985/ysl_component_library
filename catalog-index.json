@@ -1,0 +1,30 @@
+{
+  "algorithm": "sha256-definition-bytes-v1",
+  "definitions": [
+    {
+      "path": "hardware/controllers/arduino/uno_r3/definition.yml",
+      "sha256": "75d1a787a0bc25efe6ea6e8b0a28a13e99536c6faf3a5f4a5891aef3410bf424"
+    },
+    {
+      "path": "hardware/controllers/arduino/ventuno_q/definition.yml",
+      "sha256": "db3c7fe1af1a69a61dae54787cf7f70b5222a9c066284c75e7f83e455d6826c2"
+    },
+    {
+      "path": "hardware/controllers/holybro/pixhawk_6c/definition.yml",
+      "sha256": "d9d9e38bd2d2f51fa223d28180f2a88628065b410b13f93d2e2999b1e1d4e108"
+    },
+    {
+      "path": "hardware/controllers/microchip/attiny_x5/definition.yml",
+      "sha256": "ad4941e41c70630117326bc7bc72eb97260a83827acb7acab92a480eaba3a5e7"
+    },
+    {
+      "path": "hardware/drivers/ti/l293_family/definition.yml",
+      "sha256": "f06b44363eb83aede66911784cade72d2bf87dd2da7a9556cac2ad2a9d54dbaf"
+    },
+    {
+      "path": "hardware/sensors/generic/hc_sr04/definition.yml",
+      "sha256": "87df349469095a0b91948b5d6a126b147656ce3700520abc6e47c6f31ca576a6"
+    }
+  ],
+  "schema_version": "1.0.0-draft.1"
+}
