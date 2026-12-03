@@ -25,7 +25,11 @@ generated reference in the adjacent `README.md`. Use `generic` only as a namespa
 when the manufacturer is unspecified; do not infer a manufacturer from that label.
 Preserve existing definition keys and identifiers when correcting a definition.
 Add a root inventory entry when adding hardware, then regenerate reference pages
-and the catalog using `python src/ysl_components/reference_pages.py`.
+and the catalog using `python tools/refresh_catalog.py --component namespace/model`.
+New components include a generated `definition.json` mirror. YAML remains authoritative.
+The refresh tool updates existing mirrors, the catalog index, and reference pages;
+use `python tools/refresh_catalog.py --check` to detect stale derivatives.
+Source-catalog changes do not authorize a new package build or publication.
 
 Keep reference documents separate from definitions and preserve attribution.
 Include local assets referenced by new documentation, or use attributable source

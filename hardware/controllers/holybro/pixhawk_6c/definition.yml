@@ -1,0 +1,3685 @@
+schema_version: 1.0.0-draft.1
+id: holybro/pixhawk-6c
+name: Pixhawk 6C
+category: controllers
+kind: board
+manufacturer:
+  status: known
+  name: Holybro
+aliases:
+- holybro_pixhawk_6c
+provenance:
+  status: documented
+  source_refs:
+  - manufacturer_spec
+  - manufacturer_ports
+sources:
+  manufacturer_spec:
+    title: Pixhawk 6C Technical Specification
+    kind: manual
+    url: https://docs.holybro.com/autopilot/pixhawk-6c/technical-specification
+    author: Holybro
+    snapshot_date: '2026-12-03'
+  manufacturer_pinout:
+    title: Pixhawk 6C port illustration
+    kind: pinout
+    url: https://2367252986-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FLIgtGDAvVGkCKGOJb1bR%2Fuploads%2FJQ7Q5YFg1sjt65XCdtnt%2FPixhawk6C%20Pinout.png?alt=media&token=a09fe20b-c339-4458-b680-0ad4111fdac3
+  manufacturer_ports:
+    title: Pixhawk 6C Ports
+    kind: pinout
+    url: https://docs.holybro.com/autopilot/pixhawk-6c/pixhawk-6c-ports
+    author: Holybro
+    snapshot_date: '2026-12-03'
+verification:
+  status: not_verified
+  records: {}
+facts:
+  max_input_voltage:
+    status: documented
+    value:
+      dimension: voltage
+      unit: V
+      rating_kind: maximum
+      max: 6
+    source_refs:
+    - manufacturer_spec
+  usb_input_voltage:
+    status: documented
+    value:
+      dimension: voltage
+      unit: V
+      rating_kind: operating
+      min: 4.75
+      max: 5.25
+    source_refs:
+    - manufacturer_spec
+  servo_rail_voltage:
+    status: documented
+    value:
+      dimension: voltage
+      unit: V
+      rating_kind: operating
+      min: 0
+      max: 36
+    source_refs:
+    - manufacturer_spec
+  operating_temperature:
+    status: documented
+    value:
+      dimension: temperature
+      unit: degC
+      rating_kind: operating
+      min: -25
+      max: 85
+    source_refs:
+    - manufacturer_spec
+  length:
+    status: documented
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: nominal
+      value: 84.8
+    source_refs:
+    - manufacturer_spec
+  width:
+    status: documented
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: nominal
+      value: 44
+    source_refs:
+    - manufacturer_spec
+  height:
+    status: documented
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: nominal
+      value: 12.4
+    source_refs:
+    - manufacturer_spec
+  aluminum_case_mass:
+    status: unknown
+    notes: Source reports 59.3 g; mass dimension is not supported by this schema.
+  plastic_case_mass:
+    status: unknown
+    notes: Source reports 34.6 g; mass dimension is not supported by this schema.
+pins:
+  power1_1:
+    label: VDD5V_BRICK1 (in)
+    direction: power_input
+    location:
+      connector: power1
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power1_2:
+    label: VDD5V_BRICK1 (in)
+    direction: power_input
+    location:
+      connector: power1
+      position: 2
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power1_3:
+    label: CURRENT1
+    direction: input
+    location:
+      connector: power1
+      position: 3
+    capabilities:
+    - adc
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power1_4:
+    label: VOLTAGE1
+    direction: input
+    location:
+      connector: power1
+      position: 4
+    capabilities:
+    - adc
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power1_5:
+    label: GND
+    direction: power_return
+    location:
+      connector: power1
+      position: 5
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power1_6:
+    label: GND
+    direction: power_return
+    location:
+      connector: power1
+      position: 6
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power2_1:
+    label: VDD5V_BRICK1 (in)
+    direction: power_input
+    location:
+      connector: power2
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power2_2:
+    label: VDD5V_BRICK1 (in)
+    direction: power_input
+    location:
+      connector: power2
+      position: 2
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power2_3:
+    label: CURRENT1
+    direction: input
+    location:
+      connector: power2
+      position: 3
+    capabilities:
+    - adc
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power2_4:
+    label: VOLTAGE1
+    direction: input
+    location:
+      connector: power2
+      position: 4
+    capabilities:
+    - adc
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power2_5:
+    label: GND
+    direction: power_return
+    location:
+      connector: power2
+      position: 5
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power2_6:
+    label: GND
+    direction: power_return
+    location:
+      connector: power2
+      position: 6
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem1_1:
+    label: VCC
+    direction: power_output
+    location:
+      connector: telem1
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem1_2:
+    label: UART7_TX(out)
+    direction: output
+    location:
+      connector: telem1
+      position: 2
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem1_3:
+    label: UART7_RX(in)
+    direction: input
+    location:
+      connector: telem1
+      position: 3
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem1_4:
+    label: UART7_CTS(in)
+    direction: input
+    location:
+      connector: telem1
+      position: 4
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem1_5:
+    label: UART7_RTS(out)
+    direction: output
+    location:
+      connector: telem1
+      position: 5
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem1_6:
+    label: GND
+    direction: power_return
+    location:
+      connector: telem1
+      position: 6
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem2_1:
+    label: VCC
+    direction: power_output
+    location:
+      connector: telem2
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem2_2:
+    label: UART5_TX(out)
+    direction: output
+    location:
+      connector: telem2
+      position: 2
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem2_3:
+    label: UART5_RX(in)
+    direction: input
+    location:
+      connector: telem2
+      position: 3
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem2_4:
+    label: UART5_CTS(in)
+    direction: input
+    location:
+      connector: telem2
+      position: 4
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem2_5:
+    label: UART5_RTS(out)
+    direction: output
+    location:
+      connector: telem2
+      position: 5
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem2_6:
+    label: GND
+    direction: power_return
+    location:
+      connector: telem2
+      position: 6
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem3_1:
+    label: VCC
+    direction: power_output
+    location:
+      connector: telem3
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem3_2:
+    label: USART2_TX(out)
+    direction: output
+    location:
+      connector: telem3
+      position: 2
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem3_3:
+    label: USART2_RX(in)
+    direction: input
+    location:
+      connector: telem3
+      position: 3
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem3_4:
+    label: NOT CONNECTED
+    direction: not_connected
+    location:
+      connector: telem3
+      position: 4
+    capabilities: []
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem3_5:
+    label: NOT CONNECTED
+    direction: not_connected
+    location:
+      connector: telem3
+      position: 5
+    capabilities: []
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem3_6:
+    label: GND
+    direction: power_return
+    location:
+      connector: telem3
+      position: 6
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps1_1:
+    label: VCC
+    direction: power_output
+    location:
+      connector: gps1
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps1_2:
+    label: TX1(out)
+    direction: output
+    location:
+      connector: gps1
+      position: 2
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps1_3:
+    label: RX1(in)
+    direction: input
+    location:
+      connector: gps1
+      position: 3
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps1_4:
+    label: SCL1
+    direction: bidirectional
+    location:
+      connector: gps1
+      position: 4
+    capabilities:
+    - i2c
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps1_5:
+    label: SDA1
+    direction: bidirectional
+    location:
+      connector: gps1
+      position: 5
+    capabilities:
+    - i2c
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps1_6:
+    label: SAFETY_SWITCH
+    direction: input
+    location:
+      connector: gps1
+      position: 6
+    capabilities:
+    - gpio
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps1_7:
+    label: SAFETY_SWITCH_LED
+    direction: output
+    location:
+      connector: gps1
+      position: 7
+    capabilities:
+    - gpio
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps1_8:
+    label: IO_VDD_3V3
+    direction: power_output
+    location:
+      connector: gps1
+      position: 8
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps1_9:
+    label: BUZZER-
+    direction: unspecified
+    location:
+      connector: gps1
+      position: 9
+    capabilities:
+    - gpio
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: operating
+          min: 0
+          max: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps1_10:
+    label: GND
+    direction: power_return
+    location:
+      connector: gps1
+      position: 10
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps2_1:
+    label: VCC
+    direction: power_output
+    location:
+      connector: gps2
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps2_2:
+    label: UART8_TX(out)
+    direction: output
+    location:
+      connector: gps2
+      position: 2
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps2_3:
+    label: UART8_RX(in)
+    direction: input
+    location:
+      connector: gps2
+      position: 3
+    capabilities:
+    - uart
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps2_4:
+    label: I2C2_SCL
+    direction: bidirectional
+    location:
+      connector: gps2
+      position: 4
+    capabilities:
+    - i2c
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps2_5:
+    label: I2C2_SDA
+    direction: bidirectional
+    location:
+      connector: gps2
+      position: 5
+    capabilities:
+    - i2c
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps2_6:
+    label: GND
+    direction: power_return
+    location:
+      connector: gps2
+      position: 6
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  usb_1:
+    label: VBUS
+    direction: power_input
+    location:
+      connector: usb
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  usb_2:
+    label: DM
+    direction: bidirectional
+    location:
+      connector: usb
+      position: 2
+    capabilities:
+    - usb
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  usb_3:
+    label: DP
+    direction: bidirectional
+    location:
+      connector: usb
+      position: 3
+    capabilities:
+    - usb
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  usb_4:
+    label: GND
+    direction: power_return
+    location:
+      connector: usb
+      position: 4
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  i2c_1:
+    label: VCC
+    direction: power_output
+    location:
+      connector: i2c
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  i2c_2:
+    label: I2C2_SCL
+    direction: bidirectional
+    location:
+      connector: i2c
+      position: 2
+    capabilities:
+    - i2c
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  i2c_3:
+    label: I2C2_SDA
+    direction: bidirectional
+    location:
+      connector: i2c
+      position: 3
+    capabilities:
+    - i2c
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  i2c_4:
+    label: GND
+    direction: power_return
+    location:
+      connector: i2c
+      position: 4
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  can1_1:
+    label: VCC
+    direction: power_output
+    location:
+      connector: can1
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  can1_2:
+    label: CAN1_H
+    direction: bidirectional
+    location:
+      connector: can1
+      position: 2
+    capabilities:
+    - can_bus
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  can1_3:
+    label: CAN1_L
+    direction: bidirectional
+    location:
+      connector: can1
+      position: 3
+    capabilities:
+    - can_bus
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  can1_4:
+    label: GND
+    direction: power_return
+    location:
+      connector: can1
+      position: 4
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  can2_1:
+    label: VCC
+    direction: power_output
+    location:
+      connector: can2
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  can2_2:
+    label: CAN1_H
+    direction: bidirectional
+    location:
+      connector: can2
+      position: 2
+    capabilities:
+    - can_bus
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  can2_3:
+    label: CAN1_L
+    direction: bidirectional
+    location:
+      connector: can2
+      position: 3
+    capabilities:
+    - can_bus
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  can2_4:
+    label: GND
+    direction: power_return
+    location:
+      connector: can2
+      position: 4
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  dsm_1:
+    label: VDD_3V3_SPEKTRUM
+    direction: power_output
+    location:
+      connector: dsm
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  dsm_2:
+    label: GND
+    direction: power_return
+    location:
+      connector: dsm
+      position: 2
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  dsm_3:
+    label: DSM/SPEKTRUM IN
+    direction: input
+    location:
+      connector: dsm
+      position: 3
+    capabilities:
+    - rc
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  ppm_sbus_rc_1:
+    label: VDD_5V_PPM_SBUS
+    direction: power_output
+    location:
+      connector: ppm_sbus_rc
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  ppm_sbus_rc_2:
+    label: PPM&SBUS_IN
+    direction: input
+    location:
+      connector: ppm_sbus_rc
+      position: 2
+    capabilities:
+    - rc
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  ppm_sbus_rc_3:
+    label: RSSI_IN
+    direction: input
+    location:
+      connector: ppm_sbus_rc
+      position: 3
+    capabilities:
+    - rssi
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  ppm_sbus_rc_4:
+    label: NOT CONNECTED
+    direction: not_connected
+    location:
+      connector: ppm_sbus_rc
+      position: 4
+    capabilities: []
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  ppm_sbus_rc_5:
+    label: GND
+    direction: power_return
+    location:
+      connector: ppm_sbus_rc
+      position: 5
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  sbus_out_1:
+    label: NOT CONNECTED
+    direction: not_connected
+    location:
+      connector: sbus_out
+      position: 1
+    capabilities: []
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  sbus_out_2:
+    label: SBUS_OUT
+    direction: output
+    location:
+      connector: sbus_out
+      position: 2
+    capabilities:
+    - rc
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  sbus_out_3:
+    label: GND
+    direction: power_return
+    location:
+      connector: sbus_out
+      position: 3
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  fmu_pwm_1:
+    label: VDD_Servo
+    direction: unspecified
+    location:
+      connector: fmu_pwm
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: unknown
+        notes: Pin table leaves voltage blank; board servo rail rating is separate.
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_pwm_2:
+    label: FMU_CH1
+    direction: output
+    location:
+      connector: fmu_pwm
+      position: 2
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_pwm_3:
+    label: FMU_CH2
+    direction: output
+    location:
+      connector: fmu_pwm
+      position: 3
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_pwm_4:
+    label: FMU_CH3
+    direction: output
+    location:
+      connector: fmu_pwm
+      position: 4
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_pwm_5:
+    label: FMU_CH4
+    direction: output
+    location:
+      connector: fmu_pwm
+      position: 5
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_pwm_6:
+    label: FMU_CH5
+    direction: output
+    location:
+      connector: fmu_pwm
+      position: 6
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_pwm_7:
+    label: FMU_CH6
+    direction: output
+    location:
+      connector: fmu_pwm
+      position: 7
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_pwm_8:
+    label: FMU_CH7
+    direction: output
+    location:
+      connector: fmu_pwm
+      position: 8
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_pwm_9:
+    label: FMU_CH8
+    direction: output
+    location:
+      connector: fmu_pwm
+      position: 9
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_pwm_10:
+    label: GND
+    direction: power_return
+    location:
+      connector: fmu_pwm
+      position: 10
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  io_pwm_1:
+    label: VDD_Servo
+    direction: unspecified
+    location:
+      connector: io_pwm
+      position: 1
+    capabilities:
+    - power
+    facts:
+      voltage:
+        status: unknown
+        notes: Pin table leaves voltage blank; board servo rail rating is separate.
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_pwm_2:
+    label: IO_CH1
+    direction: output
+    location:
+      connector: io_pwm
+      position: 2
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_pwm_3:
+    label: IO_CH2
+    direction: output
+    location:
+      connector: io_pwm
+      position: 3
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_pwm_4:
+    label: IO_CH3
+    direction: output
+    location:
+      connector: io_pwm
+      position: 4
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_pwm_5:
+    label: IO_CH4
+    direction: output
+    location:
+      connector: io_pwm
+      position: 5
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_pwm_6:
+    label: IO_CH5
+    direction: output
+    location:
+      connector: io_pwm
+      position: 6
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_pwm_7:
+    label: IO_CH6
+    direction: output
+    location:
+      connector: io_pwm
+      position: 7
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_pwm_8:
+    label: IO_CH7
+    direction: output
+    location:
+      connector: io_pwm
+      position: 8
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_pwm_9:
+    label: IO_CH8
+    direction: output
+    location:
+      connector: io_pwm
+      position: 9
+    capabilities:
+    - pwm
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_pwm_10:
+    label: GND
+    direction: power_return
+    location:
+      connector: io_pwm
+      position: 10
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  fmu_debug_1:
+    label: FMU_VDD_3V3
+    direction: unspecified
+    location:
+      connector: fmu_debug
+      position: 1
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_debug_2:
+    label: FMU_USART3_TX
+    direction: output
+    location:
+      connector: fmu_debug
+      position: 2
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_debug_3:
+    label: FMU_USART3_RX
+    direction: input
+    location:
+      connector: fmu_debug
+      position: 3
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_debug_4:
+    label: FMU_SWD_IO
+    direction: bidirectional
+    location:
+      connector: fmu_debug
+      position: 4
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_debug_5:
+    label: FMU_SWD_CK
+    direction: input
+    location:
+      connector: fmu_debug
+      position: 5
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_debug_6:
+    label: SPI6_SCK_EXTERNAL1
+    direction: unspecified
+    location:
+      connector: fmu_debug
+      position: 6
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_debug_7:
+    label: NFC_GPIO
+    direction: unspecified
+    location:
+      connector: fmu_debug
+      position: 7
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_debug_8:
+    label: PH11
+    direction: unspecified
+    location:
+      connector: fmu_debug
+      position: 8
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_debug_9:
+    label: FMU_nRST
+    direction: input
+    location:
+      connector: fmu_debug
+      position: 9
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  fmu_debug_10:
+    label: GND
+    direction: power_return
+    location:
+      connector: fmu_debug
+      position: 10
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  io_debug_1:
+    label: IO_VDD_3V3
+    direction: unspecified
+    location:
+      connector: io_debug
+      position: 1
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_debug_2:
+    label: IO_USART1_TX
+    direction: output
+    location:
+      connector: io_debug
+      position: 2
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_debug_3:
+    label: NOT CONNECTED
+    direction: not_connected
+    location:
+      connector: io_debug
+      position: 3
+    capabilities: []
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_debug_4:
+    label: IO_SWD_IO
+    direction: bidirectional
+    location:
+      connector: io_debug
+      position: 4
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_debug_5:
+    label: IO_SWD_CK
+    direction: input
+    location:
+      connector: io_debug
+      position: 5
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_debug_6:
+    label: IO_SWO
+    direction: output
+    location:
+      connector: io_debug
+      position: 6
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_debug_7:
+    label: IO_SPARE_GPIO1
+    direction: unspecified
+    location:
+      connector: io_debug
+      position: 7
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_debug_8:
+    label: IO_SPARE_GPIO2
+    direction: unspecified
+    location:
+      connector: io_debug
+      position: 8
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_debug_9:
+    label: IO_nRST
+    direction: input
+    location:
+      connector: io_debug
+      position: 9
+    capabilities:
+    - debug
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  io_debug_10:
+    label: GND
+    direction: power_return
+    location:
+      connector: io_debug
+      position: 10
+    capabilities:
+    - ground
+    facts:
+      voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 0
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+connectors:
+  power1:
+    type: unspecified
+    positions: 6
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power2:
+    type: unspecified
+    positions: 6
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    notes: Source uses POWER1 signal names for both ports; POWER2 internal net names
+      not independently confirmed.
+  telem1:
+    type: unspecified
+    positions: 6
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem2:
+    type: unspecified
+    positions: 6
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem3:
+    type: unspecified
+    positions: 6
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps1:
+    type: unspecified
+    positions: 10
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps2:
+    type: unspecified
+    positions: 6
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  usb:
+    type: unspecified
+    positions: 4
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  i2c:
+    type: unspecified
+    positions: 4
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  can1:
+    type: unspecified
+    positions: 4
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    notes: Combined source table labels both ports CAN1_H/L; listed 3.3 V is not a
+      CAN differential signaling limit.
+  can2:
+    type: unspecified
+    positions: 4
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    notes: Combined source table labels both ports CAN1_H/L; listed 3.3 V is not a
+      CAN differential signaling limit.
+  dsm:
+    type: JST-ZH
+    positions: 3
+    facts:
+      pitch:
+        status: documented
+        value:
+          dimension: length
+          unit: mm
+          rating_kind: nominal
+          value: 1.5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  ppm_sbus_rc:
+    type: unspecified
+    positions: 5
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  sbus_out:
+    type: unspecified
+    positions: 3
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  fmu_pwm:
+    type: unspecified
+    positions: 10
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  io_pwm:
+    type: unspecified
+    positions: 10
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  fmu_debug:
+    type: JST-SH
+    positions: 10
+    facts:
+      pitch:
+        status: documented
+        value:
+          dimension: length
+          unit: mm
+          rating_kind: nominal
+          value: 1
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  io_debug:
+    type: JST-SH
+    positions: 10
+    facts:
+      pitch:
+        status: documented
+        value:
+          dimension: length
+          unit: mm
+          rating_kind: nominal
+          value: 1
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+  usb_c:
+    type: USB-C
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_pinout
+    notes: Side receptacle shown in image; pin map not supplied.
+interfaces:
+  power1:
+    type: power
+    signals:
+      vcc: power1_1
+      ground: power1_5
+    connector_refs:
+    - power1
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power1_sense:
+    type: adc
+    signals:
+      current: power1_3
+      voltage: power1_4
+    connector_refs:
+    - power1
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power2:
+    type: power
+    signals:
+      vcc: power2_1
+      ground: power2_5
+    connector_refs:
+    - power2
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  power2_sense:
+    type: adc
+    signals:
+      current: power2_3
+      voltage: power2_4
+    connector_refs:
+    - power2
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem1:
+    type: uart
+    signals:
+      tx: telem1_2
+      rx: telem1_3
+      cts: telem1_4
+      rts: telem1_5
+    connector_refs:
+    - telem1
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem2:
+    type: uart
+    signals:
+      tx: telem2_2
+      rx: telem2_3
+      cts: telem2_4
+      rts: telem2_5
+    connector_refs:
+    - telem2
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  telem3:
+    type: uart
+    signals:
+      tx: telem3_2
+      rx: telem3_3
+    connector_refs:
+    - telem3
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps1_uart:
+    type: uart
+    signals:
+      tx: gps1_2
+      rx: gps1_3
+    connector_refs:
+    - gps1
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps1_i2c:
+    type: i2c
+    signals:
+      scl: gps1_4
+      sda: gps1_5
+    connector_refs:
+    - gps1
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps2_uart:
+    type: uart
+    signals:
+      tx: gps2_2
+      rx: gps2_3
+    connector_refs:
+    - gps2
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  gps2_i2c:
+    type: i2c
+    signals:
+      scl: gps2_4
+      sda: gps2_5
+    connector_refs:
+    - gps2
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  usb:
+    type: usb
+    signals:
+      dm: usb_2
+      dp: usb_3
+    connector_refs:
+    - usb
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  i2c:
+    type: i2c
+    signals:
+      scl: i2c_2
+      sda: i2c_3
+    connector_refs:
+    - i2c
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  can1:
+    type: can_bus
+    signals:
+      high: can1_2
+      low: can1_3
+    connector_refs:
+    - can1
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  can2:
+    type: can_bus
+    signals:
+      high: can2_2
+      low: can2_3
+    connector_refs:
+    - can2
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  dsm:
+    type: custom
+    signals:
+      rx: dsm_3
+    connector_refs:
+    - dsm
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    description: DSM/Spektrum RC input
+  ppm_sbus_rc:
+    type: custom
+    signals:
+      rx: ppm_sbus_rc_2
+      rssi: ppm_sbus_rc_3
+    connector_refs:
+    - ppm_sbus_rc
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    description: PPM/S.BUS RC input and RSSI
+  sbus_out:
+    type: custom
+    signals:
+      tx: sbus_out_2
+    connector_refs:
+    - sbus_out
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    description: S.BUS output
+  fmu_pwm:
+    type: pwm
+    signals:
+      ch1: fmu_pwm_2
+      ch2: fmu_pwm_3
+      ch3: fmu_pwm_4
+      ch4: fmu_pwm_5
+      ch5: fmu_pwm_6
+      ch6: fmu_pwm_7
+      ch7: fmu_pwm_8
+      ch8: fmu_pwm_9
+    connector_refs:
+    - fmu_pwm
+    facts:
+      selectable_signal_voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          values:
+          - 3.3
+          - 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+    notes: Hardware switchable signal voltage; pin table lists 3.3 V.
+  io_pwm:
+    type: pwm
+    signals:
+      ch1: io_pwm_2
+      ch2: io_pwm_3
+      ch3: io_pwm_4
+      ch4: io_pwm_5
+      ch5: io_pwm_6
+      ch6: io_pwm_7
+      ch7: io_pwm_8
+      ch8: io_pwm_9
+    connector_refs:
+    - io_pwm
+    facts:
+      selectable_signal_voltage:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          values:
+          - 3.3
+          - 5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+    notes: Hardware switchable signal voltage; pin table lists 3.3 V.
+  fmu_debug:
+    type: debug
+    signals:
+      swdio: fmu_debug_4
+      swclk: fmu_debug_5
+      reset: fmu_debug_9
+    connector_refs:
+    - fmu_debug
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: fmu
+  io_debug:
+    type: debug
+    signals:
+      swdio: io_debug_4
+      swclk: io_debug_5
+      reset: io_debug_9
+      swo: io_debug_6
+    connector_refs:
+    - io_debug
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    processor: io
+board:
+  processors:
+    fmu:
+      model: STM32H743
+      role: flight management
+      facts:
+        word_size:
+          status: documented
+          value:
+            dimension: resolution
+            unit: bit
+            rating_kind: nominal
+            value: 32
+          source_refs:
+          - manufacturer_spec
+        clock:
+          status: documented
+          value:
+            dimension: frequency
+            unit: MHz
+            rating_kind: nominal
+            value: 480
+          source_refs:
+          - manufacturer_spec
+        sram:
+          status: documented
+          value:
+            dimension: storage
+            unit: MB
+            rating_kind: nominal
+            value: 1
+          source_refs:
+          - manufacturer_spec
+        memory:
+          status: documented
+          value:
+            dimension: storage
+            unit: MB
+            rating_kind: nominal
+            value: 2
+          source_refs:
+          - manufacturer_spec
+      provenance:
+        status: documented
+        source_refs:
+        - manufacturer_spec
+      architecture: Arm Cortex-M7
+    io:
+      model: STM32F103
+      role: input/output management
+      facts:
+        word_size:
+          status: documented
+          value:
+            dimension: resolution
+            unit: bit
+            rating_kind: nominal
+            value: 32
+          source_refs:
+          - manufacturer_spec
+        clock:
+          status: documented
+          value:
+            dimension: frequency
+            unit: MHz
+            rating_kind: nominal
+            value: 72
+          source_refs:
+          - manufacturer_spec
+        sram:
+          status: documented
+          value:
+            dimension: storage
+            unit: kB
+            rating_kind: nominal
+            value: 64
+          source_refs:
+          - manufacturer_spec
+      provenance:
+        status: documented
+        source_refs:
+        - manufacturer_spec
+      architecture: Arm Cortex-M3
+onboard_components:
+  mag:
+    model: IST8310
+    role: magnetometer
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+  barometer:
+    model: MS5611
+    role: barometer
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+variants:
+  standard_sensors:
+    facts:
+      imu_models:
+        status: documented
+        value: ICM-42688-P and BMI088 (BMI055 discontinued)
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    notes: Sensor configuration only; relationship to serial-number pinout revisions
+      is unspecified.
+  new_sensors:
+    facts:
+      imu_models:
+        status: documented
+        value: DSK320X and BMI423
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    notes: Sensor configuration only; relationship to serial-number pinout revisions
+      is unspecified.
+  telem3_i2c4:
+    facts:
+      serial_number_selector:
+        status: documented
+        value: XXXX 001 XXXXXX
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    pins:
+      telem3_4:
+        label: I2C4_SCL
+        direction: bidirectional
+        location:
+          connector: telem3
+          position: 4
+        capabilities:
+        - i2c
+        facts:
+          voltage:
+            status: documented
+            value:
+              dimension: voltage
+              unit: V
+              rating_kind: nominal
+              value: 3.3
+            source_refs:
+            - manufacturer_spec
+            - manufacturer_ports
+        provenance:
+          status: documented
+          source_refs:
+          - manufacturer_spec
+          - manufacturer_ports
+      telem3_5:
+        label: I2C4_SDA
+        direction: bidirectional
+        location:
+          connector: telem3
+          position: 5
+        capabilities:
+        - i2c
+        facts:
+          voltage:
+            status: documented
+            value:
+              dimension: voltage
+              unit: V
+              rating_kind: nominal
+              value: 3.3
+            source_refs:
+            - manufacturer_spec
+            - manufacturer_ports
+        provenance:
+          status: documented
+          source_refs:
+          - manufacturer_spec
+          - manufacturer_ports
+    interfaces:
+      telem3_i2c:
+        type: i2c
+        signals:
+          scl: telem3_4
+          sda: telem3_5
+        connector_refs:
+        - telem3
+        facts: {}
+        provenance:
+          status: documented
+          source_refs:
+          - manufacturer_spec
+          - manufacturer_ports
+    constraints:
+      no_non_i2c:
+        kind: exclusion
+        targets:
+        - pin:telem3_4
+        - pin:telem3_5
+        rule: Do not connect non-I2C devices to these pins on this serial-number revision.
+        facts: {}
+        provenance:
+          status: documented
+          source_refs:
+          - manufacturer_spec
+          - manufacturer_ports
+  early_i2c4:
+    facts:
+      serial_number_selector:
+        status: documented
+        value: XXXX XXX 20221100 and prior
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+    pins:
+      i2c_2:
+        label: I2C4_SCL
+        direction: bidirectional
+        location:
+          connector: i2c
+          position: 2
+        capabilities:
+        - i2c
+        facts:
+          voltage:
+            status: documented
+            value:
+              dimension: voltage
+              unit: V
+              rating_kind: nominal
+              value: 3.3
+            source_refs:
+            - manufacturer_spec
+            - manufacturer_ports
+        provenance:
+          status: documented
+          source_refs:
+          - manufacturer_spec
+          - manufacturer_ports
+      i2c_3:
+        label: I2C4_SDA
+        direction: bidirectional
+        location:
+          connector: i2c
+          position: 3
+        capabilities:
+        - i2c
+        facts:
+          voltage:
+            status: documented
+            value:
+              dimension: voltage
+              unit: V
+              rating_kind: nominal
+              value: 3.3
+            source_refs:
+            - manufacturer_spec
+            - manufacturer_ports
+        provenance:
+          status: documented
+          source_refs:
+          - manufacturer_spec
+          - manufacturer_ports
+    interfaces:
+      i2c:
+        type: i2c
+        signals:
+          scl: i2c_2
+          sda: i2c_3
+        connector_refs:
+        - i2c
+        facts: {}
+        provenance:
+          status: documented
+          source_refs:
+          - manufacturer_spec
+          - manufacturer_ports
+constraints:
+  telem1_gps2_current:
+    kind: limit
+    targets:
+    - connector:telem1
+    - connector:gps2
+    rule: Combined output current limiter is 1.5 A.
+    facts:
+      current_limit:
+        status: documented
+        value:
+          dimension: current
+          unit: A
+          rating_kind: maximum
+          max: 1.5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+  other_ports_current:
+    kind: limit
+    targets: []
+    rule: All other ports combined output current limiter is 1.5 A; precise membership
+      is not enumerated.
+    facts:
+      current_limit:
+        status: documented
+        value:
+          dimension: current
+          unit: A
+          rating_kind: maximum
+          max: 1.5
+        source_refs:
+        - manufacturer_spec
+        - manufacturer_ports
+    provenance:
+      status: documented
+      source_refs:
+      - manufacturer_spec
+      - manufacturer_ports
+notes: Draft from supplied specification and illustration. Pin directions inferred
+  where signal names imply them; confirm before wiring. Sensor and serial-number variants
+  are independent selectors; no combined inheritance is asserted. USB-C and storage
+  slot physical pinouts not supplied.

@@ -144,7 +144,8 @@ class MigrationTests(unittest.TestCase):
                 self.assertTrue(project['tool']['ysl_component_library']['packaging_enabled'])
                 self.assertNotEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
                 continue
-            self.assertTrue(matches_recorded_digest(ROOT / path, digest), path)
+            preserved = 'docs/evidence/catalog-expansion-2026-12-03/identity-registry.g4.json' if path == 'schemas/identity-registry.json' else path
+            self.assertTrue(matches_recorded_digest(ROOT / preserved, digest), path)
         for identity, item in BASELINE['definitions'].items():
             self.assertTrue(matches_recorded_digest(ROOT / item['snapshot'], item['sha256']), identity)
         for name, record in BASELINE['journals'].items():

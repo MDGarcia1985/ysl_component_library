@@ -9,6 +9,7 @@ Browse reference pages by category and namespace. The catalog uses the migrated 
 | --- | --- | --- | --- | --- | --- |
 | controllers | arduino | arduino/uno-r3 | [Arduino Uno R3](../hardware/controllers/arduino/uno_r3/README.md) | [YAML](../hardware/controllers/arduino/uno_r3/definition.yml) | 0 |
 | controllers | arduino | arduino/ventuno-q | [Arduino VENTUNO Q](../hardware/controllers/arduino/ventuno_q/README.md) | [YAML](../hardware/controllers/arduino/ventuno_q/definition.yml) | 6 |
+| controllers | holybro | holybro/pixhawk-6c | [Pixhawk 6C](../hardware/controllers/holybro/pixhawk_6c/README.md) | [YAML](../hardware/controllers/holybro/pixhawk_6c/definition.yml) | 0 |
 | controllers | microchip | microchip/attiny-x5 | [ATtiny25 / ATtiny45 / ATtiny85](../hardware/controllers/microchip/attiny_x5/README.md) | [YAML](../hardware/controllers/microchip/attiny_x5/definition.yml) | 0 |
 | drivers | ti | ti/l293-family | [L293 / L293D](../hardware/drivers/ti/l293_family/README.md) | [YAML](../hardware/drivers/ti/l293_family/definition.yml) | 0 |
 | sensors | generic | generic/hc-sr04 | [HC-SR04](../hardware/sensors/generic/hc_sr04/README.md) | [YAML](../hardware/sensors/generic/hc_sr04/definition.yml) | 0 |

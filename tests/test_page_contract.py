@@ -20,6 +20,7 @@ CHECKS = runpy.run_path(str(ROOT / 'tests/page_checks.py'))
 DEFINITIONS = (
     'hardware/controllers/arduino/uno_r3/definition.yml',
     'hardware/controllers/arduino/ventuno_q/definition.yml',
+    'hardware/controllers/holybro/pixhawk_6c/definition.yml',
     'hardware/controllers/microchip/attiny_x5/definition.yml',
     'hardware/drivers/ti/l293_family/definition.yml',
     'hardware/sensors/generic/hc_sr04/definition.yml',
@@ -37,7 +38,7 @@ def renderer():
 
 
 def copy_definitions(destination):
-    """Purpose: Give generation a clean catalog. Design: Copy the five definition files only.
+    """Purpose: Give generation a clean catalog. Design: Copy the catalog definition files only.
     Workflow: AC-403. Data Handoff: The destination root.
     """
     for relative in DEFINITIONS:
@@ -60,7 +61,7 @@ class PageContractTests(unittest.TestCase):
         cls.pages = renderer()['build_pages'](ROOT)
 
     def test_ac401_catalog_and_pages_match_the_fact_oracle(self):
-        """Purpose: Require the five entries and the literal hardware facts.
+        """Purpose: Require the six entries and the literal hardware facts.
         Design: The oracle does not read renderer snapshots. Workflow: AC-401.
         Data Handoff: Assertion failure text lists every missed fact.
         """

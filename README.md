@@ -16,6 +16,7 @@ logic, and project-specific wiring assignments are outside the current scope.
 | Controllers | [ATtiny x5](hardware/controllers/microchip/attiny_x5/definition.yml) | ATtiny25/45/85 family, pin mapping, power pins, interfaces, reset constraints, and V profiles |
 | Controllers | [Arduino Uno R3](hardware/controllers/arduino/uno_r3/definition.yml) | Board pin names, MCU signal mappings, aliases, special pins, and ICSP interface |
 | Controllers | [Arduino VENTUNO Q](hardware/controllers/arduino/ventuno_q/definition.yml) | Dual-processor board, UNO and expansion pin mappings, interfaces, power limits, and source discrepancies |
+| Controllers | [Pixhawk 6C](hardware/controllers/holybro/pixhawk_6c/definition.yml) | Dual processors, 113 pin records, 19 connectors, sensor and pinout revisions; [JSON](hardware/controllers/holybro/pixhawk_6c/definition.json) |
 | Drivers | [TI L293 / L293D](hardware/drivers/ti/l293_family/definition.yml) | Shared PDIP-16 pinout, variant ratings, H-bridge interfaces, logic states, and constraints |
 | Sensors | [HC-SR04](hardware/sensors/generic/hc_sr04/definition.yml) | Trigger/echo interface, pinout, electrical and timing characteristics, ranging, and dimensions |
 
@@ -76,7 +77,7 @@ to record reviews against an exact candidate and evidence bundle.
 
 The user-authorized layout preparation and source enrichment have been completed.
 The user [approved the schemas and IDs](docs/reviews/schema-approval-2026-11-19.md).
-All five definitions now use that contract. The [P2 migration evidence](docs/evidence/migration-2026-11-19/README.md)
+The original five definitions use that contract; Pixhawk 6C is the sixth catalog candidate. The [P2 migration evidence](docs/evidence/migration-2026-11-19/README.md)
 includes original bytes, a complete field map, source checks, and corruption tests.
 The user approved G2 for that draft; the cross-reference is
 [g2-approval-2026-11-19.md](docs/reviews/g2-approval-2026-11-19.md). Local catalog
@@ -110,13 +111,14 @@ available in the migration evidence snapshots.
 With Python 3.11 or newer and PyYAML available, run from the repository root:
 
 ```shell
-python src/ysl_components/reference_pages.py
+python tools/refresh_catalog.py
+python tools/refresh_catalog.py --check
 python -m unittest discover -s tests -v
 ```
 
 The full test command also runs schema-review tests, which require jsonschema and
 referencing in addition to PyYAML. No project package installation is required.
-The generator writes the five component READMEs and `docs/catalog.md` from YAML.
+The refresh tool generates JSON mirrors and the catalog index from YAML. It also writes the component READMEs and `docs/catalog.md` from YAML.
 Edit hardware facts in `definition.yml`, then regenerate; do not edit generated
 pages directly. These local preparation tests are self-evaluated checks, separate
 from the future reviewer-controlled CLI acceptance suite.
