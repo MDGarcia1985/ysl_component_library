@@ -20,6 +20,7 @@ GENERATED_PAGES = (
     'docs/catalog.md',
     'hardware/controllers/arduino/uno_r3/README.md',
     'hardware/controllers/arduino/ventuno_q/README.md',
+    'hardware/controllers/holybro/pixhawk_6c/README.md',
     'hardware/controllers/microchip/attiny_x5/README.md',
     'hardware/drivers/ti/l293_family/README.md',
     'hardware/sensors/generic/hc_sr04/README.md',
@@ -27,6 +28,7 @@ GENERATED_PAGES = (
 CATALOG_IDS = (
     'arduino/uno-r3',
     'arduino/ventuno-q',
+    'holybro/pixhawk-6c',
     'microchip/attiny-x5',
     'ti/l293-family',
     'generic/hc-sr04',

@@ -27,6 +27,7 @@ CATALOG_IDS = [
     'arduino/uno-r3',
     'arduino/ventuno-q',
     'generic/hc-sr04',
+    'holybro/pixhawk-6c',
     'microchip/attiny-x5',
     'ti/l293-family',
 ]
@@ -200,7 +201,7 @@ class QueryContractTests(unittest.TestCase):
         pwm = run_cli(['search', '--capability', 'pwm'], ROOT)
         self.assertEqual(
             [item['id'] for item in parsed(pwm)[0]['result']['components']],
-            ['arduino/uno-r3', 'arduino/ventuno-q', 'microchip/attiny-x5'],
+            ['arduino/uno-r3', 'arduino/ventuno-q', 'holybro/pixhawk-6c', 'microchip/attiny-x5'],
         )
         echo = run_cli(['search', '--interface-type', 'ultrasonic_time_of_flight'], ROOT)
         self.assertEqual([item['id'] for item in parsed(echo)[0]['result']['components']], ['generic/hc-sr04'])

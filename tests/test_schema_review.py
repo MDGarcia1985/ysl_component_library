@@ -110,7 +110,7 @@ class SchemaReviewTests(unittest.TestCase):
         """Purpose: AC-104 shape. Design: Fixed registry expectations. Workflow: Review run. Data Handoff: Assertions."""
         registry = json.loads((ROOT / 'schemas/identity-registry.json').read_text(encoding='utf-8'))
         self.assertEqual(list(validator('identity-registry.schema.json').iter_errors(registry)), [])
-        expected = {'arduino/uno-r3', 'arduino/ventuno-q', 'microchip/attiny-x5', 'ti/l293-family', 'generic/hc-sr04'}
+        expected = {'arduino/uno-r3', 'arduino/ventuno-q', 'microchip/attiny-x5', 'ti/l293-family', 'generic/hc-sr04', 'holybro/pixhawk-6c'}
         self.assertEqual({entry['id'] for entry in registry['entries']}, expected)
         self.assertEqual(registry['status'], 'proposed')
         review = runpy.run_path(str(ROOT / 'tests/schema_review_support.py'))

@@ -111,13 +111,14 @@ available in the migration evidence snapshots.
 With Python 3.11 or newer and PyYAML available, run from the repository root:
 
 ```shell
-python src/ysl_components/reference_pages.py
+python tools/refresh_catalog.py
+python tools/refresh_catalog.py --check
 python -m unittest discover -s tests -v
 ```
 
 The full test command also runs schema-review tests, which require jsonschema and
 referencing in addition to PyYAML. No project package installation is required.
-The generator writes the component READMEs and `docs/catalog.md` from YAML.
+The refresh tool generates JSON mirrors and the catalog index from YAML. It also writes the component READMEs and `docs/catalog.md` from YAML.
 Edit hardware facts in `definition.yml`, then regenerate; do not edit generated
 pages directly. These local preparation tests are self-evaluated checks, separate
 from the future reviewer-controlled CLI acceptance suite.
