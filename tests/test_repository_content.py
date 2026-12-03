@@ -62,7 +62,7 @@ class RepositoryContentTests(unittest.TestCase):
 
     def test_layout_and_legacy_preservation(self):
         """Purpose: Detect missing moves/loss. Design: Frozen baseline. Workflow: Test run. Data Handoff: Assertions."""
-        self.assertEqual(len(list((ROOT / 'hardware').rglob('definition.yml'))), 5)
+        self.assertEqual(len(list((ROOT / 'hardware').rglob('definition.yml'))), 6)
         for record in BASELINE['files']:
             new = ROOT / record['new_path']
             self.assertTrue(new.is_file(), str(new))
@@ -155,7 +155,7 @@ class RepositoryContentTests(unittest.TestCase):
         renderer = runpy.run_path(str(ROOT / 'src/ysl_components/reference_pages.py'))
         first = renderer['build_pages'](ROOT)
         self.assertEqual(first, renderer['build_pages'](ROOT))
-        self.assertEqual(len(first), 6)
+        self.assertEqual(len(first), 7)
         for relative, content in first.items():
             self.assertEqual((ROOT / relative).read_text(encoding='utf-8'), content, relative)
         page = first['hardware/controllers/arduino/ventuno_q/README.md']

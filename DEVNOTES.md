@@ -985,3 +985,49 @@ Publication, G5 acceptance, Windows execution, independent evaluation, redistrib
 ---
 
 ---
+
+### DEV-2026-12-03-001 — Pixhawk 6C catalog integration
+
+**Status:** Accepted
+
+#### Problem
+
+Add the approved Pixhawk 6C definition and supporting catalog files.
+
+#### Context and Constraints
+
+YAML remains authoritative; JSON is generated equivalently. Existing package-build authorization is limited to the original candidate.
+
+#### Solutions Considered
+
+Store YAML only or include the requested JSON mirror.
+
+#### Trade-offs
+
+JSON improves interoperability but requires parity checks.
+
+#### Final Outcome
+
+User approved complete catalog integration and requested a repository update.
+
+#### Implementation Impact
+
+Add definition, JSON, identity, documentation and regression coverage on a review branch.
+
+#### Verification Required
+
+Run schema, semantic, page and CLI regression checks before merge.
+
+#### Related Records
+
+`docs/reviews/pixhawk-6c-approval-2026-12-03.md`.
+
+#### Next Steps
+
+Complete regression and review branch before merge.
+
+#### Deferred Decisions
+
+New package authorization and publication.
+
+---

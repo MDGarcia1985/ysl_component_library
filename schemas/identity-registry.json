@@ -62,6 +62,21 @@
       ],
       "variant_selectors": [],
       "profile_selectors": []
+    },
+    {
+      "id": "holybro/pixhawk-6c",
+      "kind": "board",
+      "definition_path": "hardware/controllers/holybro/pixhawk_6c/definition.yml",
+      "legacy_aliases": [
+        "holybro_pixhawk_6c"
+      ],
+      "variant_selectors": [
+        "standard_sensors",
+        "new_sensors",
+        "telem3_i2c4",
+        "early_i2c4"
+      ],
+      "profile_selectors": []
     }
   ]
 }
