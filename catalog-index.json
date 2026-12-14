@@ -2,6 +2,10 @@
   "algorithm": "sha256-definition-bytes-v1",
   "definitions": [
     {
+      "path": "hardware/controllers/arduino/uno_q/definition.yml",
+      "sha256": "4f6b77e023198884c1cae9aedf50c3148113def4ad0eb4a84649673811462dd4"
+    },
+    {
       "path": "hardware/controllers/arduino/uno_r3/definition.yml",
       "sha256": "75d1a787a0bc25efe6ea6e8b0a28a13e99536c6faf3a5f4a5891aef3410bf424"
     },

@@ -77,6 +77,19 @@
         "early_i2c4"
       ],
       "profile_selectors": []
+    },
+    {
+      "id": "arduino/uno-q",
+      "kind": "board",
+      "definition_path": "hardware/controllers/arduino/uno_q/definition.yml",
+      "legacy_aliases": [
+        "arduino_uno_q"
+      ],
+      "variant_selectors": [
+        "ABX00162",
+        "ABX00173"
+      ],
+      "profile_selectors": []
     }
   ]
 }

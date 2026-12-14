@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BOARD = json.loads((ROOT / 'tests/fixtures/schema_review/board.json').read_text(encoding='utf-8'))
 MODULE = json.loads((ROOT / 'tests/fixtures/schema_review/module.json').read_text(encoding='utf-8'))
 CATALOG_IDS = [
+    'arduino/uno-q',
     'arduino/uno-r3',
     'arduino/ventuno-q',
     'generic/hc-sr04',
@@ -187,7 +188,7 @@ class QueryContractTests(unittest.TestCase):
         sensors = run_cli(['list', '--category', 'sensors'], ROOT)
         self.assertEqual([item['id'] for item in parsed(sensors)[0]['result']['components']], ['generic/hc-sr04'])
         arduino = run_cli(['list', '--manufacturer', 'Arduino'], ROOT)
-        self.assertEqual([item['id'] for item in parsed(arduino)[0]['result']['components']], ['arduino/ventuno-q'])
+        self.assertEqual([item['id'] for item in parsed(arduino)[0]['result']['components']], ['arduino/uno-q', 'arduino/ventuno-q'])
         unknown = run_cli(['search', '--manufacturer', 'unknown'], ROOT)
         self.assertEqual(
             [item['id'] for item in parsed(unknown)[0]['result']['components']],
@@ -201,12 +202,12 @@ class QueryContractTests(unittest.TestCase):
         pwm = run_cli(['search', '--capability', 'pwm'], ROOT)
         self.assertEqual(
             [item['id'] for item in parsed(pwm)[0]['result']['components']],
-            ['arduino/uno-r3', 'arduino/ventuno-q', 'holybro/pixhawk-6c', 'microchip/attiny-x5'],
+            ['arduino/uno-q', 'arduino/uno-r3', 'arduino/ventuno-q', 'holybro/pixhawk-6c', 'microchip/attiny-x5'],
         )
         echo = run_cli(['search', '--interface-type', 'ultrasonic_time_of_flight'], ROOT)
         self.assertEqual([item['id'] for item in parsed(echo)[0]['result']['components']], ['generic/hc-sr04'])
         conflicts = run_cli(['search', '--fact-status', 'conflicting'], ROOT)
-        self.assertEqual([item['id'] for item in parsed(conflicts)[0]['result']['components']], ['arduino/ventuno-q'])
+        self.assertEqual([item['id'] for item in parsed(conflicts)[0]['result']['components']], ['arduino/uno-q', 'arduino/ventuno-q'])
         with tempfile.TemporaryDirectory() as temporary:
             other = Path(temporary)
             write_yaml(other, 'widget/definition.yml', MODULE)

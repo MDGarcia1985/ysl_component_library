@@ -14,6 +14,7 @@ logic, and project-specific wiring assignments are outside the current scope.
 | Category | Definition | Coverage |
 | --- | --- | --- |
 | Controllers | [ATtiny x5](hardware/controllers/microchip/attiny_x5/definition.yml) | ATtiny25/45/85 family, pin mapping, power pins, interfaces, reset constraints, and V profiles |
+| Controllers | [Arduino UNO Q](hardware/controllers/arduino/uno_q/definition.yml) | ABX00162 and ABX00173, 172 header contacts, shared peripherals and [source conflicts](hardware/controllers/arduino/uno_q/README.md). [JSON](hardware/controllers/arduino/uno_q/definition.json) |
 | Controllers | [Arduino Uno R3](hardware/controllers/arduino/uno_r3/definition.yml) | Board pin names, MCU signal mappings, aliases, special pins, and ICSP interface |
 | Controllers | [Arduino VENTUNO Q](hardware/controllers/arduino/ventuno_q/definition.yml) | Dual-processor board, UNO and expansion pin mappings, interfaces, power limits, and source discrepancies |
 | Controllers | [Pixhawk 6C](hardware/controllers/holybro/pixhawk_6c/definition.yml) | Dual processors, 113 pin records, 19 connectors, sensor and pinout revisions; [JSON](hardware/controllers/holybro/pixhawk_6c/definition.json) |
@@ -41,6 +42,9 @@ hardware/
         definition.yml
         README.md             Generated reference page
         sources/user_manual.md
+      uno_q/definition.yml
+      uno_q/definition.json
+      uno_q/README.md
       uno_r3/definition.yml
       uno_r3/README.md
     microchip/attiny_x5/definition.yml
@@ -77,7 +81,7 @@ to record reviews against an exact candidate and evidence bundle.
 
 The user-authorized layout preparation and source enrichment have been completed.
 The user [approved the schemas and IDs](docs/reviews/schema-approval-2026-11-19.md).
-The original five definitions use that contract; Pixhawk 6C is the sixth catalog candidate. The [P2 migration evidence](docs/evidence/migration-2026-11-19/README.md)
+The catalog now includes Pixhawk 6C and UNO Q alongside the five migrated definitions. The [P2 migration evidence](docs/evidence/migration-2026-11-19/README.md)
 includes original bytes, a complete field map, source checks, and corruption tests.
 The user approved G2 for that draft; the cross-reference is
 [g2-approval-2026-11-19.md](docs/reviews/g2-approval-2026-11-19.md). Local catalog

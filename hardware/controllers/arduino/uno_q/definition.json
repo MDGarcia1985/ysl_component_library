@@ -1,0 +1,6557 @@
+{
+  "schema_version": "1.0.0-draft.1",
+  "id": "arduino/uno-q",
+  "name": "Arduino UNO Q",
+  "category": "controllers",
+  "kind": "board",
+  "manufacturer": {
+    "status": "known",
+    "name": "Arduino"
+  },
+  "aliases": [
+    "arduino_uno_q"
+  ],
+  "provenance": {
+    "status": "documented",
+    "source_refs": [
+      "ds",
+      "manual",
+      "pinout",
+      "schematic",
+      "examples"
+    ]
+  },
+  "sources": {
+    "ds": {
+      "title": "Arduino UNO Q datasheet",
+      "kind": "datasheet",
+      "url": "https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf",
+      "notes": "ABX00162 and ABX00173, modified 2026-12-12. Sections 2–7, 9–12 govern specifications. Detailed connector tables take precedence over summary labels."
+    },
+    "manual": {
+      "title": "Arduino UNO Q User Manual",
+      "kind": "manual",
+      "url": "https://docs.arduino.cc/tutorials/uno-q/user-manual/",
+      "notes": "Board overview, digital and analog tables, communications and timer assignments."
+    },
+    "pinout": {
+      "title": "UNO Q Full Pinout",
+      "kind": "pinout",
+      "url": "https://docs.arduino.cc/resources/pinouts/ABX00162-full-pinout.pdf",
+      "notes": "Both SKUs, 17 February 2026. Pages 1 and 4 show alternate functions, SPI2 sharing and expansion signals."
+    },
+    "schematic": {
+      "title": "ABX00162 schematic",
+      "kind": "schematic",
+      "url": "https://docs.arduino.cc/resources/schematics/ABX00162-schematics.pdf",
+      "notes": "IMOLA_DVTC_WNC_BB_20250930, PDF page 20. Connector nets distinguish the SPI2 and I2C4 alternate routes and identify MCU_NRST."
+    },
+    "examples": {
+      "title": "Arduino UNO Q manual examples",
+      "kind": "manual",
+      "url": "https://docs.arduino.cc/tutorials/uno-q/user-manual/#i2c",
+      "notes": "Wire and Wire1 initialization in I2C. The same manual includes MCU Controlled LEDs, ADC, DAC, PWM Pins and servo examples."
+    },
+    "jmisc": {
+      "title": "UNO Q §9.1 JMISC",
+      "kind": "datasheet",
+      "url": "https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf#page=22",
+      "notes": "Numbering follows the connector table, including power and ground contacts."
+    },
+    "jmedia": {
+      "title": "UNO Q §9.2 JMEDIA",
+      "kind": "datasheet",
+      "url": "https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf#page=25",
+      "notes": "Numbering follows the connector table, including power and ground contacts."
+    },
+    "qwiic": {
+      "title": "UNO Q §9.3 QWIIC",
+      "kind": "datasheet",
+      "url": "https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf#page=27",
+      "notes": "Numbering follows the connector table, including power and ground contacts."
+    },
+    "jspi": {
+      "title": "UNO Q §9.4 JSPI",
+      "kind": "datasheet",
+      "url": "https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf#page=27",
+      "notes": "Numbering follows the connector table, including power and ground contacts."
+    },
+    "jctl": {
+      "title": "UNO Q §9.5 JCTL",
+      "kind": "datasheet",
+      "url": "https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf#page=27",
+      "notes": "Numbering follows the connector table, including power and ground contacts."
+    },
+    "jdigital": {
+      "title": "UNO Q §9.6 JDIGITAL",
+      "kind": "datasheet",
+      "url": "https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf#page=28",
+      "notes": "Numbering follows the connector table, including power and ground contacts."
+    },
+    "janalog": {
+      "title": "UNO Q §9.7 JANALOG",
+      "kind": "datasheet",
+      "url": "https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf#page=29",
+      "notes": "Numbering follows the connector table, including power and ground contacts."
+    }
+  },
+  "verification": {
+    "status": "not_verified",
+    "records": {},
+    "notes": "Documented specifications only. No physical board tests."
+  },
+  "facts": {
+    "form_factor": {
+      "value": "UNO",
+      "status": "documented",
+      "source_refs": [
+        "ds"
+      ]
+    },
+    "length": {
+      "value": {
+        "dimension": "length",
+        "unit": "mm",
+        "rating_kind": "nominal",
+        "value": 68.58
+      },
+      "status": "documented",
+      "source_refs": [
+        "ds"
+      ]
+    },
+    "width": {
+      "value": {
+        "dimension": "length",
+        "unit": "mm",
+        "rating_kind": "nominal",
+        "value": 53.34
+      },
+      "status": "documented",
+      "source_refs": [
+        "ds"
+      ]
+    },
+    "ambient_temperature": {
+      "value": {
+        "dimension": "temperature",
+        "unit": "degC",
+        "rating_kind": "operating",
+        "min": -10,
+        "max": 60,
+        "conditions": "Ambient air near the board"
+      },
+      "status": "documented",
+      "source_refs": [
+        "ds"
+      ]
+    },
+    "dram_type": {
+      "value": "LPDDR4X",
+      "status": "documented",
+      "source_refs": [
+        "ds"
+      ]
+    },
+    "storage_type": {
+      "value": "eMMC",
+      "status": "documented",
+      "source_refs": [
+        "ds"
+      ]
+    },
+    "interprocessor_communication": {
+      "value": "Arduino Bridge RPC, transport unspecified",
+      "status": "documented",
+      "source_refs": [
+        "ds"
+      ]
+    }
+  },
+  "variants": {
+    "ABX00162": {
+      "facts": {
+        "ram": {
+          "value": {
+            "dimension": "storage",
+            "unit": "GB",
+            "rating_kind": "nominal",
+            "value": 2
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "emmc": {
+          "value": {
+            "dimension": "storage",
+            "unit": "GB",
+            "rating_kind": "nominal",
+            "value": 16
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      }
+    },
+    "ABX00173": {
+      "facts": {
+        "ram": {
+          "value": {
+            "dimension": "storage",
+            "unit": "GB",
+            "rating_kind": "nominal",
+            "value": 4
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "emmc": {
+          "value": {
+            "dimension": "storage",
+            "unit": "GB",
+            "rating_kind": "nominal",
+            "value": 32
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      }
+    }
+  },
+  "board": {
+    "processors": {
+      "mpu": {
+        "model": "Qualcomm Dragonwing QRB2210",
+        "role": "application processor",
+        "facts": {
+          "cores": {
+            "value": {
+              "dimension": "count",
+              "unit": "count",
+              "rating_kind": "nominal",
+              "value": 4
+            },
+            "status": "documented",
+            "source_refs": [
+              "ds"
+            ]
+          },
+          "clock": {
+            "value": {
+              "dimension": "frequency",
+              "unit": "GHz",
+              "rating_kind": "nominal",
+              "value": 2
+            },
+            "status": "documented",
+            "source_refs": [
+              "ds"
+            ]
+          },
+          "logic_voltage": {
+            "value": {
+              "dimension": "voltage",
+              "unit": "V",
+              "rating_kind": "nominal",
+              "value": 1.8
+            },
+            "status": "documented",
+            "source_refs": [
+              "ds"
+            ]
+          },
+          "gpu": {
+            "value": "Adreno 702",
+            "status": "documented",
+            "source_refs": [
+              "ds"
+            ]
+          },
+          "gpu_clock": {
+            "value": {
+              "dimension": "frequency",
+              "unit": "MHz",
+              "rating_kind": "nominal",
+              "value": 845
+            },
+            "status": "documented",
+            "source_refs": [
+              "ds"
+            ]
+          },
+          "isp": {
+            "value": "Dual ISP, 13 + 13 MP or 25 MP at 30 fps",
+            "status": "documented",
+            "source_refs": [
+              "ds"
+            ]
+          }
+        },
+        "provenance": {
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "architecture": "Arm Cortex-A53"
+      },
+      "mcu": {
+        "model": "STMicroelectronics STM32U585",
+        "role": "real-time microcontroller",
+        "facts": {
+          "clock": {
+            "value": {
+              "dimension": "frequency",
+              "unit": "MHz",
+              "rating_kind": "maximum",
+              "value": 160
+            },
+            "status": "documented",
+            "source_refs": [
+              "ds"
+            ]
+          },
+          "logic_voltage": {
+            "value": {
+              "dimension": "voltage",
+              "unit": "V",
+              "rating_kind": "nominal",
+              "value": 3.3
+            },
+            "status": "documented",
+            "source_refs": [
+              "ds"
+            ]
+          },
+          "flash": {
+            "value": {
+              "dimension": "storage",
+              "unit": "MB",
+              "rating_kind": "nominal",
+              "value": 2
+            },
+            "status": "documented",
+            "source_refs": [
+              "ds"
+            ]
+          },
+          "sram": {
+            "value": {
+              "dimension": "storage",
+              "unit": "kB",
+              "rating_kind": "nominal",
+              "value": 786
+            },
+            "status": "documented",
+            "source_refs": [
+              "ds"
+            ]
+          }
+        },
+        "provenance": {
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "architecture": "Arm Cortex-M33"
+      }
+    }
+  },
+  "onboard_components": {
+    "PMIC1": {
+      "model": "Qualcomm PM4125",
+      "role": "power management and audio",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      }
+    },
+    "U2901": {
+      "model": "WCBN3536A",
+      "role": "radio",
+      "facts": {
+        "chipset": {
+          "value": "WCN3980",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "wifi": {
+          "value": "Dual-band 802.11a/b/g/n/ac over SDIO",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "bluetooth": {
+          "value": "5.1 over UART",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "antenna": {
+          "value": "Shared PCB antenna",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      }
+    },
+    "U3001": {
+      "model": "ANX7625",
+      "role": "DSI to DisplayPort bridge",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      }
+    }
+  },
+  "features": {
+    "matrix": {
+      "type": "blue_led_matrix",
+      "processor": "mcu",
+      "facts": {
+        "rows": {
+          "value": {
+            "dimension": "count",
+            "unit": "count",
+            "rating_kind": "nominal",
+            "value": 8
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "columns": {
+          "value": {
+            "dimension": "count",
+            "unit": "count",
+            "rating_kind": "nominal",
+            "value": 13
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds",
+          "manual"
+        ]
+      },
+      "notes": "Wait for startup animation to finish before access."
+    },
+    "power_led": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      },
+      "type": "green_led",
+      "notes": "Indicates the 3.3 V rail."
+    },
+    "JBTN1": {
+      "type": "power_button",
+      "processor": "mpu",
+      "facts": {
+        "reboot_hold": {
+          "value": {
+            "dimension": "time",
+            "unit": "s",
+            "rating_kind": "minimum",
+            "value": 5
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      },
+      "notes": "Reboots Linux while power stays applied."
+    },
+    "LED1": {
+      "type": "rgb_led",
+      "processor": "mpu",
+      "facts": {
+        "red": {
+          "value": "GPIO_41",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "green": {
+          "value": "GPIO_42",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "blue": {
+          "value": "GPIO_60",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "active_low": {
+          "value": true,
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds",
+          "pinout"
+        ]
+      }
+    },
+    "LED2": {
+      "type": "rgb_led",
+      "processor": "mpu",
+      "facts": {
+        "red": {
+          "value": "GPIO_39",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "green": {
+          "value": "GPIO_40",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "blue": {
+          "value": "GPIO_47",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "active_low": {
+          "value": true,
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds",
+          "pinout"
+        ]
+      }
+    },
+    "LED3": {
+      "type": "rgb_led",
+      "processor": "mcu",
+      "facts": {
+        "red": {
+          "value": "PH10",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "green": {
+          "value": "PH11",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "blue": {
+          "value": "PH12",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "active_low": {
+          "value": true,
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds",
+          "pinout",
+          "examples"
+        ]
+      }
+    },
+    "LED4": {
+      "type": "rgb_led",
+      "processor": "mcu",
+      "facts": {
+        "red": {
+          "value": "PH13",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "green": {
+          "value": "PH14",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "blue": {
+          "value": "PH15",
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "active_low": {
+          "value": true,
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds",
+          "pinout"
+        ]
+      }
+    }
+  },
+  "power_domains": {
+    "VBUS": {
+      "role": "input",
+      "facts": {
+        "voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "operating",
+            "min": 4.5,
+            "typical": 5,
+            "max": 5.5
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "input_current": {
+          "value": {
+            "dimension": "current",
+            "unit": "A",
+            "rating_kind": "maximum",
+            "value": 3,
+            "conditions": "Board supply input, no peripheral output allowance implied"
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      },
+      "notes": "USB-C requests only the 5 V / 3 A PD contract."
+    },
+    "DC_IN": {
+      "role": "input",
+      "facts": {
+        "voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "operating",
+            "min": 7,
+            "max": 24
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      },
+      "notes": "VIN on JANALOG or JMEDIA. Observe correct polarity."
+    },
+    "5V_SYS": {
+      "role": "rail",
+      "facts": {
+        "voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 5
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        },
+        "input_current": {
+          "value": {
+            "dimension": "current",
+            "unit": "A",
+            "rating_kind": "maximum",
+            "value": 3,
+            "conditions": "Board supply input, no peripheral output allowance implied"
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      },
+      "notes": "USB and VIN buck outputs feed this bus through Schottky diodes. External injection requires regulated 5 V."
+    },
+    "PWR_3P8V": {
+      "role": "rail",
+      "facts": {
+        "voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      },
+      "notes": "Buck from 5V_SYS.",
+      "input_dependencies": [
+        "5V_SYS"
+      ]
+    },
+    "PWR_3P3V": {
+      "role": "rail",
+      "facts": {
+        "voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "operating",
+            "min": 3.1,
+            "typical": 3.3,
+            "max": 3.5
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      },
+      "notes": "Buck from PWR_3P8V. Header output only.",
+      "input_dependencies": [
+        "PWR_3P8V"
+      ]
+    },
+    "VREG_L15A_1P8V": {
+      "role": "rail",
+      "facts": {
+        "voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "ds"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      },
+      "notes": "PM4125 LDO from 5V_SYS.",
+      "input_dependencies": [
+        "5V_SYS"
+      ]
+    },
+    "VCOIN": {
+      "role": "backup",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      },
+      "notes": "PMIC RTC only."
+    }
+  },
+  "connectors": {
+    "JDIGITAL": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital"
+        ]
+      },
+      "type": "UNO_digital",
+      "positions": 18,
+      "notes": "JDIGITAL1, A2 in datasheet §9."
+    },
+    "JANALOG": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog"
+        ]
+      },
+      "type": "UNO_analog_and_power",
+      "positions": 14,
+      "notes": "JANALOG1, A3 in datasheet §9."
+    },
+    "JSPI": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jspi"
+        ]
+      },
+      "type": "2x3_SPI",
+      "positions": 6,
+      "notes": "JSPI1, A5 in datasheet §9."
+    },
+    "QWIIC": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "qwiic"
+        ]
+      },
+      "type": "Qwiic",
+      "positions": 4,
+      "notes": "QWIIC1, A4 in datasheet §9."
+    },
+    "JCTL": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jctl"
+        ]
+      },
+      "type": "control_and_console",
+      "positions": 10,
+      "notes": "JCTL1, A1 in datasheet §9."
+    },
+    "JMISC": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "type": "mixed_expansion",
+      "positions": 60,
+      "notes": "JMISC1, B1 in datasheet §9."
+    },
+    "JMEDIA": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "type": "media_expansion",
+      "positions": 60,
+      "notes": "JMEDIA1, B2 in datasheet §9."
+    },
+    "JUSB1": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      },
+      "type": "USB-C",
+      "processor": "mpu",
+      "notes": "Interface level only. Section 9 provides no contact table for USB-C."
+    }
+  },
+  "pins": {
+    "D0": {
+      "label": "D0",
+      "maps_to": "PB7",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 1
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM4_CH2",
+        "uart_rx"
+      ],
+      "aliases": [
+        "USART1_RX",
+        "RX"
+      ]
+    },
+    "D1": {
+      "label": "D1",
+      "maps_to": "PB6",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 2
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM4_CH1",
+        "uart_tx"
+      ],
+      "aliases": [
+        "USART1_TX",
+        "TX"
+      ]
+    },
+    "D2": {
+      "label": "D2",
+      "maps_to": "PB3",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 3
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM2_CH2"
+      ]
+    },
+    "D3": {
+      "label": "D3",
+      "maps_to": "PB0",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 4
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        },
+        "five_volt_tolerant": {
+          "value": false,
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        },
+        "input_ceiling": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "maximum",
+            "value": 3.6,
+            "conditions": "TT pad tolerance, not a logic supply rating."
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM3_CH3",
+        "pwm",
+        "opamp_output"
+      ],
+      "aliases": [
+        "OPAMP2_OUTPUT"
+      ]
+    },
+    "D4": {
+      "label": "D4",
+      "maps_to": "PA12",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 5
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM1_ETR",
+        "can_tx"
+      ],
+      "aliases": [
+        "FDCAN1_TX"
+      ]
+    },
+    "D5": {
+      "label": "D5",
+      "maps_to": "PA11",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 6
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM1_CH4",
+        "pwm",
+        "can_rx"
+      ],
+      "aliases": [
+        "FDCAN1_RX"
+      ]
+    },
+    "D6": {
+      "label": "D6",
+      "maps_to": "PB1",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 7
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM3_CH4",
+        "pwm"
+      ]
+    },
+    "D7": {
+      "label": "D7",
+      "maps_to": "PB2",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 8
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM8_CH4N"
+      ]
+    },
+    "D8": {
+      "label": "D8",
+      "maps_to": "PB4",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 9
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM3_CH1"
+      ]
+    },
+    "D9": {
+      "label": "D9",
+      "maps_to": "PB8",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 10
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM4_CH3",
+        "pwm"
+      ]
+    },
+    "D10": {
+      "label": "D10",
+      "maps_to": "PB9",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 11
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM4_CH4",
+        "pwm",
+        "spi_ss"
+      ],
+      "aliases": [
+        "SPI2_SS",
+        "SS"
+      ]
+    },
+    "D11": {
+      "label": "D11",
+      "maps_to": "PB15",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 12
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM1_CH3N",
+        "pwm",
+        "spi_mosi"
+      ],
+      "aliases": [
+        "SPI2_MOSI",
+        "MOSI",
+        "COPI"
+      ]
+    },
+    "D12": {
+      "label": "D12",
+      "maps_to": "PB14",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 13
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM1_CH2N",
+        "spi_miso"
+      ],
+      "aliases": [
+        "SPI2_MISO",
+        "MISO",
+        "CIPO"
+      ]
+    },
+    "D13": {
+      "label": "D13",
+      "maps_to": "PB13",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 14
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM1_CH1N",
+        "spi_sck"
+      ],
+      "aliases": [
+        "SPI2_SCK",
+        "SCK"
+      ]
+    },
+    "D20": {
+      "label": "D20",
+      "maps_to": "PB11",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 17
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM2_CH4",
+        "i2c_sda"
+      ],
+      "aliases": [
+        "I2C2_SDA",
+        "SDA"
+      ]
+    },
+    "D21": {
+      "label": "D21",
+      "maps_to": "PB10",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 18
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jdigital"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "pinout",
+          "manual"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "TIM2_CH3",
+        "i2c_scl"
+      ],
+      "aliases": [
+        "I2C2_SCL",
+        "SCL"
+      ]
+    },
+    "GND": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 15
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ]
+    },
+    "AREF": {
+      "label": "AREF",
+      "maps_to": "AREF",
+      "direction": "reference",
+      "location": {
+        "connector": "JDIGITAL",
+        "position": 16
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "analog_reference"
+      ]
+    },
+    "BOOT": {
+      "label": "BOOT",
+      "maps_to": "MCU_BOOT0",
+      "direction": "input",
+      "location": {
+        "connector": "JANALOG",
+        "position": 1
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "janalog"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "boot"
+      ]
+    },
+    "IOREF": {
+      "label": "IOREF",
+      "maps_to": "PWR_3P3V",
+      "direction": "power_output",
+      "location": {
+        "connector": "JANALOG",
+        "position": 2
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog"
+        ]
+      },
+      "capabilities": [
+        "reference"
+      ],
+      "shared_with": "3V3",
+      "notes": "Output only. Never back-feed."
+    },
+    "RESET": {
+      "label": "RESET",
+      "maps_to": "MCU_NRST",
+      "direction": "input",
+      "location": {
+        "connector": "JANALOG",
+        "position": 3
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "janalog"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "schematic"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "reset"
+      ]
+    },
+    "3V3": {
+      "label": "+3V3",
+      "maps_to": "PWR_3P3V",
+      "direction": "power_output",
+      "location": {
+        "connector": "JANALOG",
+        "position": 4
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "aliases": [
+        "+3V3"
+      ]
+    },
+    "5V": {
+      "label": "+5V",
+      "maps_to": "5V_SYS",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JANALOG",
+        "position": 5
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "aliases": [
+        "+5V"
+      ]
+    },
+    "JANALOG_6": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JANALOG",
+        "position": 6
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JANALOG_7": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JANALOG",
+        "position": 7
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "VIN": {
+      "label": "VIN",
+      "maps_to": "DC_IN",
+      "direction": "power_input",
+      "location": {
+        "connector": "JANALOG",
+        "position": 8
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ]
+    },
+    "A0": {
+      "label": "A0",
+      "maps_to": "PA4",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JANALOG",
+        "position": 9
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "janalog"
+          ]
+        },
+        "five_volt_tolerant": {
+          "value": false,
+          "status": "documented",
+          "source_refs": [
+            "janalog"
+          ]
+        },
+        "absolute_input_limit": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "absolute_maximum",
+            "value": 3.6,
+            "conditions": "Approximate at VDD = 3.3 V. Limit is VDD + 0.3 V."
+          },
+          "status": "documented",
+          "source_refs": [
+            "janalog"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "manual",
+          "pinout"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "adc",
+        "TIM2_CH1",
+        "dac"
+      ],
+      "aliases": [
+        "D14",
+        "DAC0"
+      ]
+    },
+    "A1": {
+      "label": "A1",
+      "maps_to": "PA5",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JANALOG",
+        "position": 10
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "janalog"
+          ]
+        },
+        "five_volt_tolerant": {
+          "value": false,
+          "status": "documented",
+          "source_refs": [
+            "janalog"
+          ]
+        },
+        "absolute_input_limit": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "absolute_maximum",
+            "value": 3.6,
+            "conditions": "Approximate at VDD = 3.3 V. Limit is VDD + 0.3 V."
+          },
+          "status": "documented",
+          "source_refs": [
+            "janalog"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "manual",
+          "pinout"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "adc",
+        "TIM3_CH1",
+        "dac"
+      ],
+      "aliases": [
+        "D15",
+        "DAC1"
+      ]
+    },
+    "A2": {
+      "label": "A2",
+      "maps_to": "PA6",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JANALOG",
+        "position": 11
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "janalog"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "manual",
+          "pinout"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "adc",
+        "TIM3_CH2",
+        "opamp_input"
+      ],
+      "aliases": [
+        "D16",
+        "OPAMP2_INPUT+"
+      ]
+    },
+    "A3": {
+      "label": "A3",
+      "maps_to": "PA7",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JANALOG",
+        "position": 12
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "janalog"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "manual",
+          "pinout"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "adc",
+        "opamp_input"
+      ],
+      "aliases": [
+        "D17",
+        "OPAMP2_INPUT-"
+      ]
+    },
+    "A4": {
+      "label": "A4",
+      "maps_to": "PC1",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JANALOG",
+        "position": 13
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "janalog"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "manual",
+          "pinout"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "adc",
+        "LPTIM1_CH1",
+        "i2c_sda"
+      ],
+      "aliases": [
+        "D18",
+        "I2C3_SDA",
+        "SDA2"
+      ]
+    },
+    "A5": {
+      "label": "A5",
+      "maps_to": "PC0",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JANALOG",
+        "position": 14
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "janalog"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "manual",
+          "pinout"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio",
+        "adc",
+        "LPTIM1_IN1",
+        "i2c_scl"
+      ],
+      "aliases": [
+        "D19",
+        "I2C3_SCL",
+        "SCL2"
+      ]
+    },
+    "JSPI_MISO": {
+      "label": "MISO",
+      "maps_to": "PC2",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JSPI",
+        "position": 1
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jspi"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jspi",
+          "schematic",
+          "pinout"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "spi_miso"
+      ]
+    },
+    "JSPI_SCK": {
+      "label": "SCK",
+      "maps_to": "PD1",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JSPI",
+        "position": 3
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jspi"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jspi",
+          "schematic",
+          "pinout"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "spi_sck"
+      ]
+    },
+    "JSPI_MOSI": {
+      "label": "MOSI",
+      "maps_to": "PC3",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JSPI",
+        "position": 4
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jspi"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jspi",
+          "schematic",
+          "pinout"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "spi_mosi"
+      ]
+    },
+    "JSPI_2": {
+      "label": "+5V",
+      "maps_to": "5V_SYS",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JSPI",
+        "position": 2
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jspi",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "shared_with": "5V"
+    },
+    "JSPI_RESET": {
+      "label": "RESET",
+      "maps_to": "MCU_NRST",
+      "direction": "input",
+      "location": {
+        "connector": "JSPI",
+        "position": 5
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jspi"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jspi",
+          "schematic"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "reset"
+      ],
+      "shared_with": "RESET"
+    },
+    "JSPI_6": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JSPI",
+        "position": 6
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jspi",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "QWIIC_1": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "QWIIC",
+        "position": 1
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "qwiic",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "QWIIC_2": {
+      "label": "+3V3",
+      "maps_to": "PWR_3P3V",
+      "direction": "power_output",
+      "location": {
+        "connector": "QWIIC",
+        "position": 2
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "qwiic",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "shared_with": "3V3"
+    },
+    "QWIIC_SDA": {
+      "label": "SDA",
+      "maps_to": "PD13",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "QWIIC",
+        "position": 3
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "qwiic"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "qwiic",
+          "schematic",
+          "examples"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "i2c_sda"
+      ],
+      "aliases": [
+        "I2C4_SDA"
+      ]
+    },
+    "QWIIC_SCL": {
+      "label": "SCL",
+      "maps_to": "PD12",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "QWIIC",
+        "position": 4
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "qwiic"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "qwiic",
+          "schematic",
+          "examples"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "i2c_scl"
+      ],
+      "aliases": [
+        "I2C4_SCL"
+      ]
+    },
+    "JCTL_1": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JCTL",
+        "position": 1
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jctl",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "USB_BOOT": {
+      "label": "USB_BOOT",
+      "maps_to": "USB_BOOT",
+      "direction": "input",
+      "location": {
+        "connector": "JCTL",
+        "position": 2
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jctl"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jctl"
+        ]
+      },
+      "capabilities": [
+        "control"
+      ]
+    },
+    "VOL_DOWN": {
+      "label": "VOL_DOWN",
+      "maps_to": "GPIO_36",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JCTL",
+        "position": 3
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jctl"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jctl"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "gpio"
+      ]
+    },
+    "SOC_SE4_TX": {
+      "label": "SOC_SE4_TX",
+      "maps_to": "SOC_SE4_TX",
+      "direction": "output",
+      "location": {
+        "connector": "JCTL",
+        "position": 4
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jctl"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jctl"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "uart_tx"
+      ]
+    },
+    "VOL_UP": {
+      "label": "VOL_UP",
+      "maps_to": "GPIO_96",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JCTL",
+        "position": 5
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jctl"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jctl"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "gpio"
+      ]
+    },
+    "SOC_SE4_RX": {
+      "label": "SOC_SE4_RX",
+      "maps_to": "SOC_SE4_RX",
+      "direction": "input",
+      "location": {
+        "connector": "JCTL",
+        "position": 6
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jctl"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jctl"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "uart_rx"
+      ]
+    },
+    "JCTL_7": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JCTL",
+        "position": 7
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jctl",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "PMIC_RESET": {
+      "label": "PMIC_RESET",
+      "maps_to": "PMIC_RESET",
+      "direction": "input",
+      "location": {
+        "connector": "JCTL",
+        "position": 8
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jctl"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jctl"
+        ]
+      },
+      "capabilities": [
+        "reset"
+      ]
+    },
+    "JCTL_9": {
+      "label": "+1V8",
+      "maps_to": "VREG_L15A_1P8V",
+      "direction": "reference",
+      "location": {
+        "connector": "JCTL",
+        "position": 9
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jctl",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ]
+    },
+    "VBUS_DISABLE": {
+      "label": "VBUS_DISABLE",
+      "maps_to": "VBUS_DISABLE",
+      "direction": "input",
+      "location": {
+        "connector": "JCTL",
+        "position": 10
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jctl"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jctl"
+        ]
+      },
+      "capabilities": [
+        "control"
+      ]
+    },
+    "MCU_PSSI_D0": {
+      "label": "MCU_PSSI_D0",
+      "maps_to": "PC6",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 1
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "pssi"
+      ]
+    },
+    "MCU_SDMMC1_CMD": {
+      "label": "MCU_SDMMC1_CMD",
+      "maps_to": "PD2",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 2
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "sdmmc1_cmd"
+      ]
+    },
+    "MCU_PSSI_D1": {
+      "label": "MCU_PSSI_D1",
+      "maps_to": "PC7",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 3
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "pssi"
+      ]
+    },
+    "MCU_TRACE_CLK": {
+      "label": "MCU_TRACE_CLK",
+      "maps_to": "PE2",
+      "direction": "output",
+      "location": {
+        "connector": "JMISC",
+        "position": 4
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "trace"
+      ]
+    },
+    "MCU_PSSI_D2": {
+      "label": "MCU_PSSI_D2",
+      "maps_to": "PC8",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 5
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "pssi"
+      ]
+    },
+    "MCU_TRACE_D0": {
+      "label": "MCU_TRACE_D0",
+      "maps_to": "PE3",
+      "direction": "output",
+      "location": {
+        "connector": "JMISC",
+        "position": 6
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "trace"
+      ]
+    },
+    "MCU_PSSI_D3": {
+      "label": "MCU_PSSI_D3",
+      "maps_to": "PC9",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 7
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "pssi"
+      ]
+    },
+    "MCU_TRACE_D2": {
+      "label": "MCU_TRACE_D2",
+      "maps_to": "PE5",
+      "direction": "output",
+      "location": {
+        "connector": "JMISC",
+        "position": 8
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "trace"
+      ]
+    },
+    "MCU_PSSI_D4": {
+      "label": "MCU_PSSI_D4",
+      "maps_to": "PE4",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 9
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "pssi"
+      ]
+    },
+    "MCU_TRACE_D3": {
+      "label": "MCU_TRACE_D3",
+      "maps_to": "PE6",
+      "direction": "output",
+      "location": {
+        "connector": "JMISC",
+        "position": 10
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "trace"
+      ]
+    },
+    "MCU_PSSI_D5": {
+      "label": "MCU_PSSI_D5",
+      "maps_to": "PI4",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 11
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "pssi"
+      ]
+    },
+    "MCU_PE7": {
+      "label": "MCU_PE7",
+      "maps_to": "PE7",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 12
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio"
+      ]
+    },
+    "MCU_PSSI_D6": {
+      "label": "MCU_PSSI_D6",
+      "maps_to": "PI6",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 13
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "pssi"
+      ]
+    },
+    "MCU_PE8": {
+      "label": "MCU_PE8",
+      "maps_to": "PE8",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 14
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "gpio"
+      ]
+    },
+    "MCU_PSSI_D7": {
+      "label": "MCU_PSSI_D7",
+      "maps_to": "PI7",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 15
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "pssi"
+      ]
+    },
+    "MCU_I2C4_SCL": {
+      "label": "MCU_I2C4_SCL",
+      "maps_to": "PF14",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 16
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "schematic"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "i2c_scl"
+      ]
+    },
+    "MCU_PSSI_PDCK": {
+      "label": "MCU_PSSI_PDCK",
+      "maps_to": "PD9",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 17
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "pssi"
+      ]
+    },
+    "MCU_I2C4_SDA": {
+      "label": "MCU_I2C4_SDA",
+      "maps_to": "PF15",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 18
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "schematic"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "i2c_sda"
+      ]
+    },
+    "MCU_PSSI_RDY": {
+      "label": "MCU_PSSI_RDY",
+      "maps_to": "PI5",
+      "direction": "unspecified",
+      "location": {
+        "connector": "JMISC",
+        "position": 19
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "pssi"
+      ]
+    },
+    "MCU_OPAMP1_VOUT": {
+      "label": "MCU_OPAMP1_VOUT",
+      "maps_to": "PA3",
+      "direction": "output",
+      "location": {
+        "connector": "JMISC",
+        "position": 20
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "opamp1_vout"
+      ]
+    },
+    "MCU_PSSI_DE": {
+      "label": "MCU_PSSI_DE",
+      "maps_to": "PD8",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 21
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "pssi"
+      ]
+    },
+    "MCU_OPAMP1_VINP": {
+      "label": "MCU_OPAMP1_VINP",
+      "maps_to": "PA0",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 22
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "opamp1_vinp"
+      ]
+    },
+    "MCU_MCO": {
+      "label": "MCU_MCO",
+      "maps_to": "PA8",
+      "direction": "output",
+      "location": {
+        "connector": "JMISC",
+        "position": 23
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "mco"
+      ]
+    },
+    "MCU_OPAMP1_VINM": {
+      "label": "MCU_OPAMP1_VINM",
+      "maps_to": "PA1",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 24
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "opamp1_vinm"
+      ]
+    },
+    "MCU_CRS_SYNC": {
+      "label": "MCU_CRS_SYNC",
+      "maps_to": "PA10",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 25
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mcu",
+      "capabilities": [
+        "crs_sync"
+      ]
+    },
+    "JMISC_26": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMISC",
+        "position": 26
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JMISC_27": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMISC",
+        "position": 27
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "EAR_P_R": {
+      "label": "EAR_P_R",
+      "maps_to": "EAR_P_R",
+      "direction": "output",
+      "location": {
+        "connector": "JMISC",
+        "position": 28
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "pinout"
+        ]
+      },
+      "capabilities": [
+        "audio"
+      ]
+    },
+    "MIC2_INP": {
+      "label": "MIC2_INP",
+      "maps_to": "MIC2_INP",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 29
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "pinout"
+        ]
+      },
+      "capabilities": [
+        "audio"
+      ]
+    },
+    "EAR_M_R": {
+      "label": "EAR_M_R",
+      "maps_to": "EAR_M_R",
+      "direction": "output",
+      "location": {
+        "connector": "JMISC",
+        "position": 30
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "pinout"
+        ]
+      },
+      "capabilities": [
+        "audio"
+      ]
+    },
+    "MIC2_INM": {
+      "label": "MIC2_INM",
+      "maps_to": "MIC2_INM",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 31
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "pinout"
+        ]
+      },
+      "capabilities": [
+        "audio"
+      ]
+    },
+    "LINEOUT_P": {
+      "label": "LINEOUT_P",
+      "maps_to": "LINEOUT_P",
+      "direction": "output",
+      "location": {
+        "connector": "JMISC",
+        "position": 32
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "pinout"
+        ]
+      },
+      "capabilities": [
+        "audio"
+      ]
+    },
+    "MIC2_BIAS": {
+      "label": "MIC2_BIAS",
+      "maps_to": "MIC2_BIAS",
+      "direction": "output",
+      "location": {
+        "connector": "JMISC",
+        "position": 33
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "pinout"
+        ]
+      },
+      "capabilities": [
+        "audio"
+      ]
+    },
+    "LINEOUT_M": {
+      "label": "LINEOUT_M",
+      "maps_to": "LINEOUT_M",
+      "direction": "output",
+      "location": {
+        "connector": "JMISC",
+        "position": 34
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "pinout"
+        ]
+      },
+      "capabilities": [
+        "audio"
+      ]
+    },
+    "JMISC_35": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMISC",
+        "position": 35
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "HPH_L": {
+      "label": "HPH_L",
+      "maps_to": "HPH_L",
+      "direction": "output",
+      "location": {
+        "connector": "JMISC",
+        "position": 36
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "pinout"
+        ]
+      },
+      "capabilities": [
+        "audio"
+      ]
+    },
+    "SOC_GPIO_0_SE0": {
+      "label": "SOC_GPIO_0_SE0",
+      "maps_to": "SOC_GPIO_0_SE0",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 37
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "dedicated_io"
+      ],
+      "notes": "Dedicated interface signal. Do not allocate as general GPIO."
+    },
+    "HPH_R": {
+      "label": "HPH_R",
+      "maps_to": "HPH_R",
+      "direction": "output",
+      "location": {
+        "connector": "JMISC",
+        "position": 38
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "pinout"
+        ]
+      },
+      "capabilities": [
+        "audio"
+      ]
+    },
+    "SOC_GPIO_1_SE0": {
+      "label": "SOC_GPIO_1_SE0",
+      "maps_to": "SOC_GPIO_1_SE0",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 39
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "dedicated_io"
+      ],
+      "notes": "Dedicated interface signal. Do not allocate as general GPIO."
+    },
+    "HPH_REF": {
+      "label": "HPH_REF",
+      "maps_to": "HPH_REF",
+      "direction": "reference",
+      "location": {
+        "connector": "JMISC",
+        "position": 40
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "pinout"
+        ]
+      },
+      "capabilities": [
+        "audio"
+      ]
+    },
+    "SOC_GPIO_2_SE0": {
+      "label": "SOC_GPIO_2_SE0",
+      "maps_to": "SOC_GPIO_2_SE0",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 41
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "dedicated_io"
+      ],
+      "notes": "Dedicated interface signal. Do not allocate as general GPIO."
+    },
+    "HS_DET": {
+      "label": "HS_DET",
+      "maps_to": "HS_DET",
+      "direction": "input",
+      "location": {
+        "connector": "JMISC",
+        "position": 42
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "pinout"
+        ]
+      },
+      "capabilities": [
+        "audio"
+      ]
+    },
+    "SOC_GPIO_3_SE0": {
+      "label": "SOC_GPIO_3_SE0",
+      "maps_to": "SOC_GPIO_3_SE0",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 43
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "dedicated_io"
+      ],
+      "notes": "Dedicated interface signal. Do not allocate as general GPIO."
+    },
+    "JMISC_44": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMISC",
+        "position": 44
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "SOC_GPIO_86_SE0": {
+      "label": "SOC_GPIO_86_SE0",
+      "maps_to": "SOC_GPIO_86_SE0",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 45
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "dedicated_io"
+      ],
+      "notes": "Dedicated interface signal. Do not allocate as general GPIO."
+    },
+    "SOC_GPIO_98": {
+      "label": "SOC_GPIO_98",
+      "maps_to": "SOC_GPIO_98",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 46
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "dedicated_io"
+      ],
+      "notes": "Dedicated interface signal. Do not allocate as general GPIO."
+    },
+    "SOC_GPIO_82_SE0": {
+      "label": "SOC_GPIO_82_SE0",
+      "maps_to": "SOC_GPIO_82_SE0",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 47
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "dedicated_io"
+      ],
+      "notes": "Dedicated interface signal. Do not allocate as general GPIO."
+    },
+    "SOC_GPIO_99": {
+      "label": "SOC_GPIO_99",
+      "maps_to": "SOC_GPIO_99",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 48
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "dedicated_io"
+      ],
+      "notes": "Dedicated interface signal. Do not allocate as general GPIO."
+    },
+    "SOC_GPIO_18": {
+      "label": "SOC_GPIO_18",
+      "maps_to": "SOC_GPIO_18",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 49
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "dedicated_io"
+      ],
+      "notes": "Dedicated interface signal. Do not allocate as general GPIO."
+    },
+    "SOC_GPIO_100": {
+      "label": "SOC_GPIO_100",
+      "maps_to": "SOC_GPIO_100",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 50
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "dedicated_io"
+      ],
+      "notes": "Dedicated interface signal. Do not allocate as general GPIO."
+    },
+    "SOC_GPIO_28": {
+      "label": "SOC_GPIO_28",
+      "maps_to": "SOC_GPIO_28",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 51
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "dedicated_io"
+      ],
+      "notes": "Dedicated interface signal. Do not allocate as general GPIO."
+    },
+    "SOC_GPIO_101": {
+      "label": "SOC_GPIO_101",
+      "maps_to": "SOC_GPIO_101",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 52
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "dedicated_io"
+      ],
+      "notes": "Dedicated interface signal. Do not allocate as general GPIO."
+    },
+    "JMISC_53": {
+      "label": "+3V3",
+      "maps_to": "PWR_3P3V",
+      "direction": "power_output",
+      "location": {
+        "connector": "JMISC",
+        "position": 53
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "shared_with": "3V3"
+    },
+    "JMISC_54": {
+      "label": "+5V",
+      "maps_to": "5V_SYS",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 54
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "shared_with": "5V"
+    },
+    "JMISC_55": {
+      "label": "+3V3",
+      "maps_to": "PWR_3P3V",
+      "direction": "power_output",
+      "location": {
+        "connector": "JMISC",
+        "position": 55
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "shared_with": "3V3"
+    },
+    "JMISC_56": {
+      "label": "+5V",
+      "maps_to": "5V_SYS",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMISC",
+        "position": 56
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "shared_with": "5V"
+    },
+    "JMISC_57": {
+      "label": "+1V8 (IN)",
+      "maps_to": "+1V8",
+      "direction": "unspecified",
+      "location": {
+        "connector": "JMISC",
+        "position": 57
+      },
+      "facts": {
+        "designation": {
+          "value": "+1V8 (IN)",
+          "status": "documented",
+          "source_refs": [
+            "jmisc"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "notes": "Section 9.1 labels this IN. Verify direction before use."
+    },
+    "JMISC_58": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMISC",
+        "position": 58
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JMISC_59": {
+      "label": "VCOIN",
+      "maps_to": "VCOIN",
+      "direction": "power_input",
+      "location": {
+        "connector": "JMISC",
+        "position": 59
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ]
+    },
+    "JMISC_60": {
+      "label": "VBAT",
+      "maps_to": "VBAT",
+      "direction": "power_output",
+      "location": {
+        "connector": "JMISC",
+        "position": 60
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "notes": "Reserved for system design."
+    },
+    "JMEDIA_1": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 1
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JMEDIA_2": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 2
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "MIPI_DSI0_CLK_M": {
+      "label": "MIPI_DSI0_CLK_M",
+      "maps_to": "MIPI_DSI0_CLK_M",
+      "direction": "output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 3
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_dsi"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "MIPI_DSI0_L1_P": {
+      "label": "MIPI_DSI0_L1_P",
+      "maps_to": "MIPI_DSI0_L1_P",
+      "direction": "output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 4
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_dsi"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "MIPI_DSI0_CLK_P": {
+      "label": "MIPI_DSI0_CLK_P",
+      "maps_to": "MIPI_DSI0_CLK_P",
+      "direction": "output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 5
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_dsi"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "MIPI_DSI0_L1_M": {
+      "label": "MIPI_DSI0_L1_M",
+      "maps_to": "MIPI_DSI0_L1_M",
+      "direction": "output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 6
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_dsi"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "JMEDIA_7": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 7
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JMEDIA_8": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 8
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "MIPI_DSI0_L2_M": {
+      "label": "MIPI_DSI0_L2_M",
+      "maps_to": "MIPI_DSI0_L2_M",
+      "direction": "output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 9
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_dsi"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "MIPI_DSI0_L0_P": {
+      "label": "MIPI_DSI0_L0_P",
+      "maps_to": "MIPI_DSI0_L0_P",
+      "direction": "output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 10
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_dsi"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "MIPI_DSI0_L2_P": {
+      "label": "MIPI_DSI0_L2_P",
+      "maps_to": "MIPI_DSI0_L2_P",
+      "direction": "output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 11
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_dsi"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "MIPI_DSI0_L0_M": {
+      "label": "MIPI_DSI0_L0_M",
+      "maps_to": "MIPI_DSI0_L0_M",
+      "direction": "output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 12
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_dsi"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "JMEDIA_13": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 13
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JMEDIA_14": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 14
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "MIPI_DSI0_L3_M": {
+      "label": "MIPI_DSI0_L3_M",
+      "maps_to": "MIPI_DSI0_L3_M",
+      "direction": "output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 15
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_dsi"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "SOC_CAM_MCLK0": {
+      "label": "SOC_CAM_MCLK0",
+      "maps_to": "GPIO_20",
+      "direction": "output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 16
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmedia"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "clock"
+      ]
+    },
+    "MIPI_DSI0_L3_P": {
+      "label": "MIPI_DSI0_L3_P",
+      "maps_to": "MIPI_DSI0_L3_P",
+      "direction": "output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 17
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_dsi"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "SOC_CAM_MCLK1": {
+      "label": "SOC_CAM_MCLK1",
+      "maps_to": "GPIO_21",
+      "direction": "output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 18
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmedia"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "clock"
+      ]
+    },
+    "JMEDIA_19": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 19
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JMEDIA_20": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 20
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "CSI0_C0_LN0_M": {
+      "label": "CSI0_C0_LN0_M",
+      "maps_to": "CSI0_C0_LN0_M",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 21
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CCI_I2C_SDA1": {
+      "label": "CCI_I2C_SDA1",
+      "maps_to": "GPIO_29",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 22
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmedia"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "i2c_sda"
+      ]
+    },
+    "CSI0_B0_LN0_P": {
+      "label": "CSI0_B0_LN0_P",
+      "maps_to": "CSI0_B0_LN0_P",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 23
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CCI_I2C_SCL1": {
+      "label": "CCI_I2C_SCL1",
+      "maps_to": "GPIO_30",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 24
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmedia"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "i2c_scl"
+      ]
+    },
+    "JMEDIA_25": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 25
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JMEDIA_26": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 26
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "CSI0_B1_LN1_M": {
+      "label": "CSI0_B1_LN1_M",
+      "maps_to": "CSI0_B1_LN1_M",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 27
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CSI1_B2_LN3_P": {
+      "label": "CSI1_B2_LN3_P",
+      "maps_to": "CSI1_B2_LN3_P",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 28
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CSI0_A1_LN1_P": {
+      "label": "CSI0_A1_LN1_P",
+      "maps_to": "CSI0_A1_LN1_P",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 29
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CSI1_C2_LN3_M": {
+      "label": "CSI1_C2_LN3_M",
+      "maps_to": "CSI1_C2_LN3_M",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 30
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "JMEDIA_31": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 31
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JMEDIA_32": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 32
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "CSI0_A0_CLK_M": {
+      "label": "CSI0_A0_CLK_M",
+      "maps_to": "CSI0_A0_CLK_M",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 33
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CSI1_C1_LN2_P": {
+      "label": "CSI1_C1_LN2_P",
+      "maps_to": "CSI1_C1_LN2_P",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 34
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CSI0_NC_CLK_P": {
+      "label": "CSI0_NC_CLK_P",
+      "maps_to": "CSI0_NC_CLK_P",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 35
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CSI1_A2_LN2_M": {
+      "label": "CSI1_A2_LN2_M",
+      "maps_to": "CSI1_A2_LN2_M",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 36
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "JMEDIA_37": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 37
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JMEDIA_38": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 38
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "CSI0_A2_LN2_M": {
+      "label": "CSI0_A2_LN2_M",
+      "maps_to": "CSI0_A2_LN2_M",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 39
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CSI1_NC_CLK_P": {
+      "label": "CSI1_NC_CLK_P",
+      "maps_to": "CSI1_NC_CLK_P",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 40
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CSI0_C1_LN2_P": {
+      "label": "CSI0_C1_LN2_P",
+      "maps_to": "CSI0_C1_LN2_P",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 41
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CSI1_A0_CLK_M": {
+      "label": "CSI1_A0_CLK_M",
+      "maps_to": "CSI1_A0_CLK_M",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 42
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "JMEDIA_43": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 43
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JMEDIA_44": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 44
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "CSI0_C2_LN3_M": {
+      "label": "CSI0_C2_LN3_M",
+      "maps_to": "CSI0_C2_LN3_M",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 45
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CSI1_A1_LN1_P": {
+      "label": "CSI1_A1_LN1_P",
+      "maps_to": "CSI1_A1_LN1_P",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 46
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CSI0_B2_LN3_P": {
+      "label": "CSI0_B2_LN3_P",
+      "maps_to": "CSI0_B2_LN3_P",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 47
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CSI1_B1_LN1_M": {
+      "label": "CSI1_B1_LN1_M",
+      "maps_to": "CSI1_B1_LN1_M",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 48
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "JMEDIA_49": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 49
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JMEDIA_50": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 50
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "CCI_I2C_SCL0": {
+      "label": "CCI_I2C_SCL0",
+      "maps_to": "GPIO_23",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 51
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmedia"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "i2c_scl"
+      ]
+    },
+    "CSI1_B0_LN0_P": {
+      "label": "CSI1_B0_LN0_P",
+      "maps_to": "CSI1_B0_LN0_P",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 52
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "CCI_I2C_SDA0": {
+      "label": "CCI_I2C_SDA0",
+      "maps_to": "GPIO_22",
+      "direction": "bidirectional",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 53
+      },
+      "facts": {
+        "logic_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 1.8
+          },
+          "status": "documented",
+          "source_refs": [
+            "jmedia"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "i2c_sda"
+      ]
+    },
+    "CSI1_C0_LN0_M": {
+      "label": "CSI1_C0_LN0_M",
+      "maps_to": "CSI1_C0_LN0_M",
+      "direction": "input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 54
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "processor": "mpu",
+      "capabilities": [
+        "mipi_csi2"
+      ],
+      "notes": "D-PHY differential pair member."
+    },
+    "JMEDIA_55": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 55
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JMEDIA_56": {
+      "label": "GND",
+      "maps_to": "GND",
+      "direction": "power_return",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 56
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "ground"
+      ],
+      "shared_with": "GND"
+    },
+    "JMEDIA_57": {
+      "label": "VIN",
+      "maps_to": "DC_IN",
+      "direction": "power_input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 57
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "shared_with": "VIN"
+    },
+    "JMEDIA_58": {
+      "label": "+3V3",
+      "maps_to": "PWR_3P3V",
+      "direction": "power_output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 58
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "shared_with": "3V3"
+    },
+    "JMEDIA_59": {
+      "label": "VIN",
+      "maps_to": "DC_IN",
+      "direction": "power_input",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 59
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "shared_with": "VIN"
+    },
+    "JMEDIA_60": {
+      "label": "+3V3",
+      "maps_to": "PWR_3P3V",
+      "direction": "power_output",
+      "location": {
+        "connector": "JMEDIA",
+        "position": 60
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia",
+          "ds"
+        ]
+      },
+      "capabilities": [
+        "power"
+      ],
+      "shared_with": "3V3"
+    }
+  },
+  "interfaces": {
+    "USART1": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital"
+        ]
+      },
+      "type": "uart",
+      "processor": "mcu",
+      "connector_refs": [
+        "JDIGITAL"
+      ],
+      "signals": {
+        "rx": "D0",
+        "tx": "D1"
+      }
+    },
+    "FDCAN1": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital"
+        ]
+      },
+      "type": "can_controller",
+      "processor": "mcu",
+      "connector_refs": [
+        "JDIGITAL"
+      ],
+      "signals": {
+        "tx": "D4",
+        "rx": "D5"
+      },
+      "notes": "Logic-level signals. Use an external CAN transceiver for a physical bus."
+    },
+    "I2C2": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "examples"
+        ]
+      },
+      "type": "i2c",
+      "processor": "mcu",
+      "connector_refs": [
+        "JDIGITAL"
+      ],
+      "signals": {
+        "sda": "D20",
+        "scl": "D21"
+      },
+      "notes": "Default Wire route."
+    },
+    "I2C3": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog"
+        ]
+      },
+      "type": "i2c",
+      "processor": "mcu",
+      "connector_refs": [
+        "JANALOG"
+      ],
+      "signals": {
+        "sda": "A4",
+        "scl": "A5"
+      },
+      "notes": "Alternate functions on analog pads."
+    },
+    "I2C4_QWIIC": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "qwiic",
+          "examples"
+        ]
+      },
+      "type": "i2c",
+      "processor": "mcu",
+      "connector_refs": [
+        "QWIIC"
+      ],
+      "signals": {
+        "sda": "QWIIC_SDA",
+        "scl": "QWIIC_SCL"
+      },
+      "notes": "Wire1 route, 3.3 V only."
+    },
+    "I2C4_JMISC": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "type": "i2c",
+      "processor": "mcu",
+      "connector_refs": [
+        "JMISC"
+      ],
+      "signals": {
+        "sda": "MCU_I2C4_SDA",
+        "scl": "MCU_I2C4_SCL"
+      },
+      "notes": "Same I2C4 controller, alternate pads."
+    },
+    "SPI2_digital": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital"
+        ]
+      },
+      "type": "spi",
+      "processor": "mcu",
+      "connector_refs": [
+        "JDIGITAL"
+      ],
+      "signals": {
+        "ss": "D10",
+        "mosi": "D11",
+        "miso": "D12",
+        "sck": "D13"
+      }
+    },
+    "SPI2_header": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jspi"
+        ]
+      },
+      "type": "spi",
+      "processor": "mcu",
+      "connector_refs": [
+        "JSPI"
+      ],
+      "signals": {
+        "mosi": "JSPI_MOSI",
+        "miso": "JSPI_MISO",
+        "sck": "JSPI_SCK"
+      }
+    },
+    "PWM": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "manual",
+          "examples"
+        ]
+      },
+      "type": "pwm",
+      "processor": "mcu",
+      "connector_refs": [
+        "JDIGITAL"
+      ],
+      "signals": {
+        "TIM1": [
+          "D5",
+          "D11"
+        ],
+        "TIM3": [
+          "D3",
+          "D6"
+        ],
+        "TIM4": [
+          "D9",
+          "D10"
+        ]
+      },
+      "notes": "Each timer pair shares a frequency. Avoid incompatible servo and PWM periods on one timer."
+    },
+    "ADC": {
+      "facts": {
+        "resolution": {
+          "value": {
+            "dimension": "resolution",
+            "unit": "bit",
+            "rating_kind": "resolution",
+            "values": [
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "status": "documented",
+          "source_refs": [
+            "manual",
+            "examples"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "examples"
+        ]
+      },
+      "type": "adc",
+      "processor": "mcu",
+      "connector_refs": [
+        "JANALOG"
+      ],
+      "signals": {
+        "inputs": [
+          "A0",
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ]
+      }
+    },
+    "DAC": {
+      "facts": {
+        "resolution": {
+          "value": {
+            "dimension": "resolution",
+            "unit": "bit",
+            "rating_kind": "resolution",
+            "values": [
+              8,
+              10,
+              12
+            ]
+          },
+          "status": "documented",
+          "source_refs": [
+            "manual",
+            "examples"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "examples"
+        ]
+      },
+      "type": "dac",
+      "processor": "mcu",
+      "connector_refs": [
+        "JANALOG"
+      ],
+      "signals": {
+        "DAC0": "A0",
+        "DAC1": "A1"
+      }
+    },
+    "OPAMP2": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog",
+          "jdigital"
+        ]
+      },
+      "type": "opamp",
+      "processor": "mcu",
+      "connector_refs": [
+        "JANALOG",
+        "JDIGITAL"
+      ],
+      "signals": {
+        "positive": "A2",
+        "negative": "A3",
+        "output": "D3"
+      }
+    },
+    "OPAMP1": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "type": "opamp",
+      "processor": "mcu",
+      "connector_refs": [
+        "JMISC"
+      ],
+      "signals": {
+        "positive": "MCU_OPAMP1_VINP",
+        "negative": "MCU_OPAMP1_VINM",
+        "output": "MCU_OPAMP1_VOUT"
+      }
+    },
+    "SE4": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jctl"
+        ]
+      },
+      "type": "uart",
+      "processor": "mpu",
+      "connector_refs": [
+        "JCTL"
+      ],
+      "signals": {
+        "tx": "SOC_SE4_TX",
+        "rx": "SOC_SE4_RX"
+      },
+      "notes": "1.8 V system console."
+    },
+    "PSSI": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "type": "pssi",
+      "processor": "mcu",
+      "connector_refs": [
+        "JMISC"
+      ],
+      "signals": {
+        "D0": "MCU_PSSI_D0",
+        "D1": "MCU_PSSI_D1",
+        "D2": "MCU_PSSI_D2",
+        "D3": "MCU_PSSI_D3",
+        "D4": "MCU_PSSI_D4",
+        "D5": "MCU_PSSI_D5",
+        "D6": "MCU_PSSI_D6",
+        "D7": "MCU_PSSI_D7",
+        "PDCK": "MCU_PSSI_PDCK",
+        "RDY": "MCU_PSSI_RDY",
+        "DE": "MCU_PSSI_DE"
+      }
+    },
+    "TRACE": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc"
+        ]
+      },
+      "type": "trace",
+      "processor": "mcu",
+      "connector_refs": [
+        "JMISC"
+      ],
+      "signals": {
+        "CLK": "MCU_TRACE_CLK",
+        "D0": "MCU_TRACE_D0",
+        "D2": "MCU_TRACE_D2",
+        "D3": "MCU_TRACE_D3"
+      }
+    },
+    "audio": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "pinout"
+        ]
+      },
+      "type": "audio",
+      "processor": "mpu",
+      "connector_refs": [
+        "JMISC"
+      ],
+      "signals": {
+        "EAR_P_R": "EAR_P_R",
+        "MIC2_INP": "MIC2_INP",
+        "EAR_M_R": "EAR_M_R",
+        "MIC2_INM": "MIC2_INM",
+        "LINEOUT_P": "LINEOUT_P",
+        "MIC2_BIAS": "MIC2_BIAS",
+        "LINEOUT_M": "LINEOUT_M",
+        "HPH_L": "HPH_L",
+        "HPH_R": "HPH_R",
+        "HPH_REF": "HPH_REF",
+        "HS_DET": "HS_DET"
+      },
+      "notes": "Analog endpoints via PMIC."
+    },
+    "DSI0": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "type": "mipi_dsi",
+      "processor": "mpu",
+      "connector_refs": [
+        "JMEDIA"
+      ],
+      "signals": {
+        "CLK_M": "MIPI_DSI0_CLK_M",
+        "L1_P": "MIPI_DSI0_L1_P",
+        "CLK_P": "MIPI_DSI0_CLK_P",
+        "L1_M": "MIPI_DSI0_L1_M",
+        "L2_M": "MIPI_DSI0_L2_M",
+        "L0_P": "MIPI_DSI0_L0_P",
+        "L2_P": "MIPI_DSI0_L2_P",
+        "L0_M": "MIPI_DSI0_L0_M",
+        "L3_M": "MIPI_DSI0_L3_M",
+        "L3_P": "MIPI_DSI0_L3_P"
+      }
+    },
+    "CSI0": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "type": "mipi_csi2",
+      "processor": "mpu",
+      "connector_refs": [
+        "JMEDIA"
+      ],
+      "signals": {
+        "C0_LN0_M": "CSI0_C0_LN0_M",
+        "B0_LN0_P": "CSI0_B0_LN0_P",
+        "B1_LN1_M": "CSI0_B1_LN1_M",
+        "A1_LN1_P": "CSI0_A1_LN1_P",
+        "A0_CLK_M": "CSI0_A0_CLK_M",
+        "NC_CLK_P": "CSI0_NC_CLK_P",
+        "A2_LN2_M": "CSI0_A2_LN2_M",
+        "C1_LN2_P": "CSI0_C1_LN2_P",
+        "C2_LN3_M": "CSI0_C2_LN3_M",
+        "B2_LN3_P": "CSI0_B2_LN3_P"
+      }
+    },
+    "CSI1": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "type": "mipi_csi2",
+      "processor": "mpu",
+      "connector_refs": [
+        "JMEDIA"
+      ],
+      "signals": {
+        "B2_LN3_P": "CSI1_B2_LN3_P",
+        "C2_LN3_M": "CSI1_C2_LN3_M",
+        "C1_LN2_P": "CSI1_C1_LN2_P",
+        "A2_LN2_M": "CSI1_A2_LN2_M",
+        "NC_CLK_P": "CSI1_NC_CLK_P",
+        "A0_CLK_M": "CSI1_A0_CLK_M",
+        "A1_LN1_P": "CSI1_A1_LN1_P",
+        "B1_LN1_M": "CSI1_B1_LN1_M",
+        "B0_LN0_P": "CSI1_B0_LN0_P",
+        "C0_LN0_M": "CSI1_C0_LN0_M"
+      }
+    },
+    "CCI0": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "type": "i2c",
+      "processor": "mpu",
+      "connector_refs": [
+        "JMEDIA"
+      ],
+      "signals": {
+        "sda": "CCI_I2C_SDA0",
+        "scl": "CCI_I2C_SCL0"
+      },
+      "notes": "Dedicated camera control."
+    },
+    "CCI1": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "type": "i2c",
+      "processor": "mpu",
+      "connector_refs": [
+        "JMEDIA"
+      ],
+      "signals": {
+        "sda": "CCI_I2C_SDA1",
+        "scl": "CCI_I2C_SCL1"
+      },
+      "notes": "Dedicated camera control."
+    },
+    "camera_clocks": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmedia"
+        ]
+      },
+      "type": "clock",
+      "processor": "mpu",
+      "connector_refs": [
+        "JMEDIA"
+      ],
+      "signals": {
+        "mclk": [
+          "SOC_CAM_MCLK0",
+          "SOC_CAM_MCLK1"
+        ]
+      }
+    },
+    "usb": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds",
+          "manual"
+        ]
+      },
+      "type": "usb",
+      "processor": "mpu",
+      "connector_refs": [
+        "JUSB1"
+      ],
+      "signals": {},
+      "notes": "USB 3.1 role switching. DisplayPort Alt Mode reduces USB data speed."
+    },
+    "displayport": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds"
+        ]
+      },
+      "type": "custom",
+      "processor": "mpu",
+      "connector_refs": [
+        "JUSB1"
+      ],
+      "signals": {},
+      "notes": "DisplayPort Alt Mode via ANX7625.",
+      "description": "DisplayPort Alt Mode via ANX7625."
+    }
+  },
+  "resource_conflicts": {
+    "spi2": {
+      "policy": "at_most_one_active",
+      "participants": [
+        "interface:SPI2_header",
+        "interface:SPI2_digital"
+      ],
+      "notes": "Only one header can use SPI2 at a time.",
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout",
+          "jspi",
+          "jdigital"
+        ]
+      }
+    },
+    "display": {
+      "policy": "at_most_one_active",
+      "participants": [
+        "interface:displayport",
+        "interface:DSI0"
+      ],
+      "notes": "The DSI source is multiplexed between USB-C and JMEDIA.",
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds",
+          "jmedia"
+        ]
+      }
+    }
+  },
+  "constraints": {
+    "dram": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds",
+          "manual",
+          "pinout"
+        ]
+      },
+      "kind": "source_conflict",
+      "rule": "Manual and pinout say LPDDR4. Use LPDDR4X per datasheet §2.2.1.",
+      "targets": [
+        "processor:mpu"
+      ]
+    },
+    "pmic": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds",
+          "manual",
+          "pinout"
+        ]
+      },
+      "kind": "source_conflict",
+      "rule": "Manual overview names PM4145. Use PM4125 per datasheet §§3.3 and 4.3, also shown on pinout p. 1.",
+      "targets": [
+        "power_domain:VREG_L15A_1P8V"
+      ]
+    },
+    "input_tolerance": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "janalog",
+          "pinout"
+        ]
+      },
+      "kind": "source_conflict",
+      "rule": "Pinout p. 1 excludes only A0 and A1 from 5 V tolerance. Datasheet §§9.6–9.7 also exclude D3 (PB0, 3.6 V ceiling). Never apply 5 V to any of these three. Other FT input tolerance does not imply 5 V outputs.",
+      "targets": [
+        "pin:D3",
+        "pin:A0",
+        "pin:A1"
+      ]
+    },
+    "jmisc_1v8": {
+      "facts": {
+        "direction": {
+          "status": "conflicting",
+          "claims": [
+            {
+              "value": "input",
+              "source_refs": [
+                "jmisc"
+              ]
+            },
+            {
+              "value": "output",
+              "source_refs": [
+                "ds"
+              ]
+            }
+          ],
+          "notes": "JMISC 57 only. The detailed table labels the pin IN, but the electrical direction needs confirmation."
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds",
+          "jmisc"
+        ]
+      },
+      "kind": "source_conflict",
+      "rule": "Datasheet §2.2.3 says OUT while §9.1 says IN for JMISC 57. Retain the table designation in notes and leave usable direction unspecified. Verify the board revision before driving or loading this rail.",
+      "targets": [
+        "pin:JMISC_57"
+      ]
+    },
+    "system_supply": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds",
+          "jmisc",
+          "jspi",
+          "janalog"
+        ]
+      },
+      "kind": "source_conflict",
+      "rule": "Output labels in §2.2.3 and the header tables omit the input function. Section 3.1 and detailed pin notes permit regulated 5 V input on all three headers. The 3 A input limit is not an output rating.",
+      "targets": [
+        "power_domain:5V_SYS"
+      ]
+    },
+    "adc_range": {
+      "facts": {
+        "input_voltage": {
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "operating",
+            "min": 0,
+            "max": 3.3,
+            "conditions": "At nominal VREF+ of 3.3 V. Actual upper bound is VREF+."
+          },
+          "status": "documented",
+          "source_refs": [
+            "janalog"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "janalog"
+        ]
+      },
+      "kind": "limit",
+      "rule": "Keep A0 and A1 between ground and VREF+ (approximately 3.3 V). VDD + 0.3 V is an absolute maximum, outside normal operation.",
+      "targets": [
+        "pin:A0",
+        "pin:A1"
+      ]
+    },
+    "levels": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "ds",
+          "jctl",
+          "jmisc",
+          "jmedia"
+        ]
+      },
+      "kind": "warning",
+      "rule": "Use level translation between incompatible 1.8 V and 3.3 V logic. Keep analog audio and MIPI pairs separate from GPIO. JCTL logic is 1.8 V only.",
+      "targets": [
+        "connector:JCTL",
+        "connector:JMISC",
+        "connector:JMEDIA"
+      ]
+    },
+    "i2c4": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jmisc",
+          "qwiic",
+          "schematic"
+        ]
+      },
+      "kind": "condition",
+      "rule": "PD12/PD13 and PF14/PF15 are distinct pad routes for one I2C4 peripheral. Do not count them as independent controllers.",
+      "targets": [
+        "interface:I2C4_QWIIC",
+        "interface:I2C4_JMISC"
+      ]
+    },
+    "mux": {
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "jdigital",
+          "janalog",
+          "manual"
+        ]
+      },
+      "kind": "condition",
+      "rule": "Select compatible alternate functions per pad. In particular, D5 is shared by CAN RX and PWM. A4/A5 are separate from D20/D21.",
+      "targets": [
+        "connector:JDIGITAL",
+        "connector:JANALOG"
+      ]
+    }
+  }
+}
