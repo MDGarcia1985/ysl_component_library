@@ -3,32 +3,32 @@
   "definitions": [
     {
       "path": "hardware/controllers/arduino/uno_q/definition.yml",
-      "sha256": "4f6b77e023198884c1cae9aedf50c3148113def4ad0eb4a84649673811462dd4"
+      "sha256": "4ace2cc7c0d8e5f341c908982dcb249d2b8c2dd913a6e0e60d4cc85b06db7c3d"
     },
     {
       "path": "hardware/controllers/arduino/uno_r3/definition.yml",
-      "sha256": "75d1a787a0bc25efe6ea6e8b0a28a13e99536c6faf3a5f4a5891aef3410bf424"
+      "sha256": "76db65af3b18d897dbc196e50f353f59e80990a5fffaba06e29a0fd7c9cd2682"
     },
     {
       "path": "hardware/controllers/arduino/ventuno_q/definition.yml",
-      "sha256": "db3c7fe1af1a69a61dae54787cf7f70b5222a9c066284c75e7f83e455d6826c2"
+      "sha256": "4a6507e21a50965f567ddd6533ede3464be9c8bf6c6901ac98bda2916d31fc53"
     },
     {
       "path": "hardware/controllers/holybro/pixhawk_6c/definition.yml",
-      "sha256": "d9d9e38bd2d2f51fa223d28180f2a88628065b410b13f93d2e2999b1e1d4e108"
+      "sha256": "dcf1113b17db563a9d55f1388c8cc81fc9220721790e45156093739eb879ff00"
     },
     {
       "path": "hardware/controllers/microchip/attiny_x5/definition.yml",
-      "sha256": "ad4941e41c70630117326bc7bc72eb97260a83827acb7acab92a480eaba3a5e7"
+      "sha256": "d3c444e025e8bafa9c1795ecea56f1a2202adf4ed644306dda6ad17479c0e025"
     },
     {
       "path": "hardware/drivers/ti/l293_family/definition.yml",
-      "sha256": "f06b44363eb83aede66911784cade72d2bf87dd2da7a9556cac2ad2a9d54dbaf"
+      "sha256": "0acea50318d20efcade6d0081765c80cd0562fe32aea3cd1da0512325fedca57"
     },
     {
       "path": "hardware/sensors/generic/hc_sr04/definition.yml",
-      "sha256": "87df349469095a0b91948b5d6a126b147656ce3700520abc6e47c6f31ca576a6"
+      "sha256": "fcf15f82bce844292f6806d99a2a5e4abe5d02a549bf9241b748930b6b467b4a"
     }
   ],
-  "schema_version": "1.0.0-draft.1"
+  "schema_version": "1.0.0"
 }

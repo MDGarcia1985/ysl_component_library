@@ -95,7 +95,7 @@ def index_document(directory):
     return {
         'algorithm': 'sha256-definition-bytes-v1',
         'definitions': definitions,
-        'schema_version': '1.0.0-draft.1',
+        'schema_version': '1.0.0',
     }
 
 
@@ -111,7 +111,7 @@ class QueryContractTests(unittest.TestCase):
         self.assertEqual(document['envelope'], {
             'contract': 'ysl-components-query',
             'revision': '1',
-            'schema_version': '1.0.0-draft.1',
+            'schema_version': '1.0.0',
         })
         self.assertEqual(document['operation'], operation)
         self.assertFalse(document['safety']['connection_asserted_safe'])

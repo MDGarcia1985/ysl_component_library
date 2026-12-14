@@ -1,4 +1,4 @@
-<!-- Generated from definition.yml; SHA-256: 87df349469095a0b91948b5d6a126b147656ce3700520abc6e47c6f31ca576a6. Do not edit manually. -->
+<!-- Generated from definition.yml; SHA-256: fcf15f82bce844292f6806d99a2a5e4abe5d02a549bf9241b748930b6b467b4a. Do not edit manually. -->
 # HC-SR04
 
 [Catalog](../../../../docs/catalog.md) · [Hardware YAML](definition.yml)
@@ -10,7 +10,7 @@ This reference preserves documented and uncited source statements. Schema valida
 | Property | Value |
 | --- | --- |
 | ID | generic/hc-sr04 |
-| Schema version | 1.0.0-draft.1 |
+| Schema version | 1.0.0 |
 | Kind | module |
 | Manufacturer | Unknown: Manufacturer not specified in the original definition. |
 | Legacy aliases | hc_sr04 |

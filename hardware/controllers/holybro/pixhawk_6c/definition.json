@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0-draft.1",
+  "schema_version": "1.0.0",
   "id": "holybro/pixhawk-6c",
   "name": "Pixhawk 6C",
   "category": "controllers",

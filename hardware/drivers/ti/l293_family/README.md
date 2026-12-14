@@ -1,4 +1,4 @@
-<!-- Generated from definition.yml; SHA-256: f06b44363eb83aede66911784cade72d2bf87dd2da7a9556cac2ad2a9d54dbaf. Do not edit manually. -->
+<!-- Generated from definition.yml; SHA-256: 0acea50318d20efcade6d0081765c80cd0562fe32aea3cd1da0512325fedca57. Do not edit manually. -->
 # L293 / L293D
 
 [Catalog](../../../../docs/catalog.md) · [Hardware YAML](definition.yml)
@@ -10,7 +10,7 @@ This reference preserves documented and uncited source statements. Schema valida
 | Property | Value |
 | --- | --- |
 | ID | ti/l293-family |
-| Schema version | 1.0.0-draft.1 |
+| Schema version | 1.0.0 |
 | Kind | ic_family |
 | Manufacturer | Texas Instruments |
 | Legacy aliases | l293_family |

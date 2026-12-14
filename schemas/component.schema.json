@@ -1,16 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:ysl:schema:component:1.0.0-draft.1",
-  "title": "Hardware component — review draft",
-  "$comment": "Draft for human review, not adopted by the hardware catalog. Related decision: DEV-2026-11-19-004.",
-  "x-ysl-review-status": "draft-not-approved",
+  "$id": "urn:ysl:schema:component:1.0.0",
+  "title": "Hardware component",
+  "$comment": "YSL hardware schema 1.0.0. See DEV-2026-12-14-002.",
+  "x-ysl-review-status": "approved",
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": "1.0.0-draft.1"
+      "const": "1.0.0"
     },
     "id": {
-      "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/component_id"
+      "$ref": "urn:ysl:schema:common:1.0.0#/$defs/component_id"
     },
     "name": {
       "type": "string",
@@ -95,135 +95,135 @@
       "uniqueItems": true
     },
     "provenance": {
-      "$ref": "urn:ysl:schema:provenance:1.0.0-draft.1#/$defs/provenance"
+      "$ref": "urn:ysl:schema:provenance:1.0.0#/$defs/provenance"
     },
     "sources": {
-      "$ref": "urn:ysl:schema:provenance:1.0.0-draft.1#/$defs/sources"
+      "$ref": "urn:ysl:schema:provenance:1.0.0#/$defs/sources"
     },
     "verification": {
-      "$ref": "urn:ysl:schema:provenance:1.0.0-draft.1#/$defs/verification"
+      "$ref": "urn:ysl:schema:provenance:1.0.0#/$defs/verification"
     },
     "facts": {
-      "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/facts"
+      "$ref": "urn:ysl:schema:common:1.0.0#/$defs/facts"
     },
     "pins": {
       "type": "object",
       "propertyNames": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "additionalProperties": {
-        "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/pin"
+        "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/pin"
       },
       "minProperties": 1
     },
     "connectors": {
       "type": "object",
       "propertyNames": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "additionalProperties": {
-        "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/connector"
+        "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/connector"
       },
       "minProperties": 0
     },
     "interfaces": {
       "type": "object",
       "propertyNames": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "additionalProperties": {
-        "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/interface"
+        "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/interface"
       },
       "minProperties": 0
     },
     "onboard_components": {
       "type": "object",
       "propertyNames": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "additionalProperties": {
-        "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/part"
+        "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/part"
       },
       "minProperties": 0
     },
     "features": {
       "type": "object",
       "propertyNames": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "additionalProperties": {
-        "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/feature"
+        "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/feature"
       },
       "minProperties": 0
     },
     "variants": {
       "type": "object",
       "propertyNames": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "additionalProperties": {
-        "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/variant"
+        "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/variant"
       },
       "minProperties": 0
     },
     "profiles": {
       "type": "object",
       "propertyNames": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "additionalProperties": {
-        "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/profile"
+        "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/profile"
       },
       "minProperties": 0
     },
     "connections": {
       "type": "object",
       "propertyNames": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "additionalProperties": {
-        "$ref": "urn:ysl:schema:relations:1.0.0-draft.1#/$defs/connection"
+        "$ref": "urn:ysl:schema:relations:1.0.0#/$defs/connection"
       },
       "minProperties": 0
     },
     "resource_conflicts": {
       "type": "object",
       "propertyNames": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "additionalProperties": {
-        "$ref": "urn:ysl:schema:relations:1.0.0-draft.1#/$defs/resource_conflict"
+        "$ref": "urn:ysl:schema:relations:1.0.0#/$defs/resource_conflict"
       },
       "minProperties": 0
     },
     "power_domains": {
       "type": "object",
       "propertyNames": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "additionalProperties": {
-        "$ref": "urn:ysl:schema:relations:1.0.0-draft.1#/$defs/power_domain"
+        "$ref": "urn:ysl:schema:relations:1.0.0#/$defs/power_domain"
       },
       "minProperties": 0
     },
     "constraints": {
       "type": "object",
       "propertyNames": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "additionalProperties": {
-        "$ref": "urn:ysl:schema:relations:1.0.0-draft.1#/$defs/constraint"
+        "$ref": "urn:ysl:schema:relations:1.0.0#/$defs/constraint"
       },
       "minProperties": 0
     },
     "board": {
-      "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/board"
+      "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/board"
     },
     "ic_family": {
-      "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/ic_family"
+      "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/ic_family"
     },
     "module": {
-      "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/module"
+      "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/module"
     },
     "notes": {
       "type": "string",

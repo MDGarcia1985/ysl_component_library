@@ -115,12 +115,12 @@ class PackagingContractTests(unittest.TestCase):
         self.assertEqual(called, [APPROVED_CANDIDATE])
         self.assertNotIn('twine', (ROOT / 'src/ysl_components/packaging.py').read_text(encoding='utf-8'))
 
-    def test_repository_inputs_still_match_the_g4_digests(self):
+    def test_archived_inputs_match_the_g4_digests(self):
         """Purpose: AC-505. Design: Literal digests, not a regenerated inventory.
         Workflow: Before the build. Data Handoff: Assertions.
         """
         for relative, digest in APPROVED_FILES.items():
-            preserved = 'docs/evidence/catalog-expansion-2026-12-03/identity-registry.g4.json' if relative == 'schemas/identity-registry.json' else relative
+            preserved = f'docs/evidence/schema-1.0.0/g4/{relative}.txt'
             self.assertEqual(sha256(ROOT / preserved), digest, relative)
         project = tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))
         self.assertFalse(project['tool']['ysl_component_library']['publish_authorized'])

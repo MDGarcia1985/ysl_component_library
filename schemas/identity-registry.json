@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0.0-draft.1",
-  "status": "proposed",
+  "schema_version": "1.0.0",
+  "status": "approved",
   "entries": [
     {
       "id": "arduino/uno-r3",

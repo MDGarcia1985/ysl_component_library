@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0-draft.1",
+  "schema_version": "1.0.0",
   "id": "arduino/uno-q",
   "name": "Arduino UNO Q",
   "category": "controllers",

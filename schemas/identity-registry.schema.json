@@ -1,16 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:ysl:schema:identity-registry:1.0.0-draft.1",
-  "title": "Proposed identity registry — review draft",
-  "$comment": "Draft for human review, not adopted by the hardware catalog. Related decision: DEV-2026-11-19-004.",
-  "x-ysl-review-status": "draft-not-approved",
+  "$id": "urn:ysl:schema:identity-registry:1.0.0",
+  "title": "Identity registry",
+  "$comment": "YSL hardware schema 1.0.0. See DEV-2026-12-14-002.",
+  "x-ysl-review-status": "approved",
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": "1.0.0-draft.1"
+      "const": "1.0.0"
     },
     "status": {
-      "const": "proposed"
+      "const": "approved"
     },
     "entries": {
       "type": "array",
@@ -18,7 +18,7 @@
         "type": "object",
         "properties": {
           "id": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/component_id"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/component_id"
           },
           "kind": {
             "enum": [
@@ -28,7 +28,7 @@
             ]
           },
           "definition_path": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/path"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/path"
           },
           "legacy_aliases": {
             "type": "array",
@@ -43,7 +43,7 @@
           "variant_selectors": {
             "type": "array",
             "items": {
-              "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+              "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
             },
             "minItems": 0,
             "uniqueItems": true
@@ -51,7 +51,7 @@
           "profile_selectors": {
             "type": "array",
             "items": {
-              "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+              "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
             },
             "minItems": 0,
             "uniqueItems": true

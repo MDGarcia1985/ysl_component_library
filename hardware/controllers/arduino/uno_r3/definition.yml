@@ -4,7 +4,7 @@
 # Schema/ID migration; original source bytes are retained in docs/evidence/migration-2026-11-19/before/.
 # Related decision: DEV-2026-11-19-005. No bench verification is implied.
 
-schema_version: 1.0.0-draft.1
+schema_version: 1.0.0
 id: arduino/uno-r3
 name: Arduino Uno R3
 category: controllers

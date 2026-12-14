@@ -45,7 +45,7 @@ Existing examples:
 ## YAML conventions
 
 All definitions use the [approved common schema](schemas/README.md) at
-`1.0.0-draft.1`. Use the closest current definition as a starting point, preserve
+`1.0.0`. Use the closest current definition as a starting point, preserve
 stable IDs and aliases, and run schema/semantic/migration checks after edits.
 
 ### Formatting
@@ -145,7 +145,7 @@ available as `PYTHONPATH=src python -m ysl_components --catalog . validate` and
 the other operations in the [query contract](docs/planning/CLI_QUERY_CONTRACT.md).
 There is still no installed command. See [README.md](README.md#local-syntax-check) for the optional syntax
 check using Python and PyYAML. `python -m unittest discover -s tests -v` checks the
-current layout/enrichment, generated references, schema draft, and query contract.
+current layout/enrichment, generated references, schema, and query contract.
 Schema and query checks require jsonschema and referencing as well as PyYAML. These local checks do not
 replace an independent acceptance suite or establish electrical correctness.
 
@@ -187,10 +187,10 @@ decision entry.
 
 The planned catalog/CLI migration follows the
 [phased implementation plan](docs/planning/CLI_IMPLEMENTATION_PLAN.md) and
-[test-first acceptance contracts](docs/planning/CLI_ACCEPTANCE_TESTS.md). The proposed
+[test-first acceptance contracts](docs/planning/CLI_ACCEPTANCE_TESTS.md). The original
 schema/ID candidate was explicitly approved by the user, P2 migration was
-approved at G2 for that draft, and local queries now follow the query contract.
-The user approved G3 for that query draft. A later statement authorized G4
+approved at G2, and local queries now follow the query contract.
+The user approved G3 for the query contract. A later statement authorized G4
 packaging of the five-definition catalog
 ([g4-catalog-approval-2026-11-19.md](docs/reviews/g4-catalog-approval-2026-11-19.md)).
 That statement does not authorize publication. G5 has not accepted the installed package.

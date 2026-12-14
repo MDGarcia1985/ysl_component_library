@@ -263,7 +263,7 @@ def build_pages(root):
         rows.append('| ' + ' | '.join([cell(parts[0]), cell(parts[1]), cell(identity), reference, f'[YAML]({local_link(definition, root / "docs/catalog.md")})', str(len(board.get('source', {}).get('discrepancies', [])))]) + ' |')
     catalog += table(['Category', 'Namespace', 'ID', 'Reference page', 'Definition', 'Recorded source issues'], [])[:-1] + rows + ['']
     catalog += ['## Status', '',
-                'These pages are generated from the migrated definitions. The user approved G3 for the local query draft. The cross-reference is [g3-approval-2026-11-19.md](reviews/g3-approval-2026-11-19.md). This generated page is not that approval.', '',
+                'These pages are generated from the migrated definitions. The user approved G3 for the local query contract. The cross-reference is [g3-approval-2026-11-19.md](reviews/g3-approval-2026-11-19.md). This generated page is not that approval.', '',
                 'Regenerate from the repository root:', '',
                 '```shell', 'python src/ysl_components/reference_pages.py', '```', '',
                 'Component README files and this catalog are generated. Guidance under a component `sources/` directory is authored separately. Local queries use `python -m ysl_components` with an explicit catalog path. Packaging is disabled until a later human G4 decision.', '']

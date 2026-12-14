@@ -23,7 +23,7 @@ def refresh(root, selected=(), check=False):
         found.add(board['id'])
     if set(selected) - found:
         raise ValueError('Unknown component IDs: ' + ', '.join(sorted(set(selected) - found)))
-    outputs[root / 'catalog-index.json'] = json.dumps({'algorithm': 'sha256-definition-bytes-v1', 'definitions': definitions, 'schema_version': '1.0.0-draft.1'}, indent=2) + '\n'
+    outputs[root / 'catalog-index.json'] = json.dumps({'algorithm': 'sha256-definition-bytes-v1', 'definitions': definitions, 'schema_version': '1.0.0'}, indent=2) + '\n'
     pages = runpy.run_path(str(root / 'src/ysl_components/reference_pages.py'))['build_pages'](root)
     outputs.update({root / path: content for path, content in pages.items()})
     stale = []

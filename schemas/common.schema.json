@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:ysl:schema:common:1.0.0-draft.1",
-  "title": "Common hardware types — review draft",
-  "$comment": "Draft for human review, not adopted by the hardware catalog. Related decision: DEV-2026-11-19-004.",
-  "x-ysl-review-status": "draft-not-approved",
+  "$id": "urn:ysl:schema:common:1.0.0",
+  "title": "Common hardware types",
+  "$comment": "YSL hardware schema 1.0.0. See DEV-2026-12-14-002.",
+  "x-ysl-review-status": "approved",
   "$defs": {
     "text": {
       "type": "string",
@@ -36,7 +36,7 @@
     "keys": {
       "type": "array",
       "items": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "minItems": 0,
       "uniqueItems": true
@@ -505,7 +505,7 @@
           "type": "boolean"
         },
         {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/quantity"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/quantity"
         }
       ]
     },
@@ -513,12 +513,12 @@
       "type": "object",
       "properties": {
         "value": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/fact_value"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/fact_value"
         },
         "source_refs": {
           "type": "array",
           "items": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "minItems": 1,
           "uniqueItems": true
@@ -548,12 +548,12 @@
           ]
         },
         "value": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/fact_value"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/fact_value"
         },
         "claims": {
           "type": "array",
           "items": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/claim"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/claim"
           },
           "minItems": 2,
           "uniqueItems": true
@@ -561,7 +561,7 @@
         "source_refs": {
           "type": "array",
           "items": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "minItems": 0,
           "uniqueItems": true
@@ -569,7 +569,7 @@
         "evidence_refs": {
           "type": "array",
           "items": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "minItems": 0,
           "uniqueItems": true
@@ -630,7 +630,7 @@
               "source_refs": {
                 "type": "array",
                 "items": {
-                  "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+                  "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
                 },
                 "minItems": 1,
                 "uniqueItems": true
@@ -698,10 +698,10 @@
     "facts": {
       "type": "object",
       "propertyNames": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "additionalProperties": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/fact"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/fact"
       },
       "minProperties": 0
     }

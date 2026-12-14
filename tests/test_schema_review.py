@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 """File: tests/test_schema_review.py
-Purpose: Define schema-review expectations before writing the draft schemas.
+Purpose: Verify the hardware schema and registry contracts.
 Author: Codex; contact: Pending confirmation; license: Pending confirmation.
 Constraints: Synthetic fixtures and local evaluation; no catalog migration or package implementation.
 Related decision: DEV-2026-11-19-004.
@@ -11,6 +11,7 @@ from copy import deepcopy
 from pathlib import Path
 import hashlib
 import json
+import re
 import runpy
 import unittest
 from jsonschema import Draft202012Validator, FormatChecker
@@ -49,14 +50,19 @@ def validator(filename='component.schema.json'):
 
 
 class SchemaReviewTests(unittest.TestCase):
-    """Purpose: Review draft contracts. Design: Positive and adversarial cases. Workflow: unittest. Data Handoff: Observable failures."""
+    """Purpose: Review schema contracts. Design: Positive and adversarial cases. Workflow: unittest. Data Handoff: Observable failures."""
 
     def test_schema_documents_and_positive_kinds(self):
         """Purpose: AC-101. Design: Three authored shapes. Workflow: Review run. Data Handoff: Assertions."""
         paths = list((ROOT / 'schemas').glob('*.schema.json'))
         self.assertGreaterEqual(len(paths), 6)
         for path in paths:
-            Draft202012Validator.check_schema(json.loads(path.read_text(encoding='utf-8')))
+            schema = json.loads(path.read_text(encoding='utf-8'))
+            Draft202012Validator.check_schema(schema)
+            self.assertEqual(schema['$id'], f"urn:ysl:schema:{path.name.split('.')[0]}:1.0.0")
+            self.assertEqual(schema['x-ysl-review-status'], 'approved')
+            for ref in re.findall(r'"\$ref": "(urn:ysl:[^"#]+)', json.dumps(schema)):
+                self.assertTrue(ref.endswith(':1.0.0'), ref)
         for name in ('board', 'family', 'module'):
             with self.subTest(kind=name):
                 self.assertEqual(list(validator().iter_errors(fixture(name))), [])
@@ -106,13 +112,13 @@ class SchemaReviewTests(unittest.TestCase):
         value = fixture(); value['facts']['logic_voltage']['status'] = 'derived'; value['facts']['logic_voltage']['derivation'] = 'Synthetic derivation, not a measurement.'
         self.assertEqual(list(validator().iter_errors(value)), [])
 
-    def test_registry_and_proposed_ids(self):
+    def test_registry_and_approved_ids(self):
         """Purpose: AC-104 shape. Design: Fixed registry expectations. Workflow: Review run. Data Handoff: Assertions."""
         registry = json.loads((ROOT / 'schemas/identity-registry.json').read_text(encoding='utf-8'))
         self.assertEqual(list(validator('identity-registry.schema.json').iter_errors(registry)), [])
         expected = {'arduino/uno-q', 'arduino/uno-r3', 'arduino/ventuno-q', 'microchip/attiny-x5', 'ti/l293-family', 'generic/hc-sr04', 'holybro/pixhawk-6c'}
         self.assertEqual({entry['id'] for entry in registry['entries']}, expected)
-        self.assertEqual(registry['status'], 'proposed')
+        self.assertEqual(registry['status'], 'approved')
         review = runpy.run_path(str(ROOT / 'tests/schema_review_support.py'))
         self.assertEqual(review['registry_errors'](registry), [])
         repeated = deepcopy(registry); repeated['entries'].append(deepcopy(registry['entries'][0]))

@@ -131,7 +131,7 @@ class PageContractTests(unittest.TestCase):
         Workflow: AC-404. Data Handoff: Escaped text and an intact catalog table.
         """
         document = """\
-schema_version: 1.0.0-draft.1
+schema_version: 1.0.0
 id: generic/markup-probe
 name: "{name}"
 category: sensors

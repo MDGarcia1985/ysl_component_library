@@ -13,7 +13,7 @@ import json
 import re
 import yaml
 
-VERSION = '1.0.0-draft.1'
+VERSION = '1.0.0'
 FOLDER = 'docs/evidence/migration-2026-11-19'
 UNITS = {'V': 'voltage', 'mA': 'current', 'A': 'current', 'Hz': 'frequency', 'MB': 'storage', 'GB': 'storage', 'byte': 'storage', 'mm': 'length', 'm': 'length', 'ms': 'time', 'us': 'time', 's': 'time', 'deg': 'angle', 'W': 'power', 'bit': 'resolution', 'bit/s': 'data_rate', 'Mbit/s': 'data_rate', 'GHz': 'frequency', 'TOPS': 'compute_rate', 'm/s': 'speed', 'count': 'count', '1': 'ratio'}
 SUFFIXES = [('_m_per_s', 'm/s'), ('_bytes', 'byte'), ('_bits', 'bit'), ('_mbps', 'Mbit/s'), ('_bps', 'bit/s'), ('_ghz', 'GHz'), ('_hz', 'Hz'), ('_tops', 'TOPS'), ('_gb', 'GB'), ('_mm', 'mm'), ('_ms', 'ms'), ('_us', 'us'), ('_deg', 'deg'), ('_v', 'V'), ('_a', 'A'), ('_w', 'W'), ('_s', 's')]

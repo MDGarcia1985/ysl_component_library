@@ -9,6 +9,8 @@ Definitions are project-independent YAML data. Here, `drivers/` means hardware
 driver components, such as H-bridge ICs. Firmware, software drivers, application
 logic, and project-specific wiring assignments are outside the current scope.
 
+The [hardware schema](schemas/README.md) is at **1.0.0**. The source CLI expects this version in every definition.
+
 ## Current contents
 
 | Category | Definition | Coverage |
@@ -83,11 +85,11 @@ The user-authorized layout preparation and source enrichment have been completed
 The user [approved the schemas and IDs](docs/reviews/schema-approval-2026-11-19.md).
 The catalog now includes Pixhawk 6C and UNO Q alongside the five migrated definitions. The [P2 migration evidence](docs/evidence/migration-2026-11-19/README.md)
 includes original bytes, a complete field map, source checks, and corruption tests.
-The user approved G2 for that draft; the cross-reference is
+The user approved G2 for the migration. The cross-reference is
 [g2-approval-2026-11-19.md](docs/reviews/g2-approval-2026-11-19.md). Local catalog
 queries run as `PYTHONPATH=src python -m ysl_components --catalog . <operation>`
 under the [query contract](docs/planning/CLI_QUERY_CONTRACT.md). The user approved
-G3 for that query draft; the cross-reference is
+G3 for the query contract. The cross-reference is
 [g3-approval-2026-11-19.md](docs/reviews/g3-approval-2026-11-19.md). Windows query
 coverage was not run. Generated pages follow the
 [page contract](docs/planning/CLI_PAGE_CONTRACT.md). The user authorized G4

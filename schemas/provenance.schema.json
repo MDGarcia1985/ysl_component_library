@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:ysl:schema:provenance:1.0.0-draft.1",
-  "title": "Provenance and verification — review draft",
-  "$comment": "Draft for human review, not adopted by the hardware catalog. Related decision: DEV-2026-11-19-004.",
-  "x-ysl-review-status": "draft-not-approved",
+  "$id": "urn:ysl:schema:provenance:1.0.0",
+  "title": "Provenance and verification",
+  "$comment": "YSL hardware schema 1.0.0. See DEV-2026-12-14-002.",
+  "x-ysl-review-status": "approved",
   "$defs": {
     "provenance": {
       "type": "object",
@@ -18,7 +18,7 @@
         "source_refs": {
           "type": "array",
           "items": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "minItems": 0,
           "uniqueItems": true
@@ -50,7 +50,7 @@
               "source_refs": {
                 "type": "array",
                 "items": {
-                  "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+                  "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
                 },
                 "minItems": 1,
                 "uniqueItems": true
@@ -94,7 +94,7 @@
           ]
         },
         "path": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/path"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/path"
         },
         "url": {
           "type": "string",
@@ -172,10 +172,10 @@
     "sources": {
       "type": "object",
       "propertyNames": {
-        "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+        "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
       },
       "additionalProperties": {
-        "$ref": "urn:ysl:schema:provenance:1.0.0-draft.1#/$defs/source"
+        "$ref": "urn:ysl:schema:provenance:1.0.0#/$defs/source"
       },
       "minProperties": 0
     },
@@ -221,12 +221,12 @@
           "pattern": ".*\\S.*"
         },
         "artifact_path": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/path"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/path"
         },
         "source_refs": {
           "type": "array",
           "items": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "minItems": 0,
           "uniqueItems": true
@@ -257,10 +257,10 @@
         "records": {
           "type": "object",
           "propertyNames": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "additionalProperties": {
-            "$ref": "urn:ysl:schema:provenance:1.0.0-draft.1#/$defs/evidence"
+            "$ref": "urn:ysl:schema:provenance:1.0.0#/$defs/evidence"
           },
           "minProperties": 0
         },

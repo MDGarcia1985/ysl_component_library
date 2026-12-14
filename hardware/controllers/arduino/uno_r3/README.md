@@ -1,4 +1,4 @@
-<!-- Generated from definition.yml; SHA-256: 75d1a787a0bc25efe6ea6e8b0a28a13e99536c6faf3a5f4a5891aef3410bf424. Do not edit manually. -->
+<!-- Generated from definition.yml; SHA-256: 76db65af3b18d897dbc196e50f353f59e80990a5fffaba06e29a0fd7c9cd2682. Do not edit manually. -->
 # Arduino Uno R3
 
 [Catalog](../../../../docs/catalog.md) · [Hardware YAML](definition.yml)
@@ -10,7 +10,7 @@ This reference preserves documented and uncited source statements. Schema valida
 | Property | Value |
 | --- | --- |
 | ID | arduino/uno-r3 |
-| Schema version | 1.0.0-draft.1 |
+| Schema version | 1.0.0 |
 | Kind | board |
 | Manufacturer | Unknown: Manufacturer not specified in the original definition. |
 | Legacy aliases | arduino_uno_r3 |

@@ -1,4 +1,4 @@
-<!-- Generated from definition.yml; SHA-256: db3c7fe1af1a69a61dae54787cf7f70b5222a9c066284c75e7f83e455d6826c2. Do not edit manually. -->
+<!-- Generated from definition.yml; SHA-256: 4a6507e21a50965f567ddd6533ede3464be9c8bf6c6901ac98bda2916d31fc53. Do not edit manually. -->
 # Arduino VENTUNO Q
 
 [Catalog](../../../../docs/catalog.md) · [Hardware YAML](definition.yml)
@@ -10,7 +10,7 @@ This reference preserves documented and uncited source statements. Schema valida
 | Property | Value |
 | --- | --- |
 | ID | arduino/ventuno-q |
-| Schema version | 1.0.0-draft.1 |
+| Schema version | 1.0.0 |
 | Kind | board |
 | Manufacturer | Arduino |
 | Legacy aliases | arduino_ventuno_q |

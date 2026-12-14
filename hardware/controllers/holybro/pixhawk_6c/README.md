@@ -1,4 +1,4 @@
-<!-- Generated from definition.yml; SHA-256: d9d9e38bd2d2f51fa223d28180f2a88628065b410b13f93d2e2999b1e1d4e108. Do not edit manually. -->
+<!-- Generated from definition.yml; SHA-256: dcf1113b17db563a9d55f1388c8cc81fc9220721790e45156093739eb879ff00. Do not edit manually. -->
 # Pixhawk 6C
 
 [Catalog](../../../../docs/catalog.md) · [Hardware YAML](definition.yml)
@@ -10,7 +10,7 @@ This reference preserves documented and uncited source statements. Schema valida
 | Property | Value |
 | --- | --- |
 | ID | holybro/pixhawk-6c |
-| Schema version | 1.0.0-draft.1 |
+| Schema version | 1.0.0 |
 | Kind | board |
 | Manufacturer | Holybro |
 | Legacy aliases | holybro_pixhawk_6c |

@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:ysl:schema:hardware:1.0.0-draft.1",
-  "title": "Pins, connectors, interfaces and family members — review draft",
-  "$comment": "Draft for human review, not adopted by the hardware catalog. Related decision: DEV-2026-11-19-004.",
-  "x-ysl-review-status": "draft-not-approved",
+  "$id": "urn:ysl:schema:hardware:1.0.0",
+  "title": "Pins, connectors, interfaces and family members",
+  "$comment": "YSL hardware schema 1.0.0. See DEV-2026-12-14-002.",
+  "x-ysl-review-status": "approved",
   "$defs": {
     "pin": {
       "type": "object",
@@ -36,7 +36,7 @@
           "type": "object",
           "properties": {
             "connector": {
-              "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+              "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
             },
             "position": {
               "oneOf": [
@@ -62,12 +62,12 @@
           "additionalProperties": false
         },
         "processor": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
         },
         "capabilities": {
           "type": "array",
           "items": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "minItems": 0,
           "uniqueItems": true
@@ -83,13 +83,13 @@
           "uniqueItems": true
         },
         "shared_with": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
         },
         "facts": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/facts"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/facts"
         },
         "provenance": {
-          "$ref": "urn:ysl:schema:provenance:1.0.0-draft.1#/$defs/provenance"
+          "$ref": "urn:ysl:schema:provenance:1.0.0#/$defs/provenance"
         },
         "notes": {
           "type": "string",
@@ -107,20 +107,20 @@
       "type": "object",
       "properties": {
         "type": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
         },
         "positions": {
           "type": "integer",
           "minimum": 1
         },
         "processor": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
         },
         "facts": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/facts"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/facts"
         },
         "provenance": {
-          "$ref": "urn:ysl:schema:provenance:1.0.0-draft.1#/$defs/provenance"
+          "$ref": "urn:ysl:schema:provenance:1.0.0#/$defs/provenance"
         },
         "notes": {
           "type": "string",
@@ -178,22 +178,22 @@
           "pattern": ".*\\S.*"
         },
         "processor": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
         },
         "signals": {
           "type": "object",
           "propertyNames": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "additionalProperties": {
             "oneOf": [
               {
-                "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+                "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
               },
               {
                 "type": "array",
                 "items": {
-                  "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+                  "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
                 },
                 "minItems": 1,
                 "uniqueItems": true
@@ -205,7 +205,7 @@
         "connector_refs": {
           "type": "array",
           "items": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "minItems": 0,
           "uniqueItems": true
@@ -216,10 +216,10 @@
           "pattern": ".*\\S.*"
         },
         "facts": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/facts"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/facts"
         },
         "provenance": {
-          "$ref": "urn:ysl:schema:provenance:1.0.0-draft.1#/$defs/provenance"
+          "$ref": "urn:ysl:schema:provenance:1.0.0#/$defs/provenance"
         },
         "notes": {
           "type": "string",
@@ -270,10 +270,10 @@
           "pattern": ".*\\S.*"
         },
         "facts": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/facts"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/facts"
         },
         "provenance": {
-          "$ref": "urn:ysl:schema:provenance:1.0.0-draft.1#/$defs/provenance"
+          "$ref": "urn:ysl:schema:provenance:1.0.0#/$defs/provenance"
         },
         "notes": {
           "type": "string",
@@ -292,24 +292,24 @@
       "type": "object",
       "properties": {
         "type": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
         },
         "processor": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
         },
         "pin_refs": {
           "type": "array",
           "items": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "minItems": 0,
           "uniqueItems": true
         },
         "facts": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/facts"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/facts"
         },
         "provenance": {
-          "$ref": "urn:ysl:schema:provenance:1.0.0-draft.1#/$defs/provenance"
+          "$ref": "urn:ysl:schema:provenance:1.0.0#/$defs/provenance"
         },
         "notes": {
           "type": "string",
@@ -332,40 +332,40 @@
           "pattern": "^(variant|profile):[A-Za-z0-9_+][A-Za-z0-9_.+,\\-]*$"
         },
         "facts": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/facts"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/facts"
         },
         "pins": {
           "type": "object",
           "propertyNames": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "additionalProperties": {
-            "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/pin"
+            "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/pin"
           },
           "minProperties": 0
         },
         "interfaces": {
           "type": "object",
           "propertyNames": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "additionalProperties": {
-            "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/interface"
+            "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/interface"
           },
           "minProperties": 0
         },
         "constraints": {
           "type": "object",
           "propertyNames": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "additionalProperties": {
-            "$ref": "urn:ysl:schema:relations:1.0.0-draft.1#/$defs/constraint"
+            "$ref": "urn:ysl:schema:relations:1.0.0#/$defs/constraint"
           },
           "minProperties": 0
         },
         "provenance": {
-          "$ref": "urn:ysl:schema:provenance:1.0.0-draft.1#/$defs/provenance"
+          "$ref": "urn:ysl:schema:provenance:1.0.0#/$defs/provenance"
         },
         "notes": {
           "type": "string",
@@ -382,7 +382,7 @@
     "profile": {
       "allOf": [
         {
-          "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/variant"
+          "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/variant"
         },
         {
           "required": [
@@ -397,10 +397,10 @@
         "processors": {
           "type": "object",
           "propertyNames": {
-            "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+            "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
           },
           "additionalProperties": {
-            "$ref": "urn:ysl:schema:hardware:1.0.0-draft.1#/$defs/part"
+            "$ref": "urn:ysl:schema:hardware:1.0.0#/$defs/part"
           },
           "minProperties": 1
         }
@@ -438,7 +438,7 @@
       "type": "object",
       "properties": {
         "module_type": {
-          "$ref": "urn:ysl:schema:common:1.0.0-draft.1#/$defs/key"
+          "$ref": "urn:ysl:schema:common:1.0.0#/$defs/key"
         }
       },
       "required": [

@@ -177,8 +177,8 @@ class RepositoryContentTests(unittest.TestCase):
         self.assertFalse(tool['publish_authorized'])
         self.assertEqual(tool['approved_candidate'], 'bbf013354b3ac7d4fdc9be8b44090634b431b118')
         schema = json.loads((ROOT / 'schemas/component.schema.json').read_text(encoding='utf-8'))
-        self.assertEqual(schema['x-ysl-review-status'], 'draft-not-approved')
-        self.assertEqual(schema['properties']['schema_version']['const'], '1.0.0-draft.1')
+        self.assertEqual(schema['x-ysl-review-status'], 'approved')
+        self.assertEqual(schema['properties']['schema_version']['const'], '1.0.0')
         self.assertFalse((ROOT / 'dist').exists())
 
 

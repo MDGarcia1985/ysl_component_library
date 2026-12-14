@@ -37,6 +37,14 @@ def matches_recorded_digest(path, digest):
     return False
 
 
+def current_field_maps():
+    """Apply the approved version change to the historical field map in memory."""
+    maps = json.loads((FOLDER / 'field-map.json').read_text(encoding='utf-8'))
+    for mapping in maps.values():
+        mapping['generated_fields']['/schema_version']['value'] = '1.0.0'
+    return maps
+
+
 def migrated():
     """Purpose: Read candidate definitions. Design: Baseline IDs/paths. Workflow: Tests. Data Handoff: ID-to-document mapping."""
     return {identity: STRICT_LOAD((ROOT / item['path']).read_text(encoding='utf-8')) for identity, item in BASELINE['definitions'].items()}
@@ -59,7 +67,7 @@ class MigrationTests(unittest.TestCase):
 
     def test_complete_source_and_destination_field_maps(self):
         """Purpose: AC-201. Design: No migrator imports. Workflow: Every original leaf. Data Handoff: Exact conservation assertions."""
-        maps = json.loads((FOLDER / 'field-map.json').read_text(encoding='utf-8'))
+        maps = current_field_maps()
         for identity, document in migrated().items():
             original = yaml.safe_load((ROOT / BASELINE['definitions'][identity]['snapshot']).read_text(encoding='utf-8-sig'))
             self.assertEqual(COMPARE['conservation_errors'](original, document, maps[identity]), [], identity)
@@ -122,7 +130,7 @@ class MigrationTests(unittest.TestCase):
     def test_required_deliberate_corruptions_are_detected(self):
         """Purpose: AC-205. Design: Mutate data independently of mapping code. Workflow: Comparison. Data Handoff: Rejection observations."""
         documents = migrated()
-        maps = json.loads((FOLDER / 'field-map.json').read_text(encoding='utf-8'))
+        maps = current_field_maps()
         variants = []
         item = deepcopy(documents['arduino/ventuno-q']); del item['pins']['JOMEGA_100']; variants.append(('arduino/ventuno-q', item))
         item = deepcopy(documents['arduino/ventuno-q']); item['pins']['D5']['maps_to'] = 'PD5'; variants.append(('arduino/ventuno-q', item))
@@ -144,7 +152,7 @@ class MigrationTests(unittest.TestCase):
                 self.assertTrue(project['tool']['ysl_component_library']['packaging_enabled'])
                 self.assertNotEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
                 continue
-            preserved = 'docs/evidence/catalog-expansion-2026-12-03/identity-registry.g4.json' if path == 'schemas/identity-registry.json' else path
+            preserved = f'docs/evidence/schema-1.0.0/g4/{path}.txt' if path.startswith('schemas/') else path
             self.assertTrue(matches_recorded_digest(ROOT / preserved, digest), path)
         for identity, item in BASELINE['definitions'].items():
             self.assertTrue(matches_recorded_digest(ROOT / item['snapshot'], item['sha256']), identity)

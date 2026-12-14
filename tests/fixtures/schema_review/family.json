@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0-draft.1",
+  "schema_version": "1.0.0",
   "id": "review/synthetic-family",
   "name": "Synthetic IC family — not catalog hardware",
   "category": "drivers",

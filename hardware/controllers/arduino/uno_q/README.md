@@ -1,4 +1,4 @@
-<!-- Generated from definition.yml; SHA-256: 4f6b77e023198884c1cae9aedf50c3148113def4ad0eb4a84649673811462dd4. Do not edit manually. -->
+<!-- Generated from definition.yml; SHA-256: 4ace2cc7c0d8e5f341c908982dcb249d2b8c2dd913a6e0e60d4cc85b06db7c3d. Do not edit manually. -->
 # Arduino UNO Q
 
 [Catalog](../../../../docs/catalog.md) · [Hardware YAML](definition.yml)
@@ -10,7 +10,7 @@ This reference preserves documented and uncited source statements. Schema valida
 | Property | Value |
 | --- | --- |
 | ID | arduino/uno-q |
-| Schema version | 1.0.0-draft.1 |
+| Schema version | 1.0.0 |
 | Kind | board |
 | Manufacturer | Arduino |
 | Legacy aliases | arduino_uno_q |

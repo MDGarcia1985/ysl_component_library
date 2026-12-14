@@ -1,20 +1,17 @@
-# Hardware schemas for review
+# YSL hardware schemas
 
-**Status:** User-approved for P2 migration; adopted by the catalog.  
-**Instance version:** `1.0.0-draft.1`  
-**Dialect:** JSON Schema Draft 2020-12  
-**Scope:** Approved schemas/IDs, synthetic examples, and local review tests.
-All five definitions have now been migrated, and the user approved that G2 draft.
-Local queries use `python -m ysl_components` with an explicit catalog path.
-The user approved G3 for that query draft. Package/build metadata, installation,
-and distribution remain outside this phase.
+**Version** `1.0.0` · **Status** Approved · **Dialect** JSON Schema Draft 2020-12
 
-The user approved the delivered review candidate and requested the next phase.
-The [approval record](../docs/reviews/schema-approval-2026-11-19.md) binds the reviewed
-schema/ID bytes to that instruction. It does not establish independent evaluation
-or approve packaging. See the [CLI plan](../docs/planning/CLI_IMPLEMENTATION_PLAN.md),
-historical [schema review evidence](../docs/evidence/schema-review-2026-11-19/README.md),
-and current [P2 migration evidence](../docs/evidence/migration-2026-11-19/README.md).
+All seven [catalog entries](../docs/catalog.md) use the same schema version.
+Use `schema_version: 1.0.0` in YAML and `"schema_version": "1.0.0"` in JSON.
+The source CLI accepts this version only. To migrate a local copy of a previous
+definition, update its version, regenerate the catalog and validate it using the
+[contribution workflow](../CONTRIBUTING.md#validation). Hardware fields and IDs
+are unchanged by this promotion.
+
+The original [approval record](../docs/reviews/schema-approval-2026-11-19.md)
+and [migration evidence](../docs/evidence/migration-2026-11-19/README.md)
+remain available. The Python package has a separate release cycle.
 
 ## Review entry points
 
@@ -25,22 +22,21 @@ and current [P2 migration evidence](../docs/evidence/migration-2026-11-19/README
 | [hardware.schema.json](hardware.schema.json) | Pins, connectors, interfaces, processors/components, features, variants, and profiles |
 | [relations.schema.json](relations.schema.json) | Connections, resource conflicts, power domains, and constraints |
 | [provenance.schema.json](provenance.schema.json) | Source locators, provenance, and scoped verification records |
-| [identity-registry.schema.json](identity-registry.schema.json) | Shape of the proposed identity registry |
-| [identity-registry.json](identity-registry.json) | Five proposed IDs, current paths, legacy aliases, variant/profile selectors |
+| [identity-registry.schema.json](identity-registry.schema.json) | Identity registry contract |
+| [identity-registry.json](identity-registry.json) | Seven approved IDs, current paths, legacy aliases, variant/profile selectors |
 
-Each schema has a distinct URN `$id`; these are identifiers, not download URLs.
-The tests register all local resources before validation and require no schema
-downloads. To preserve the exact approved bytes, schema files retain their original
-`x-ysl-review-status: draft-not-approved` annotation, and the registry retains its
-historical `proposed` status. The dated human approval record supersedes those
-historical labels for adoption; neither annotation is a runtime packaging approval.
+Each schema has a distinct URN. Register the six resources locally for offline
+validation. All YSL IDs and cross-schema references end in `:1.0.0` before
+any fragment. The registry status and schema review annotations are `approved`.
 
 ## Adopted identities
 
 | ID | Kind | Legacy alias |
 | --- | --- | --- |
+| `arduino/uno-q` | board | `arduino_uno_q` |
 | `arduino/uno-r3` | board | `arduino_uno_r3` |
 | `arduino/ventuno-q` | board | `arduino_ventuno_q` |
+| `holybro/pixhawk-6c` | board | `holybro_pixhawk_6c` |
 | `microchip/attiny-x5` | ic_family | `attiny_x5` |
 | `ti/l293-family` | ic_family | `l293_family` |
 | `generic/hc-sr04` | module | `hc_sr04` |
@@ -54,8 +50,7 @@ selectors in separate namespaces, such as `variant:ATtiny85` and
 
 ## Document structure
 
-The normalized draft is a flat component object rather than a legacy root-name
-wrapper. Required fields are `schema_version`, `id`, `name`, `category`, `kind`,
+Each definition is a flat component object. Required fields are `schema_version`, `id`, `name`, `category`, `kind`,
 `manufacturer`, `aliases`, `provenance`, `sources`, `verification`, `facts`, `pins`,
 `connectors`, and `interfaces`. Empty optional inventories are represented by
 omission or explicit empty maps where permitted; empty required pins are invalid.
@@ -71,7 +66,7 @@ omission or explicit empty maps where permitted; empty required pins are invalid
 Objects reject undeclared fields. Maps accept descriptive local keys but their
 values must use the declared types. There is no unrestricted `attributes`,
 `extensions`, or raw legacy-data blob to hide unmapped content. Fact names and
-capability names are extensible identifiers; this draft does not claim an
+capability names are extensible identifiers; this schema does not claim an
 exhaustive hardware vocabulary or validate every name's engineering meaning.
 
 ## Quantities and factual uncertainty
@@ -96,7 +91,7 @@ facts:
 The units table supports voltage, current, time, frequency, length, angle, power,
 storage, data rate, temperature, resolution, count, ratio, compute rate, speed,
 resistance, and capacitance. It distinguishes decimal storage units from binary
-units. A voltage in `mA` is rejected. Unlisted units need an explicit draft change;
+units. A voltage in `mA` is rejected. Unlisted units need an explicit schema change;
 there is no automatic unit conversion. Numerical range ordering is a semantic check.
 
 Fact states are deliberately separate from physical verification:
@@ -189,7 +184,7 @@ hardware specifications:
 - [Board](../tests/fixtures/schema_review/board.json)
 - [IC family with variants/profiles](../tests/fixtures/schema_review/family.json)
 - [Module with unknown manufacturer](../tests/fixtures/schema_review/module.json)
-- [Tests defined before the schema draft](../tests/test_schema_review.py)
+- [Schema contract tests](../tests/test_schema_review.py)
 - [Parsing and semantic review helpers](../tests/schema_review_support.py)
 
 With Python 3.11+, PyYAML, jsonschema, and referencing available:
@@ -205,24 +200,13 @@ schemas in an offline registry and enable `FormatChecker` explicitly. Tests and
 fixtures remain agent-writable, so results are self-evaluated rather than an
 independent or human-approved gate decision.
 
-## Approved decisions and migration review
+## Migration and release history
 
-The user approved the schema/ID candidate. The items below describe its review
-surface; the completed P2 field map now supports the remaining migration review.
-The seven schema-review tests still exercise synthetic inputs, while the separate
-migration tests exercise all five real definitions. Historical schema-review hash
-checks now use archived pre-migration definitions and current immutable sources;
-derived pages must instead match their new definition digests and regeneration.
-
-- Approve or revise the proposed IDs, kind/category distinction, and flat root.
-- Approve typed fact wrappers, explicit uncertainty, and the initial unit/type vocabulary.
-- Approve position/alias conventions and full-entity member override rules.
-- Check that all existing fields can be mapped meaningfully, including USI/PWM
-  alternatives, source inconsistencies, module timing, supply limits, protection,
-  and physical details. A complete field map is a P2 deliverable, not asserted here.
-- Approve source/evidence requirements and externally controlled evaluation.
-- Freeze the accepted revision and fixtures before migration. Keep G4 human
-  packaging approval separate; schema review does not authorize package work.
+The migration checks replay the original five definitions. The historical
+field map retains the original version while tests apply the current version
+to that one generated field in memory. Hardware values are compared unchanged.
+The [archived package inputs](../docs/evidence/schema-1.0.0/g4) preserve the
+original checksums. Their extra `.txt` suffix keeps them outside catalog discovery.
 
 ## Primary technical references
 

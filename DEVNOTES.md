@@ -1087,3 +1087,59 @@ Confirm JMISC 57 electrically or obtain an Arduino clarification before assignin
 ---
 
 ---
+
+---
+
+### DEV-2026-12-14-002 — Approve YSL hardware schema 1.0.0
+
+**Date:** 2026-12-14  
+**Time:** 14:39 EST  
+**Engineer:** Codex  
+**Status:** IMPLEMENTED  
+**Type:** DECISION
+
+#### Problem
+
+The user approved the working schema after UNO Q integration and requested removal of prerelease version labels.
+
+#### Context and Constraints
+
+The source CLI validates one schema version. Historical migration and packaging approvals identify exact file bytes.
+
+#### Solutions Considered
+
+Updating display text alone would leave incompatible identifiers in the schema references and query envelope.
+
+#### Trade-offs
+
+A single version keeps catalog validation unambiguous. Private copies of earlier definitions need their schema_version updated before use with the current CLI.
+
+#### Final Outcome
+
+Promote all six schema resources, registry, seven definitions, CLI, tools and fixtures together. Keep the standard JSON Schema dialect and Python package version unchanged.
+
+#### Implementation Impact
+
+Archived G4 inputs retain the original digests. Migration checks apply the version change to the historical field map in memory. The generated index and references follow the updated YAML.
+
+#### Verification Required
+
+T2 catalog validation, reference resolution, hardware value comparison, generated file parity and regression suite.
+
+#### Related Records
+
+- DEV-2026-12-14-001
+- TEST-2026-12-14-003
+- schemas/README.md
+
+#### Next Steps
+
+Use schema 1.0.0 for new definitions.
+
+#### Deferred Decisions
+
+Package build and publication remain separate.
+
+---
+
+---

@@ -1,4 +1,4 @@
-<!-- Generated from definition.yml; SHA-256: ad4941e41c70630117326bc7bc72eb97260a83827acb7acab92a480eaba3a5e7. Do not edit manually. -->
+<!-- Generated from definition.yml; SHA-256: d3c444e025e8bafa9c1795ecea56f1a2202adf4ed644306dda6ad17479c0e025. Do not edit manually. -->
 # ATtiny25 / ATtiny45 / ATtiny85
 
 [Catalog](../../../../docs/catalog.md) · [Hardware YAML](definition.yml)
@@ -10,7 +10,7 @@ This reference preserves documented and uncited source statements. Schema valida
 | Property | Value |
 | --- | --- |
 | ID | microchip/attiny-x5 |
-| Schema version | 1.0.0-draft.1 |
+| Schema version | 1.0.0 |
 | Kind | ic_family |
 | Manufacturer | Microchip |
 | Legacy aliases | attiny_x5 |

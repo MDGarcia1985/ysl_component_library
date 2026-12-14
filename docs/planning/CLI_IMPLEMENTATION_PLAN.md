@@ -2,7 +2,7 @@
 
 **Status:** The user authorized G4 packaging of the five-definition catalog as one unit, bound to commit `bbf013354b3ac7d4fdc9be8b44090634b431b118`. P5 built a local wheel and sdist. G5 has not accepted the installed package. Publication is not authorized. No independent evaluator is claimed. Windows AC-307 and Windows AC-504 were not executed.  
 **Date:** 2026-11-19  
-**Gates:** User approval covers the schema/ID candidate, P2 execution, G2 for that draft, G3 for the P3 query draft, and G4 for the five-definition catalog on the P4 candidate. Windows coverage remains not executed. G5 remains pending. Publishing is not authorized.  
+**Gates:** User approval covers the schema/ID candidate, P2 execution, G2 for the migration, G3 for the P3 query contract, and G4 for the five-definition catalog on the P4 candidate. Windows coverage remains not executed. G5 remains pending. Publishing is not authorized.  
 **Related decision:** DEV-2026-11-19-002
 
 ## Objective and scope
@@ -17,7 +17,7 @@ user instruction separately authorized the folder reorganization, VENTUNO source
 enrichment, and generated reference pages before executing this plan. Those
 preparation changes do not approve any gate or establish independent acceptance.
 The user then explicitly requested schemas for review and a stop before package
-implementation. The [schema draft](../../schemas/README.md), proposed IDs, and
+implementation. The [hardware schema](../../schemas/README.md), proposed IDs, and
 local review harness were prepared under that instruction. The user then approved
 the delivered candidate and requested the next phase. The
 [approval record](../reviews/schema-approval-2026-11-19.md) binds its exact bytes.
@@ -124,8 +124,7 @@ agent-editable test directory alone.
 **User-approved snapshot:** six schemas and the identity registry under
 `schemas/`, with authored synthetic fixtures and parsing/semantic checks under
 `tests/`. The user approved the delivered schema/ID snapshot and authorized P2.
-The approved artifact bytes are unchanged; separate adoption records supersede
-their historical draft annotations. Query/packaging gates remain pending. See the
+The active schemas now use version `1.0.0`. The [original inputs](../evidence/schema-1.0.0/g4) remain available for historical checks. See the
 [review evidence](../evidence/schema-review-2026-11-19/README.md).
 
 Deliverables:
@@ -172,13 +171,13 @@ with expected outcomes. Human resolves any contract change before its implementa
 
 ## P2 — Migrate and organize the catalog
 
-**Review candidate accepted for this draft:** all five definitions validate
+**Migration accepted at G2:** all five definitions validate
 against the approved snapshot. The [migration evidence](../evidence/migration-2026-11-19/README.md)
 contains original bytes, exact source-leaf mappings, generated-field accounting,
 direct manual comparisons, corruption checks, and retained failures. The user
 approved G2 with the statement "G2 is approved"; the
 [review cross-reference](../reviews/g2-approval-2026-11-19.md) cites that
-statement and the draft digests. These local checks do not establish an external
+statement and the original digests. These local checks do not establish an external
 trust boundary.
 
 Target layout:
@@ -231,7 +230,7 @@ and shared-pin handling. Every deliberate corruption in AC-205 is detected.
 **Local implementation of revision 1:** the [query contract](CLI_QUERY_CONTRACT.md)
 freezes invocation, filters, the JSON envelope, and exit codes 0–5. Development
 invocation is `python -m ysl_components` with an explicit catalog path. The user
-approved G3 for that draft. The cross-reference is
+approved G3 for that contract. The cross-reference is
 [g3-approval-2026-11-19.md](../reviews/g3-approval-2026-11-19.md). Windows AC-307
 remains not executed. No wheel or installed command is produced here.
 

@@ -2078,3 +2078,66 @@ TEST-2026-12-14-001
 Ready for review. JMISC 57 direction remains unresolved.
 
 ---
+
+### TEST-2026-12-14-003 — Hardware schema 1.0.0 promotion
+
+**Date:** 2026-12-14  
+**Time:** 14:39 EST  
+**Tester:** Codex  
+**Level:** T2  
+**Result:** PASS
+
+#### Scope
+
+Stable schema, migration, CLI, generated catalog and archived G4 hashes.
+
+#### Files Under Validation
+
+- schemas/
+- hardware/
+- catalog-index.json
+- src/ysl_components/
+- tools/
+- tests/
+
+#### Objective
+
+Confirm schema 1.0.0 resolves locally and preserves all hardware fields.
+
+#### Preconditions
+
+Linux source checkout inputs at 52b8e85 with promotion edits. Prior-version working copies must be outside the scanned catalog.
+
+#### Procedure
+
+Run `python tools/refresh_catalog.py --check`, `PYTHONPATH=src python -B -m ysl_components --catalog . validate` and `python -B -m unittest discover -s tests -v`. Compare parsed definitions before and after excluding only schema_version. Resolve every schema reference against the six local IDs.
+
+#### Expected Result
+
+Zero diagnostics, no stale derivatives, unchanged hardware and passing applicable checks.
+
+#### Actual Result
+
+All seven definitions passed. No hardware fields changed. All schema identifiers resolved. 46 tests passed and one package build test skipped.
+
+#### Evidence
+
+CLI diagnostic_count was 0. Unittest ran 47 cases in 89.945 seconds. The generator check exited successfully.
+
+#### Failures / Observations
+
+During setup the CLI detected seven older copies and a stale index when a temporary comparison directory was inside the catalog. Moving that directory outside the scan restored a clean validation. The package remains gated.
+
+#### Related DEVNOTES
+
+DEV-2026-12-14-002
+
+#### Related Tests
+
+TEST-2026-12-14-002
+
+#### Disposition
+
+Ready for source integration. No package release or physical verification.
+
+---

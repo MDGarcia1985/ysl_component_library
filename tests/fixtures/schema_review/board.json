@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0-draft.1",
+  "schema_version": "1.0.0",
   "id": "review/synthetic-board",
   "name": "Synthetic review board — not a catalog definition",
   "category": "controllers",

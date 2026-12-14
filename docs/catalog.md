@@ -17,7 +17,7 @@ Browse reference pages by category and namespace. The catalog uses the migrated 
 
 ## Status
 
-These pages are generated from the migrated definitions. The user approved G3 for the local query draft. The cross-reference is [g3-approval-2026-11-19.md](reviews/g3-approval-2026-11-19.md). This generated page is not that approval.
+These pages are generated from the migrated definitions. The user approved G3 for the local query contract. The cross-reference is [g3-approval-2026-11-19.md](reviews/g3-approval-2026-11-19.md). This generated page is not that approval.
 
 Regenerate from the repository root:
 

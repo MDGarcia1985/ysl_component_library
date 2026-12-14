@@ -51,7 +51,7 @@ query results. It is not a catalog operation.
 | 2 | Invalid usage or invalid catalog data |
 | 3 | The catalog path, component, variant, profile, pin, or interface was not found |
 | 4 | A pin alias matches more than one pin. No pin is selected. |
-| 5 | A component declares a schema version other than `1.0.0-draft.1` |
+| 5 | A component declares a schema version other than `1.0.0` |
 
 Precedence after arguments parse: 5 if any in-scope file declares an unsupported
 schema version; otherwise 2 if the catalog has any other diagnostic or the index
@@ -109,7 +109,7 @@ Success writes no stderr.
   "envelope": {
     "contract": "ysl-components-query",
     "revision": "1",
-    "schema_version": "1.0.0-draft.1"
+    "schema_version": "1.0.0"
   },
   "operation": "list",
   "result": {},
@@ -198,7 +198,7 @@ or empty.
 | `YAML_KEY_TYPE` | A mapping key is not a string |
 | `YAML_CONSTRUCT_FORBIDDEN` | An anchor, alias, or explicit tag is present |
 | `YAML_NON_JSON_VALUE` | A value is not JSON-compatible |
-| `SCHEMA_UNSUPPORTED` | `schema_version` is a string other than `1.0.0-draft.1` |
+| `SCHEMA_UNSUPPORTED` | `schema_version` is a string other than `1.0.0` |
 | `SCHEMA_INVALID` | The current schema rejects the document |
 | `ID_COLLISION` | Two schema-valid documents share an id |
 | `ALIAS_COLLISION` | Component ids or aliases collide under `casefold()` |
@@ -237,7 +237,7 @@ from the definition files and `index` is `absent`. When present, it must be:
 {
   "algorithm": "sha256-definition-bytes-v1",
   "definitions": [{"path": "relative/definition.yml", "sha256": "<hex>"}],
-  "schema_version": "1.0.0-draft.1"
+  "schema_version": "1.0.0"
 }
 ```
 
