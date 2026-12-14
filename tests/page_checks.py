@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANUAL = 'hardware/controllers/arduino/ventuno_q/sources/user_manual.md'
 GENERATED_PAGES = (
     'docs/catalog.md',
+    'hardware/controllers/arduino/uno_q/README.md',
     'hardware/controllers/arduino/uno_r3/README.md',
     'hardware/controllers/arduino/ventuno_q/README.md',
     'hardware/controllers/holybro/pixhawk_6c/README.md',
@@ -26,6 +27,7 @@ GENERATED_PAGES = (
     'hardware/sensors/generic/hc_sr04/README.md',
 )
 CATALOG_IDS = (
+    'arduino/uno-q',
     'arduino/uno-r3',
     'arduino/ventuno-q',
     'holybro/pixhawk-6c',

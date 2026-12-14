@@ -390,8 +390,11 @@ def migrate_catalog(root):
     baseline = json.loads((root / FOLDER / 'baseline.json').read_text(encoding='utf-8'))
     entries = json.loads((root / 'schemas/identity-registry.json').read_text(encoding='utf-8'))['entries']
     documents, maps = {}, {}
-    for entry in entries:
-        snapshot = baseline['definitions'][entry['id']]['snapshot']
+    # Only the original P2 identities have snapshots. Require every one in the live registry.
+    by_id = {entry['id']: entry for entry in entries}
+    for identity, record in baseline['definitions'].items():
+        entry = by_id[identity]
+        snapshot = record['snapshot']
         original = yaml.safe_load((root / snapshot).read_text(encoding='utf-8-sig'))
         documents[entry['id']], maps[entry['id']] = Migration(entry, original, snapshot).finish()
     return documents, maps

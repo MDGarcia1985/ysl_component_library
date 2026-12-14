@@ -1031,3 +1031,59 @@ Complete regression and review branch before merge.
 New package authorization and publication.
 
 ---
+
+---
+
+### DEV-2026-12-14-001 — Arduino UNO Q source precedence and catalog integration
+
+**Date:** 2026-12-14  
+**Time:** 13:28 EST  
+**Engineer:** Codex  
+**Status:** IMPLEMENTED  
+**Type:** DECISION
+
+#### Problem
+
+The catalog lacked the UNO Q. The historical P2 converter also assumed every current ID had a 2026-11-19 snapshot.
+
+#### Context and Constraints
+
+Use the Arduino datasheet to resolve disagreements with the manual, examples, pinout and schematic. The seven section 9 headers share a layout across both SKUs.
+
+#### Solutions Considered
+
+Separate SKU definitions would duplicate every signal. Driving the migration from the live registry failed on the first post-migration board.
+
+#### Trade-offs
+
+One board with SKU selectors makes capacity selection explicit. The datasheet itself disagrees on JMISC 57, so assigning a usable direction would hide a wiring risk.
+
+#### Final Outcome
+
+Use LPDDR4X, PM4125 and the D3 input exception. Keep the §9.1 IN designation for JMISC 57 and flag its direction as unresolved. Apply §3.1 for the 5 V input path. Replay only baseline identities and require each one in the registry.
+
+#### Implementation Impact
+
+Added arduino/uno-q, its generated files and registry entry. Updated catalog expectations and tools/migrate_catalog.py. No schema or package changes.
+
+#### Verification Required
+
+T0 schema and mirror checks, then T2 migration, CLI, pin and page checks.
+
+#### Related Records
+
+- DEV-2026-12-03-001
+- TEST-2026-12-14-001 and TEST-2026-12-14-002
+- hardware/controllers/arduino/uno_q/definition.yml
+
+#### Next Steps
+
+Review the change before merging.
+
+#### Deferred Decisions
+
+Confirm JMISC 57 electrically or obtain an Arduino clarification before assigning a usable direction.
+
+---
+
+---

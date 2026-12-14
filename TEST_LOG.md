@@ -1958,3 +1958,123 @@ None.
 Review branch only; no package or release authorization.
 
 ---
+
+### TEST-2026-12-14-001 — UNO Q catalog integration
+
+**Date:** 2026-12-14  
+**Time:** 13:27 EST  
+**Tester:** Codex  
+**Level:** T2  
+**Result:** FAIL
+
+#### Scope
+
+Source catalog, registry, generated pages, CLI and historical migration.
+
+#### Files Under Validation
+
+- hardware/controllers/arduino/uno_q/definition.yml
+- schemas/identity-registry.json
+- tools/migrate_catalog.py
+
+#### Objective
+
+Verify the expanded catalog against existing contracts and Arduino connector tables.
+
+#### Preconditions
+
+Linux, Python, PyYAML, referencing and jsonschema with repository inputs from 4ef3976 plus candidate edits.
+
+#### Procedure
+
+Run `python -B -m unittest discover -s tests -v`.
+
+#### Expected Result
+
+All applicable checks pass with the unapproved package build skipped.
+
+#### Actual Result
+
+43 tests ran with four errors and one package skip.
+
+#### Evidence
+
+KeyError for holybro/pixhawk-6c and the Arduino ID tuple, plus two FileNotFoundError results.
+
+#### Failures / Observations
+
+The converter looked up Pixhawk in the P2 baseline. Two checks lacked the Ventuno source README in the checkout. A test edit created a tuple lookup for two Arduino IDs.
+
+#### Related DEVNOTES
+
+DEV-2026-12-14-001
+
+#### Related Tests
+
+None
+
+#### Disposition
+
+Correct the migration scope, restore the existing source README locally and fix the query assertion before retesting.
+
+---
+
+### TEST-2026-12-14-002 — UNO Q catalog retest
+
+**Date:** 2026-12-14  
+**Time:** 13:28 EST  
+**Tester:** Codex  
+**Level:** T2  
+**Result:** PASS
+
+#### Scope
+
+Source catalog, registry, generated pages, CLI and historical migration.
+
+#### Files Under Validation
+
+- hardware/controllers/arduino/uno_q/definition.yml
+- schemas/identity-registry.json
+- tools/migrate_catalog.py
+
+#### Objective
+
+Verify the expanded catalog against existing contracts and Arduino connector tables.
+
+#### Preconditions
+
+Linux, Python, PyYAML, referencing and jsonschema with repository inputs from 4ef3976 plus candidate edits.
+
+#### Procedure
+
+Run `python -B -m unittest discover -s tests -v`. Also run with -p test_uno_q_catalog.py, run python tools/refresh_catalog.py --check and PYTHONPATH=src python -m ysl_components --catalog . validate.
+
+#### Expected Result
+
+All applicable checks pass with the unapproved package build skipped.
+
+#### Actual Result
+
+The 43-test run passed 42 checks and skipped the gated package build. The four separate UNO Q checks passed. CLI validation returned zero diagnostics and refresh --check passed.
+
+#### Evidence
+
+Zero validation diagnostics, 172 distinct header coordinates, two SKU checks, identical parsed YAML and JSON.
+
+#### Failures / Observations
+
+The package build remains outside the approved five-definition set. No bench tests were performed.
+
+#### Related DEVNOTES
+
+DEV-2026-12-14-001
+
+#### Related Tests
+
+TEST-2026-12-14-001
+
+#### Disposition
+
+Ready for review. JMISC 57 direction remains unresolved.
+
+---
