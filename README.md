@@ -11,6 +11,63 @@ logic, and project-specific wiring assignments are outside the current scope.
 
 The [hardware schema](schemas/README.md) is at **1.0.0**. The source CLI expects this version in every definition.
 
+## Install and run the catalog CLI
+
+Use Python 3.11 or newer. Open a terminal in the repository root, where
+[requirements.txt](requirements.txt) lives. If you already have the repository,
+select the motor catalog branch with `git switch feature/motor-catalog`.
+For a new checkout, run these two commands first.
+
+```shell
+git clone --branch feature/motor-catalog https://github.com/MDGarcia1985/ysl_component_library.git
+cd ysl_component_library
+```
+
+### Windows (PowerShell)
+
+```powershell
+python --version
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:PYTHONPATH = "$PWD\src"
+.\.venv\Scripts\python.exe -m ysl_components --catalog . motor validate
+.\.venv\Scripts\python.exe -m ysl_components --catalog . motor browse --motor HPCB_6V --ratio 50 --format table
+```
+
+If Windows only recognizes `py`, replace `python` in the first two commands
+with `py -3`. Calling the environment's Python directly skips PowerShell
+activation and keeps installation and execution on the same interpreter.
+
+### Linux (Bash)
+
+```bash
+python3 --version
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+export PYTHONPATH="$PWD/src"
+.venv/bin/python -m ysl_components --catalog . motor validate
+.venv/bin/python -m ysl_components --catalog . motor browse --motor HPCB_6V --ratio 50 --format table
+```
+
+If Debian or Ubuntu reports that `ensurepip` is missing, install
+`python3-venv` with `sudo apt install python3-venv` and retry environment creation.
+
+### Check the results
+
+Validation should report `"status": "ok"`. The example lists four 50:1
+configurations. In a new terminal, return to the repository root and repeat
+the `PYTHONPATH` line and the commands below it. Reinstall dependencies
+when `requirements.txt` changes.
+
+If you see `ModuleNotFoundError: No module named 'jsonschema'`, rerun the
+installation line for your platform and use the same `.venv` interpreter
+for every CLI command. In VS Code, choose **Python: Select Interpreter**
+and select the repository's `.venv`.
+
+See the [motor guide](docs/motors.md) for filtering and building assemblies.
+Use the same environment's Python in place of `python` in the examples below
+and in the guide.
+
 ## Current contents
 
 | Category | Definition | Coverage |

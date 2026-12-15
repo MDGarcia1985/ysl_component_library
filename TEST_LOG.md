@@ -2265,3 +2265,62 @@ TEST-2026-12-15-001
 Local branch for review. No publication or merge.
 
 ---
+
+### TEST-2026-12-15-003 — Source CLI installation
+
+**Date:** 2026-12-15
+**Time:** 06:51 EST
+**Tester:** Codex
+**Level:** T2
+**Result:** PASS
+
+#### Scope
+
+Linux setup and offline motor queries after dependency installation.
+
+#### Files Under Validation
+
+README.md and requirements.txt
+
+#### Objective
+
+Reproduce source installation from a fresh Python environment.
+
+#### Preconditions
+
+Linux, Python 3.12.16, branch base 9fe63d1.
+
+#### Procedure
+
+Follow the Linux README steps. Use the environment's Python for
+`-m pip check` and `-B -m unittest discover -s tests -p test_motor_catalog.py`.
+
+#### Expected Result
+
+All three direct requirements install, validation succeeds and the browser returns four items.
+
+#### Actual Result
+
+No dependency conflicts. Validation returned 260 items. All nine motor tests passed.
+
+#### Evidence
+
+The sample query returned 3063, 3073, 5186 and 5187.
+
+#### Failures / Observations
+
+Windows commands were reviewed only. No Windows runtime was available.
+
+#### Related DEVNOTES
+
+DEV-2026-12-15-001
+
+#### Related Tests
+
+TEST-2026-12-15-002
+
+#### Disposition
+
+Linux installation verified for the motor catalog branch.
+
+---
