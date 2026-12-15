@@ -11,6 +11,63 @@ logic, and project-specific wiring assignments are outside the current scope.
 
 The [hardware schema](schemas/README.md) is at **1.0.0**. The source CLI expects this version in every definition.
 
+## Install and run the catalog CLI
+
+Use Python 3.11 or newer. Open a terminal in the repository root, where
+[requirements.txt](requirements.txt) lives. If you already have the repository,
+select the motor catalog branch with `git switch feature/motor-catalog`.
+For a new checkout, run these two commands first.
+
+```shell
+git clone --branch feature/motor-catalog https://github.com/MDGarcia1985/ysl_component_library.git
+cd ysl_component_library
+```
+
+### Windows (PowerShell)
+
+```powershell
+python --version
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:PYTHONPATH = "$PWD\src"
+.\.venv\Scripts\python.exe -m ysl_components --catalog . motor validate
+.\.venv\Scripts\python.exe -m ysl_components --catalog . motor browse --motor HPCB_6V --ratio 50 --format table
+```
+
+If Windows only recognizes `py`, replace `python` in the first two commands
+with `py -3`. Calling the environment's Python directly skips PowerShell
+activation and keeps installation and execution on the same interpreter.
+
+### Linux (Bash)
+
+```bash
+python3 --version
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+export PYTHONPATH="$PWD/src"
+.venv/bin/python -m ysl_components --catalog . motor validate
+.venv/bin/python -m ysl_components --catalog . motor browse --motor HPCB_6V --ratio 50 --format table
+```
+
+If Debian or Ubuntu reports that `ensurepip` is missing, install
+`python3-venv` with `sudo apt install python3-venv` and retry environment creation.
+
+### Check the results
+
+Validation should report `"status": "ok"`. The example lists four 50:1
+configurations. In a new terminal, return to the repository root and repeat
+the `PYTHONPATH` line and the commands below it. Reinstall dependencies
+when `requirements.txt` changes.
+
+If you see `ModuleNotFoundError: No module named 'jsonschema'`, rerun the
+installation line for your platform and use the same `.venv` interpreter
+for every CLI command. In VS Code, choose **Python: Select Interpreter**
+and select the repository's `.venv`.
+
+See the [motor guide](docs/motors.md) for filtering and building assemblies.
+Use the same environment's Python in place of `python` in the examples below
+and in the guide.
+
 ## Current contents
 
 | Category | Definition | Coverage |
@@ -21,13 +78,13 @@ The [hardware schema](schemas/README.md) is at **1.0.0**. The source CLI expects
 | Controllers | [Arduino VENTUNO Q](hardware/controllers/arduino/ventuno_q/definition.yml) | Dual-processor board, UNO and expansion pin mappings, interfaces, power limits, and source discrepancies |
 | Controllers | [Pixhawk 6C](hardware/controllers/holybro/pixhawk_6c/definition.yml) | Dual processors, 113 pin records, 19 connectors, sensor and pinout revisions; [JSON](hardware/controllers/holybro/pixhawk_6c/definition.json) |
 | Drivers | [TI L293 / L293D](hardware/drivers/ti/l293_family/definition.yml) | Shared PDIP-16 pinout, variant ratings, H-bridge interfaces, logic states, and constraints |
+| Actuators | [Pololu Micro Metal Gearmotors](hardware/actuators/pololu/micro_metal_gearmotors/definition.yml) | [CLI browser and build guide](docs/motors.md), 65 performance rows, 260 orderable items and [family JSON](hardware/actuators/pololu/micro_metal_gearmotors/definition.json) |
 | Sensors | [HC-SR04](hardware/sensors/generic/hc_sr04/definition.yml) | Trigger/echo interface, pinout, electrical and timing characteristics, ranging, and dimensions |
 
 Browse the generated [hardware catalog](docs/catalog.md) or open the README beside
 each definition. The VENTUNO Q definition is transcribed from the included
 [user manual](hardware/controllers/arduino/ventuno_q/sources/user_manual.md). Conflicting claims and
-incomplete pinouts are identified under its `source` section. There are no
-actuator definitions yet.
+incomplete pinouts are identified under its `source` section.
 
 ## Repository layout
 
@@ -55,7 +112,9 @@ hardware/
   drivers/ti/l293_family/README.md
   sensors/generic/hc_sr04/definition.yml
   sensors/generic/hc_sr04/README.md
-  actuators/                  Reserved; no definitions yet
+  actuators/pololu/micro_metal_gearmotors/   Manufacturer item map and motors
+  sensors/pololu/micro_metal_encoders/       Encoder boards and orientations
+  mechanical/pololu/micro_metal_gearboxes/   Gearbox options
 schemas/                      Approved schema/ID snapshot and adoption guide
 src/ysl_components/           Development package: loader, queries, and python -m entry
 tests/test_repository_content.py

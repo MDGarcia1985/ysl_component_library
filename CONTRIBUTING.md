@@ -210,3 +210,7 @@ That statement does not authorize publication. G5 has not accepted the installed
 Project licensing is pending confirmation; no repository license file is
 currently present. Preserve attribution and verify reuse terms before including
 third-party source material.
+
+## Motor families
+
+Follow the [motor authoring guide](docs/motors.md). Keep boards intact. A standalone IC may have its own component definition.

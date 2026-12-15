@@ -1,0 +1,303 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema_version: 1.0.0
+id: pololu/micro-metal-gearmotors
+name: Pololu Micro Metal Gearmotors
+category: actuators
+kind: module
+manufacturer:
+  status: known
+  name: Pololu
+aliases:
+  - pololu_micro_metal_gearmotors
+provenance:
+  status: documented
+  source_refs:
+    - motor
+    - encoder
+    - gear
+    - summary
+    - back
+    - side
+    - carbon
+    - precious
+sources:
+  motor:
+    title: Pololu Rev 6.2 p. 1
+    kind: datasheet
+    url: https://www.pololu.com/file/0J1487/pololu-micro-metal-gearmotors-rev-6-2.pdf#page=1
+    revision: 6.2 (February 2026)
+    author: Pololu Corporation
+    notes: Micro Metal Gearmotors. Windings, brushes and terminals.
+  encoder:
+    title: Pololu Rev 6.2 p. 2
+    kind: datasheet
+    url: https://www.pololu.com/file/0J1487/pololu-micro-metal-gearmotors-rev-6-2.pdf#page=2
+    revision: 6.2 (February 2026)
+    author: Pololu Corporation
+    notes: Encoder options and pinout for Pololu cables.
+  gear:
+    title: Pololu Rev 6.2 p. 3
+    kind: datasheet
+    url: https://www.pololu.com/file/0J1487/pololu-micro-metal-gearmotors-rev-6-2.pdf#page=3
+    revision: 6.2 (February 2026)
+    author: Pololu Corporation
+    notes: Output levels, phase, tooth counts and gearbox limits.
+  summary:
+    title: Pololu Rev 6.2 p. 4
+    kind: datasheet
+    url: https://www.pololu.com/file/0J1487/pololu-micro-metal-gearmotors-rev-6-2.pdf#page=4
+    revision: 6.2 (February 2026)
+    author: Pololu Corporation
+    notes: Performance at rated voltage, item numbers and notes 1–4.
+  back:
+    title: Pololu Rev 6.2 p. 5
+    kind: datasheet
+    url: https://www.pololu.com/file/0J1487/pololu-micro-metal-gearmotors-rev-6-2.pdf#page=5
+    revision: 6.2 (February 2026)
+    author: Pololu Corporation
+    notes: Rear-facing connector dimensions.
+  side:
+    title: Pololu Rev 6.2 p. 6
+    kind: datasheet
+    url: https://www.pololu.com/file/0J1487/pololu-micro-metal-gearmotors-rev-6-2.pdf#page=6
+    revision: 6.2 (February 2026)
+    author: Pololu Corporation
+    notes: Side-facing connector dimensions.
+  carbon:
+    title: Pololu Rev 6.2 p. 7
+    kind: datasheet
+    url: https://www.pololu.com/file/0J1487/pololu-micro-metal-gearmotors-rev-6-2.pdf#page=7
+    revision: 6.2 (February 2026)
+    author: Pololu Corporation
+    notes: HPCB outline without integrated encoder.
+  precious:
+    title: Pololu Rev 6.2 p. 8
+    kind: datasheet
+    url: https://www.pololu.com/file/0J1487/pololu-micro-metal-gearmotors-rev-6-2.pdf#page=8
+    revision: 6.2 (February 2026)
+    author: Pololu Corporation
+    notes: LP, MP and HP outline without integrated encoder.
+  composition:
+    title: Motor selection and build instructions
+    kind: other
+    path: docs/motors.md
+verification:
+  status: not_verified
+  records: {}
+  notes: Manufacturer data only. No physical testing.
+module:
+  module_type: motor_family
+facts:
+  motor_type:
+    value: Reversible brushed DC
+    status: documented
+    source_refs:
+      - motor
+  gears:
+    value: Nitride-hardened martensitic stainless steel
+    status: documented
+    source_refs:
+      - motor
+  gearbox_width:
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: nominal
+      value: 10
+    status: documented
+    source_refs:
+      - back
+      - side
+      - carbon
+      - precious
+  gearbox_height:
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: nominal
+      value: 12
+    status: documented
+    source_refs:
+      - back
+      - side
+      - carbon
+      - precious
+  shaft_type:
+    value: D shaft
+    status: documented
+    source_refs:
+      - back
+      - side
+      - carbon
+      - precious
+  shaft_diameter:
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: nominal
+      value: 3
+    status: documented
+    source_refs:
+      - back
+      - side
+      - carbon
+      - precious
+  shaft_projection:
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: nominal
+      value: 10
+    status: documented
+    source_refs:
+      - back
+      - side
+      - carbon
+      - precious
+  shaft_across_flat:
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: nominal
+      value: 2.5
+    status: documented
+    source_refs:
+      - back
+      - side
+      - carbon
+      - precious
+  mounting:
+    value: Two M1.6 threaded holes
+    status: documented
+    source_refs:
+      - back
+      - side
+      - carbon
+      - precious
+  mount_spacing:
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: nominal
+      value: 9
+    status: documented
+    source_refs:
+      - back
+      - side
+      - carbon
+      - precious
+  speed_tolerance:
+    value:
+      dimension: ratio
+      unit: '%'
+      rating_kind: unspecified
+      value: 20
+      conditions: ± at no load
+    status: documented
+    source_refs:
+      - summary
+  current_tolerance:
+    value:
+      dimension: ratio
+      unit: '%'
+      rating_kind: unspecified
+      value: 50
+      conditions: ± at no load
+    status: documented
+    source_refs:
+      - summary
+pins:
+  M1:
+    label: M1
+    direction: power_input
+    capabilities:
+      - motor_terminal
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+        - encoder
+    aliases:
+      - +
+  M2:
+    label: M2
+    direction: power_input
+    capabilities:
+      - motor_terminal
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+        - encoder
+interfaces:
+  motor:
+    type: custom
+    description: Bidirectional brushed motor winding. Reverse polarity to reverse rotation. M1 identifies the marked terminal.
+    signals:
+      M1: M1
+      M2: M2
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+        - motor
+        - encoder
+constraints:
+  selection:
+    kind: condition
+    rule: Use motor browse for item selection and motor build for resolved performance and connector data. The family pins identify the motor
+      winding.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+        - summary
+  stall:
+    kind: warning
+    rule: Stall values are extrapolations. Stalling can damage the winding or brushes within seconds. Pololu recommends operating at or below
+      25% of stall current.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+        - summary
+  gearbox:
+    kind: limit
+    rule: Keep instantaneous load well below 20 kgf·mm, or 25 kgf·mm for 380:1 and 1000:1. Extrapolated torque may exceed these limits. Avoid
+      maximum power where flagged.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+        - gear
+        - summary
+  feedback:
+    kind: warning
+    rule: Use a receiver compatible with encoder Vcc. Both channels pull up to that supply. B leads A with M1 positive and trails with reversed
+      polarity. Check pin 1 on the actual connector.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+        - encoder
+        - gear
+  precision:
+    kind: condition
+    rule: Use the tooth-count fractions for odometry. For 380:1, page 3 displays 379.16 with a recurring 6 and page 4 rounds to 379.17.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+        - gear
+        - summary
+  data_gaps:
+    kind: condition
+    rule: Efficiency and graph data are absent for all 5:1 and LP/MP 10:1 models. Omitted maximum power indicates gearbox damage risk. Torque
+      uses kgf·mm for the manufacturer’s kg·mm convention.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+        - summary
+connectors: {}

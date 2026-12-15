@@ -2,6 +2,10 @@
   "algorithm": "sha256-definition-bytes-v1",
   "definitions": [
     {
+      "path": "hardware/actuators/pololu/micro_metal_gearmotors/definition.yml",
+      "sha256": "db2eeabb6dded254c40f0105bd8c427a3396c9bba279a0582b3b5c7af1d6d579"
+    },
+    {
       "path": "hardware/controllers/arduino/uno_q/definition.yml",
       "sha256": "4ace2cc7c0d8e5f341c908982dcb249d2b8c2dd913a6e0e60d4cc85b06db7c3d"
     },

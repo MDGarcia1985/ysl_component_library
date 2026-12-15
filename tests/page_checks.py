@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANUAL = 'hardware/controllers/arduino/ventuno_q/sources/user_manual.md'
 GENERATED_PAGES = (
     'docs/catalog.md',
+    'hardware/actuators/pololu/micro_metal_gearmotors/README.md',
     'hardware/controllers/arduino/uno_q/README.md',
     'hardware/controllers/arduino/uno_r3/README.md',
     'hardware/controllers/arduino/ventuno_q/README.md',
@@ -32,6 +33,7 @@ CATALOG_IDS = (
     'arduino/ventuno-q',
     'holybro/pixhawk-6c',
     'microchip/attiny-x5',
+    'pololu/micro-metal-gearmotors',
     'ti/l293-family',
     'generic/hc-sr04',
 )

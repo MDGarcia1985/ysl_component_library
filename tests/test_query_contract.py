@@ -30,6 +30,7 @@ CATALOG_IDS = [
     'generic/hc-sr04',
     'holybro/pixhawk-6c',
     'microchip/attiny-x5',
+    'pololu/micro-metal-gearmotors',
     'ti/l293-family',
 ]
 

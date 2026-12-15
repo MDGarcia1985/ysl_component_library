@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+motor_schema: 1.0.0
+family: pololu/micro-metal-gearmotors
+section: options
+records:
+  bare:
+    body_length_max_mm:
+      standard: 25.6
+      long: 29.1
+  extended:
+    body_length_max_mm:
+      standard: 25.6
+      long: 29.1
+    rear_shaft_extension_mm: 5
