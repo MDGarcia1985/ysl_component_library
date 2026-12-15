@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+motor_schema: 1.0.0
+family: pololu/micro-metal-gearmotors
+section: options
+records:
+  side:
+    encoder: hall_12_cpr
+    connector_orientation: perpendicular
+    pin_1_view: Page 6, Detail B, looking into the socket with the drawing upright. Pin 1 is on the right.
+    body_length_max_mm:
+      standard: 32.5
+      long: 36

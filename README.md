@@ -21,13 +21,13 @@ The [hardware schema](schemas/README.md) is at **1.0.0**. The source CLI expects
 | Controllers | [Arduino VENTUNO Q](hardware/controllers/arduino/ventuno_q/definition.yml) | Dual-processor board, UNO and expansion pin mappings, interfaces, power limits, and source discrepancies |
 | Controllers | [Pixhawk 6C](hardware/controllers/holybro/pixhawk_6c/definition.yml) | Dual processors, 113 pin records, 19 connectors, sensor and pinout revisions; [JSON](hardware/controllers/holybro/pixhawk_6c/definition.json) |
 | Drivers | [TI L293 / L293D](hardware/drivers/ti/l293_family/definition.yml) | Shared PDIP-16 pinout, variant ratings, H-bridge interfaces, logic states, and constraints |
+| Actuators | [Pololu Micro Metal Gearmotors](hardware/actuators/pololu/micro_metal_gearmotors/definition.yml) | [CLI browser and build guide](docs/motors.md), 65 performance rows, 260 orderable items and [family JSON](hardware/actuators/pololu/micro_metal_gearmotors/definition.json) |
 | Sensors | [HC-SR04](hardware/sensors/generic/hc_sr04/definition.yml) | Trigger/echo interface, pinout, electrical and timing characteristics, ranging, and dimensions |
 
 Browse the generated [hardware catalog](docs/catalog.md) or open the README beside
 each definition. The VENTUNO Q definition is transcribed from the included
 [user manual](hardware/controllers/arduino/ventuno_q/sources/user_manual.md). Conflicting claims and
-incomplete pinouts are identified under its `source` section. There are no
-actuator definitions yet.
+incomplete pinouts are identified under its `source` section.
 
 ## Repository layout
 
@@ -55,7 +55,9 @@ hardware/
   drivers/ti/l293_family/README.md
   sensors/generic/hc_sr04/definition.yml
   sensors/generic/hc_sr04/README.md
-  actuators/                  Reserved; no definitions yet
+  actuators/pololu/micro_metal_gearmotors/   Manufacturer item map and motors
+  sensors/pololu/micro_metal_encoders/       Encoder boards and orientations
+  mechanical/pololu/micro_metal_gearboxes/   Gearbox options
 schemas/                      Approved schema/ID snapshot and adoption guide
 src/ysl_components/           Development package: loader, queries, and python -m entry
 tests/test_repository_content.py

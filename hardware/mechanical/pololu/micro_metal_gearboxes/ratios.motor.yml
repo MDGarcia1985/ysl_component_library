@@ -1,0 +1,220 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+motor_schema: 1.0.0
+family: pololu/micro-metal-gearmotors
+section: gearboxes
+records:
+  '5':
+    nominal_ratio: 5
+    size: standard
+    driven:
+      - 27
+      - 37
+    drivers:
+      - 20
+      - 10
+    length_mm: 9
+    plates: brass
+    instantaneous_limit_kgf_mm: 20
+  '10':
+    nominal_ratio: 10
+    size: standard
+    driven:
+      - 35
+      - 37
+    drivers:
+      - 13
+      - 10
+    length_mm: 9
+    plates: brass
+    instantaneous_limit_kgf_mm: 20
+  '15':
+    nominal_ratio: 15
+    size: standard
+    driven:
+      - 25
+      - 34
+      - 31
+    drivers:
+      - 12
+      - 9
+      - 16
+    length_mm: 9
+    plates: brass
+    instantaneous_limit_kgf_mm: 20
+  '30':
+    nominal_ratio: 30
+    size: standard
+    driven:
+      - 31
+      - 33
+      - 35
+      - 34
+    drivers:
+      - 16
+      - 14
+      - 13
+      - 14
+    length_mm: 9
+    plates: brass
+    instantaneous_limit_kgf_mm: 20
+  '50':
+    nominal_ratio: 50
+    size: standard
+    driven:
+      - 32
+      - 33
+      - 35
+      - 38
+    drivers:
+      - 15
+      - 14
+      - 13
+      - 10
+    length_mm: 9
+    plates: brass
+    instantaneous_limit_kgf_mm: 20
+  '75':
+    nominal_ratio: 75
+    size: standard
+    driven:
+      - 34
+      - 34
+      - 35
+      - 38
+    drivers:
+      - 13
+      - 12
+      - 13
+      - 10
+    length_mm: 9
+    plates: brass
+    instantaneous_limit_kgf_mm: 20
+  '100':
+    nominal_ratio: 100
+    size: standard
+    driven:
+      - 35
+      - 37
+      - 35
+      - 38
+    drivers:
+      - 12
+      - 11
+      - 13
+      - 10
+    length_mm: 9
+    plates: brass
+    instantaneous_limit_kgf_mm: 20
+  '150':
+    nominal_ratio: 150
+    size: standard
+    driven:
+      - 25
+      - 32
+      - 34
+      - 35
+      - 38
+    drivers:
+      - 12
+      - 11
+      - 14
+      - 13
+      - 10
+    length_mm: 9
+    plates: brass
+    instantaneous_limit_kgf_mm: 20
+  '210':
+    nominal_ratio: 210
+    size: standard
+    driven:
+      - 25
+      - 34
+      - 34
+      - 35
+      - 38
+    drivers:
+      - 12
+      - 9
+      - 13
+      - 13
+      - 10
+    length_mm: 9
+    plates: brass
+    instantaneous_limit_kgf_mm: 20
+  '250':
+    nominal_ratio: 250
+    size: standard
+    driven:
+      - 25
+      - 34
+      - 37
+      - 35
+      - 38
+    drivers:
+      - 12
+      - 10
+      - 10
+      - 14
+      - 10
+    length_mm: 9
+    plates: brass
+    instantaneous_limit_kgf_mm: 20
+  '298':
+    nominal_ratio: 298
+    size: standard
+    driven:
+      - 25
+      - 34
+      - 37
+      - 35
+      - 38
+    drivers:
+      - 12
+      - 9
+      - 10
+      - 13
+      - 10
+    length_mm: 9
+    plates: brass
+    instantaneous_limit_kgf_mm: 20
+  '380':
+    nominal_ratio: 380
+    size: standard
+    driven:
+      - 25
+      - 35
+      - 39
+      - 36
+      - 39
+    drivers:
+      - 12
+      - 9
+      - 9
+      - 13
+      - 10
+    length_mm: 9
+    plates: steel
+    instantaneous_limit_kgf_mm: 25
+  '1000':
+    nominal_ratio: 1000
+    size: long
+    driven:
+      - 25
+      - 34
+      - 35
+      - 34
+      - 34
+      - 34
+      - 27
+    drivers:
+      - 12
+      - 9
+      - 12
+      - 14
+      - 14
+      - 14
+      - 9
+    length_mm: 12.5
+    plates: brass
+    instantaneous_limit_kgf_mm: 25

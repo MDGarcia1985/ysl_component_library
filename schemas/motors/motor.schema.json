@@ -1,0 +1,786 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ysl:schema:motor-section:1.0.0",
+  "title": "YSL motor subsystem table",
+  "description": "One family-scoped record set. See docs/motors.md for units, join rules and extensibility.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.+-]*$",
+      "maxLength": 100
+    },
+    "integer": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "positive": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_-]*[.][a-z][a-z0-9_-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "boolean",
+              "string"
+            ]
+          },
+          "unit": {
+            "$ref": "#/$defs/text"
+          },
+          "source": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "source"
+        ]
+      }
+    },
+    "motors": {
+      "type": "object",
+      "properties": {
+        "technology": {
+          "anyOf": [
+            {
+              "enum": [
+                "brushed_dc",
+                "brushless_dc",
+                "pmsm",
+                "induction",
+                "stepper",
+                "switched_reluctance",
+                "synchronous_reluctance",
+                "universal",
+                "voice_coil",
+                "piezoelectric",
+                "ultrasonic",
+                "hysteresis",
+                "unknown"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^x-[a-z][a-z0-9_-]*[.][a-z][a-z0-9_-]*$"
+            }
+          ]
+        },
+        "supply": {
+          "anyOf": [
+            {
+              "enum": [
+                "dc",
+                "ac",
+                "multiphase",
+                "pulsed",
+                "unknown"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^x-[a-z][a-z0-9_-]*[.][a-z][a-z0-9_-]*$"
+            }
+          ]
+        },
+        "motion": {
+          "anyOf": [
+            {
+              "enum": [
+                "linear",
+                "rotary",
+                "limited_angle"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^x-[a-z][a-z0-9_-]*[.][a-z][a-z0-9_-]*$"
+            }
+          ]
+        },
+        "commutation": {
+          "anyOf": [
+            {
+              "enum": [
+                "mechanical",
+                "electronic",
+                "none",
+                "unknown"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^x-[a-z][a-z0-9_-]*[.][a-z][a-z0-9_-]*$"
+            }
+          ]
+        },
+        "control": {
+          "anyOf": [
+            {
+              "enum": [
+                "servo",
+                "open_loop",
+                "closed_loop",
+                "unknown"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^x-[a-z][a-z0-9_-]*[.][a-z][a-z0-9_-]*$"
+            }
+          ]
+        },
+        "flux": {
+          "anyOf": [
+            {
+              "enum": [
+                "radial",
+                "axial",
+                "transverse",
+                "hybrid",
+                "unknown"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^x-[a-z][a-z0-9_-]*[.][a-z][a-z0-9_-]*$"
+            }
+          ]
+        },
+        "construction": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "enum": [
+                  "pcb",
+                  "wound",
+                  "coreless",
+                  "iron_core",
+                  "slotless",
+                  "slotted",
+                  "inrunner",
+                  "outrunner",
+                  "frameless"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^x-[a-z][a-z0-9_-]*[.][a-z][a-z0-9_-]*$"
+              }
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "rated_V": {
+          "$ref": "#/$defs/positive"
+        },
+        "phases": {
+          "$ref": "#/$defs/integer"
+        },
+        "pole_pairs": {
+          "$ref": "#/$defs/integer"
+        },
+        "step_angle_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 360
+        },
+        "holding_torque_Nm": {
+          "$ref": "#/$defs/positive"
+        },
+        "rated_torque_Nm": {
+          "$ref": "#/$defs/positive"
+        },
+        "rated_force_N": {
+          "$ref": "#/$defs/positive"
+        },
+        "rated_rpm": {
+          "$ref": "#/$defs/positive"
+        },
+        "rated_current_A": {
+          "$ref": "#/$defs/positive"
+        },
+        "phase_current_A": {
+          "$ref": "#/$defs/positive"
+        },
+        "resistance_ohm": {
+          "$ref": "#/$defs/positive"
+        },
+        "inductance_mH": {
+          "$ref": "#/$defs/positive"
+        },
+        "kv_rpm_per_V": {
+          "$ref": "#/$defs/positive"
+        },
+        "control_interface": {
+          "$ref": "#/$defs/id"
+        },
+        "brushes": {
+          "$ref": "#/$defs/text"
+        },
+        "terminal_width_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "terminal_spacing_approx_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "extrapolated_stall_A": {
+          "$ref": "#/$defs/positive"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "technology",
+        "motion",
+        "supply"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "motion": {
+                "const": "linear"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rated_torque_Nm": false,
+              "rated_rpm": false,
+              "holding_torque_Nm": false,
+              "step_angle_deg": false,
+              "kv_rpm_per_V": false
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "step_angle_deg"
+            ]
+          },
+          "then": {
+            "properties": {
+              "technology": {
+                "const": "stepper"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "gearboxes": {
+      "type": "object",
+      "properties": {
+        "nominal_ratio": {
+          "$ref": "#/$defs/positive"
+        },
+        "drivers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/integer"
+          },
+          "minItems": 1
+        },
+        "driven": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/integer"
+          },
+          "minItems": 1
+        },
+        "size": {
+          "$ref": "#/$defs/id"
+        },
+        "plates": {
+          "$ref": "#/$defs/text"
+        },
+        "length_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "instantaneous_limit_kgf_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "continuous_limit_Nm": {
+          "$ref": "#/$defs/positive"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "nominal_ratio",
+        "drivers",
+        "driven"
+      ]
+    },
+    "encoders": {
+      "type": "object",
+      "properties": {
+        "technology": {
+          "$ref": "#/$defs/id"
+        },
+        "signal": {
+          "$ref": "#/$defs/id"
+        },
+        "measures": {
+          "enum": [
+            "motor_shaft",
+            "output_shaft",
+            "linear_position"
+          ]
+        },
+        "counts_per_rev": {
+          "$ref": "#/$defs/integer"
+        },
+        "counts_per_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "counting": {
+          "$ref": "#/$defs/text"
+        },
+        "supply_min_V": {
+          "$ref": "#/$defs/positive"
+        },
+        "supply_max_V": {
+          "$ref": "#/$defs/positive"
+        },
+        "pullup_ohm": {
+          "$ref": "#/$defs/positive"
+        },
+        "pullup_to": {
+          "$ref": "#/$defs/text"
+        },
+        "phase_deg_approx": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        },
+        "duty_pct_approx": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "m1_positive": {
+          "$ref": "#/$defs/text"
+        },
+        "m2_positive": {
+          "$ref": "#/$defs/text"
+        },
+        "hysteresis": {
+          "type": "boolean"
+        },
+        "connector": {
+          "$ref": "#/$defs/text"
+        },
+        "mating_housing": {
+          "$ref": "#/$defs/text"
+        },
+        "pins": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "position": {
+                "$ref": "#/$defs/integer"
+              },
+              "wire": {
+                "$ref": "#/$defs/text"
+              },
+              "direction": {
+                "enum": [
+                  "power_input",
+                  "power_return",
+                  "input",
+                  "output",
+                  "bidirectional",
+                  "reference"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "position",
+              "direction"
+            ]
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "technology",
+        "signal",
+        "measures"
+      ],
+      "dependentRequired": {
+        "supply_min_V": [
+          "supply_max_V"
+        ],
+        "supply_max_V": [
+          "supply_min_V"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "measures": {
+                "const": "linear_position"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "counts_per_rev": false
+            }
+          },
+          "else": {
+            "properties": {
+              "counts_per_mm": false
+            }
+          }
+        }
+      ]
+    },
+    "options": {
+      "type": "object",
+      "properties": {
+        "encoder": {
+          "$ref": "#/$defs/id"
+        },
+        "drawing": {
+          "$ref": "#/$defs/id"
+        },
+        "connector_orientation": {
+          "$ref": "#/$defs/id"
+        },
+        "pin_1_view": {
+          "$ref": "#/$defs/text"
+        },
+        "body_length_max_mm": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/positive"
+          }
+        },
+        "rear_shaft_extension_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "additionalProperties": false,
+      "dependentRequired": {
+        "pin_1_view": [
+          "encoder"
+        ],
+        "connector_orientation": [
+          "encoder"
+        ]
+      }
+    },
+    "performance": {
+      "type": "object",
+      "properties": {
+        "motor": {
+          "$ref": "#/$defs/id"
+        },
+        "gearbox": {
+          "$ref": "#/$defs/id"
+        },
+        "option": {
+          "$ref": "#/$defs/id"
+        },
+        "no_load_rpm": {
+          "$ref": "#/$defs/positive"
+        },
+        "no_load_mA": {
+          "type": "number",
+          "minimum": 0
+        },
+        "no_load_mm_s": {
+          "$ref": "#/$defs/positive"
+        },
+        "peak_efficiency_rpm": {
+          "$ref": "#/$defs/positive"
+        },
+        "peak_efficiency_kgf_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "peak_efficiency_A": {
+          "$ref": "#/$defs/positive"
+        },
+        "peak_efficiency_W": {
+          "$ref": "#/$defs/positive"
+        },
+        "peak_efficiency_pct": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "max_power_W": {
+          "$ref": "#/$defs/positive"
+        },
+        "damage_risk_at_max_power": {
+          "type": "boolean"
+        },
+        "extrapolated_stall_kgf_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "graph_page": {
+          "$ref": "#/$defs/integer"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "motor"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "damage_risk_at_max_power"
+            ],
+            "properties": {
+              "damage_risk_at_max_power": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "max_power_W": false
+            }
+          }
+        }
+      ]
+    },
+    "items": {
+      "type": "object",
+      "properties": {
+        "motor": {
+          "$ref": "#/$defs/id"
+        },
+        "gearbox": {
+          "$ref": "#/$defs/id"
+        },
+        "option": {
+          "$ref": "#/$defs/id"
+        },
+        "performance": {
+          "$ref": "#/$defs/id"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "motor"
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "motor_schema": {
+      "const": "1.0.0"
+    },
+    "family": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+    },
+    "section": {
+      "enum": [
+        "motors",
+        "gearboxes",
+        "encoders",
+        "options",
+        "performance",
+        "items"
+      ]
+    },
+    "records": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "motor_schema",
+    "family",
+    "section",
+    "records"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "section": {
+            "const": "motors"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "records": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/id"
+            },
+            "minProperties": 1,
+            "additionalProperties": {
+              "$ref": "#/$defs/motors"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "section": {
+            "const": "gearboxes"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "records": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/id"
+            },
+            "minProperties": 1,
+            "additionalProperties": {
+              "$ref": "#/$defs/gearboxes"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "section": {
+            "const": "encoders"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "records": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/id"
+            },
+            "minProperties": 1,
+            "additionalProperties": {
+              "$ref": "#/$defs/encoders"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "section": {
+            "const": "options"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "records": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/id"
+            },
+            "minProperties": 1,
+            "additionalProperties": {
+              "$ref": "#/$defs/options"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "section": {
+            "const": "performance"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "records": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/id"
+            },
+            "minProperties": 1,
+            "additionalProperties": {
+              "$ref": "#/$defs/performance"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "section": {
+            "const": "items"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "records": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/id"
+            },
+            "minProperties": 1,
+            "additionalProperties": {
+              "$ref": "#/$defs/items"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

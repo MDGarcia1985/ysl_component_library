@@ -2141,3 +2141,127 @@ TEST-2026-12-14-002
 Ready for source integration. No package release or physical verification.
 
 ---
+
+### TEST-2026-12-15-001 — Motor terminal baseline
+
+**Date:** 2026-12-15
+**Time:** 05:31 EST
+**Tester:** Codex
+**Level:** T2
+**Result:** FAIL
+
+#### Scope
+
+Initial browser and assembly terminal contracts.
+
+#### Files Under Validation
+
+tests/test_motor_catalog.py and src/ysl_components/cli.py
+
+#### Objective
+
+Demonstrate the missing command before implementation.
+
+#### Preconditions
+
+Base 2c304e6 and four new terminal tests.
+
+#### Procedure
+
+Run the motor tests with unittest discovery from the checkout.
+
+#### Expected Result
+
+One matching selection, two assembly forms and explicit ambiguity or no-match responses.
+
+#### Actual Result
+
+All four tests failed.
+
+#### Evidence
+
+The CLI reported an invalid operation choice for motor.
+
+#### Failures / Observations
+
+The existing CLI had no motor commands.
+
+#### Related DEVNOTES
+
+DEV-2026-12-15-001
+
+#### Related Tests
+
+TEST-2026-12-15-002
+
+#### Disposition
+
+Implement the source commands and rerun.
+
+---
+
+### TEST-2026-12-15-002 — Motor catalog and source CLI
+
+**Date:** 2026-12-15
+**Time:** 05:39 EST
+**Tester:** Codex
+**Level:** T2
+**Result:** PASS
+
+#### Scope
+
+Pololu Rev 6.2, motor schema, manufacturer joins and source CLI regression.
+
+#### Files Under Validation
+
+Motor tables, hardware definition, schemas, generated pages, index, CLI and tests.
+
+#### Objective
+
+Verify deterministic selection, explicit SKU joins and extension to other motor designs.
+
+#### Preconditions
+
+Linux source checkout based on 2c304e6. No package build or connected hardware.
+
+#### Procedure
+
+Run the following from the checkout with PYTHONPATH set to src.
+
+- `python -B tools/refresh_catalog.py --check`
+- `python -B -m ysl_components --catalog . validate`
+- `python -B -m ysl_components --catalog . motor validate`
+- `python -B -m unittest discover -s tests -v`
+- `python -B -m unittest discover -s tests -p test_motor_catalog.py -v`
+
+Compare every build to the earlier Rev 6.2 transcription. Check the SKU sequence against the page 4 columns in row order.
+
+#### Expected Result
+
+Eight definitions, 65 distinct motor and gearbox pairs and 260 matching items. Missing or ambiguous selections fail explicitly.
+
+#### Actual Result
+
+Zero catalog diagnostics. Generated files current. All 260 items matched. The 6 V, 50:1, rear connector query with minimum no-load speed 600 rpm returned only 5186.
+
+#### Evidence
+
+56 tests ran in 102.127 seconds with 55 passes and one skip. All nine motor tests passed again after adding the page 4 checksum assertion.
+
+#### Failures / Observations
+
+The archived package test remains gated to its original five inputs. Stepper, servo, PCB, axial and radial cases use synthetic fixtures. No physical verification.
+
+#### Related DEVNOTES
+
+DEV-2026-12-15-001
+
+#### Related Tests
+
+TEST-2026-12-15-001
+
+#### Disposition
+
+Local branch for review. No publication or merge.
+
+---

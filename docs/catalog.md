@@ -7,6 +7,7 @@ Browse reference pages by category and namespace. The catalog uses the migrated 
 
 | Category | Namespace | ID | Reference page | Definition | Recorded source issues |
 | --- | --- | --- | --- | --- | --- |
+| actuators | pololu | pololu/micro-metal-gearmotors | [Pololu Micro Metal Gearmotors](../hardware/actuators/pololu/micro_metal_gearmotors/README.md) | [YAML](../hardware/actuators/pololu/micro_metal_gearmotors/definition.yml) | 0 |
 | controllers | arduino | arduino/uno-q | [Arduino UNO Q](../hardware/controllers/arduino/uno_q/README.md) | [YAML](../hardware/controllers/arduino/uno_q/definition.yml) | 5 |
 | controllers | arduino | arduino/uno-r3 | [Arduino Uno R3](../hardware/controllers/arduino/uno_r3/README.md) | [YAML](../hardware/controllers/arduino/uno_r3/definition.yml) | 0 |
 | controllers | arduino | arduino/ventuno-q | [Arduino VENTUNO Q](../hardware/controllers/arduino/ventuno_q/README.md) | [YAML](../hardware/controllers/arduino/ventuno_q/definition.yml) | 6 |

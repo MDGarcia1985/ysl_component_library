@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+motor_schema: 1.0.0
+family: pololu/micro-metal-gearmotors
+section: encoders
+records:
+  hall_12_cpr:
+    technology: magnetic_hall
+    signal: incremental_quadrature
+    measures: motor_shaft
+    counts_per_rev: 12
+    counting: both edges of A and B
+    supply_min_V: 2.7
+    supply_max_V: 18
+    pullup_ohm: 10000
+    pullup_to: Vcc
+    phase_deg_approx: 90
+    duty_pct_approx: 50
+    m1_positive: B leads A
+    m2_positive: A leads B
+    hysteresis: true
+    connector: JST SH compatible
+    mating_housing: SHR-06V-S
+    pins:
+      GND:
+        position: 1
+        wire: green
+        direction: power_return
+      B:
+        position: 2
+        wire: white
+        direction: output
+      A:
+        position: 3
+        wire: yellow
+        direction: output
+      Vcc:
+        position: 4
+        wire: blue
+        direction: power_input
+      M2:
+        position: 5
+        wire: black
+        direction: power_input
+      M1:
+        position: 6
+        wire: red
+        direction: power_input

@@ -90,6 +90,16 @@
         "ABX00173"
       ],
       "profile_selectors": []
+    },
+    {
+      "id": "pololu/micro-metal-gearmotors",
+      "kind": "module",
+      "definition_path": "hardware/actuators/pololu/micro_metal_gearmotors/definition.yml",
+      "legacy_aliases": [
+        "pololu_micro_metal_gearmotors"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
     }
   ]
 }

@@ -18,6 +18,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 CHECKS = runpy.run_path(str(ROOT / 'tests/page_checks.py'))
 DEFINITIONS = (
+    'hardware/actuators/pololu/micro_metal_gearmotors/definition.yml',
     'hardware/controllers/arduino/uno_q/definition.yml',
     'hardware/controllers/arduino/uno_r3/definition.yml',
     'hardware/controllers/arduino/ventuno_q/definition.yml',
@@ -62,7 +63,7 @@ class PageContractTests(unittest.TestCase):
         cls.pages = renderer()['build_pages'](ROOT)
 
     def test_ac401_catalog_and_pages_match_the_fact_oracle(self):
-        """Purpose: Require the seven entries and the literal hardware facts.
+        """Purpose: Require the eight entries and the literal hardware facts.
         Design: The oracle does not read renderer snapshots. Workflow: AC-401.
         Data Handoff: Assertion failure text lists every missed fact.
         """

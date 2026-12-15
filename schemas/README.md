@@ -2,7 +2,7 @@
 
 **Version** `1.0.0` · **Status** Approved · **Dialect** JSON Schema Draft 2020-12
 
-All seven [catalog entries](../docs/catalog.md) use the same schema version.
+All eight [catalog entries](../docs/catalog.md) use the same schema version.
 Use `schema_version: 1.0.0` in YAML and `"schema_version": "1.0.0"` in JSON.
 The source CLI accepts this version only. To migrate a local copy of a previous
 definition, update its version, regenerate the catalog and validate it using the
@@ -23,7 +23,7 @@ remain available. The Python package has a separate release cycle.
 | [relations.schema.json](relations.schema.json) | Connections, resource conflicts, power domains, and constraints |
 | [provenance.schema.json](provenance.schema.json) | Source locators, provenance, and scoped verification records |
 | [identity-registry.schema.json](identity-registry.schema.json) | Identity registry contract |
-| [identity-registry.json](identity-registry.json) | Seven approved IDs, current paths, legacy aliases, variant/profile selectors |
+| [identity-registry.json](identity-registry.json) | Eight catalog IDs, current paths, legacy aliases, variant/profile selectors |
 
 Each schema has a distinct URN. Register the six resources locally for offline
 validation. All YSL IDs and cross-schema references end in `:1.0.0` before
@@ -39,6 +39,7 @@ any fragment. The registry status and schema review annotations are `approved`.
 | `holybro/pixhawk-6c` | board | `holybro_pixhawk_6c` |
 | `microchip/attiny-x5` | ic_family | `attiny_x5` |
 | `ti/l293-family` | ic_family | `l293_family` |
+| `pololu/micro-metal-gearmotors` | module | `pololu_micro_metal_gearmotors` |
 | `generic/hc-sr04` | module | `hc_sr04` |
 
 IDs are lowercase `<namespace>/<hyphenated-name>` and independent of filesystem
@@ -215,3 +216,5 @@ original checksums. Their extra `.txt` suffix keeps them outside catalog discove
 - [Closed object properties](https://json-schema.org/understanding-json-schema/reference/object)
 - [jsonschema local referencing registry](https://python-jsonschema.readthedocs.io/en/stable/referencing/)
 - [Explicit format validation](https://python-jsonschema.readthedocs.io/en/stable/validate/#validating-formats)
+
+The [motor table schema](motors/motor.schema.json) extends motor families through [scoped references](../docs/motors.md).

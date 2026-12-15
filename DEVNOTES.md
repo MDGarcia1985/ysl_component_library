@@ -1143,3 +1143,55 @@ Package build and publication remain separate.
 ---
 
 ---
+
+### DEV-2026-12-15-001 — Manufacturer motor assemblies
+
+**Date:** 2026-12-15
+**Time:** 05:38 EST
+**Engineer:** Codex
+**Status:** IMPLEMENTED
+**Type:** DECISION
+
+#### Problem
+
+A user or agent needs to resolve hardware by requirements while preserving the manufacturer's actual item numbers.
+
+#### Context and Constraints
+
+Use local data and supporting scripts. Stop at board boundaries except for standalone ICs. Preserve the approved hardware schema and archived package inputs.
+
+#### Solutions Considered
+
+Per-item definitions duplicate common ratings. Generating every possible combination can create undocumented products.
+
+#### Trade-offs
+
+An explicit item table needs maintenance for each manufacturer. It makes compatibility reviewable and allows sparse families.
+
+#### Final Outcome
+
+Use family-scoped motor, gearbox, sensor, option and performance records. Store the assembly map with the manufacturer under actuators. Keep servo control, electrical technology, motion, geometry and construction independently queryable. Resolve only a single matching item.
+
+#### Implementation Impact
+
+Add a versioned motor table schema and offline source CLI commands. Standard validation also checks the table references. The original component digest remains unchanged in scope. Motor queries expose a separate digest covering table bytes.
+
+#### Verification Required
+
+Check the Pololu Rev 6.2 item map, derived ratios, unavailable data, malformed joins, other motor technologies, CLI behavior and generated pages.
+
+#### Related Records
+
+- TEST-2026-12-15-001
+- TEST-2026-12-15-002
+- docs/motors.md
+
+#### Next Steps
+
+Review on the unpublished feature branch.
+
+#### Deferred Decisions
+
+Package inclusion, hardware bench testing and publication.
+
+---

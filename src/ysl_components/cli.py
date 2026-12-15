@@ -115,6 +115,8 @@ def build_parser():
     parser = Parser(prog='python -m ysl_components', add_help=False)
     parser.add_argument('--catalog')
     commands = parser.add_subparsers(dest='operation')
+    from .motors import register
+    register(commands)
     commands.add_parser('validate', add_help=False)
     for name in ('list', 'search'):
         command = commands.add_parser(name, add_help=False)
@@ -167,8 +169,8 @@ def run(argv, default_catalog=None):
     The default catalog is used only by the installed command. Development invocation passes None.
     Workflow: main after the fault seam. Data Handoff: Exit code.
     """
-    if any(argument in ('-h', '--help') for argument in argv):
-        return usage('usage: python -m ysl_components --catalog CATALOG {validate,list,search,show,pin,pins,interface,export}')
+    if 'motor' not in argv and any(argument in ('-h', '--help') for argument in argv):
+        return usage('usage: python -m ysl_components --catalog CATALOG {validate,list,search,show,pin,pins,interface,export,motor}')
     parser = build_parser()
     args = parser.parse_args(argv)
     if not args.operation:
@@ -189,10 +191,19 @@ def run(argv, default_catalog=None):
     catalog, early = open_catalog(args.catalog)
     if early is not None:
         return early
+    if args.operation == 'validate' and not catalog.exit_code():
+        from .motors import load_motors
+        try:
+            load_motors(catalog)
+        except (OSError, ValueError) as error:
+            catalog.diagnostics.append(diagnostic('MOTOR_INVALID', '', '', str(error)))
     if args.operation == 'validate':
         return emit(envelope('validate', catalog, None, file_inventory(catalog)), catalog.diagnostics, catalog.exit_code())
     if catalog.exit_code() != 0:
         return emit(envelope(args.operation, catalog, None, invalid_result(catalog)), catalog.diagnostics, catalog.exit_code())
+    if args.operation == 'motor':
+        from .motors import run_motor
+        return run_motor(catalog, args)
     try:
         if args.operation in ('list', 'search'):
             result = list_components(
