@@ -15,11 +15,11 @@ The [hardware schema](schemas/README.md) is at **1.0.0**. The source CLI expects
 
 Use Python 3.11 or newer. Open a terminal in the repository root, where
 [requirements.txt](requirements.txt) lives. If you already have the repository,
-select the motor catalog branch with `git switch feature/motor-catalog`.
+run `git fetch origin` and then `git switch feature/nxp-frdm`.
 For a new checkout, run these two commands first.
 
 ```shell
-git clone --branch feature/motor-catalog https://github.com/MDGarcia1985/ysl_component_library.git
+git clone --branch feature/nxp-frdm https://github.com/MDGarcia1985/ysl_component_library.git
 cd ysl_component_library
 ```
 
@@ -77,6 +77,7 @@ and in the guide.
 | Controllers | [Arduino Uno R3](hardware/controllers/arduino/uno_r3/definition.yml) | Board pin names, MCU signal mappings, aliases, special pins, and ICSP interface |
 | Controllers | [Arduino VENTUNO Q](hardware/controllers/arduino/ventuno_q/definition.yml) | Dual-processor board, UNO and expansion pin mappings, interfaces, power limits, and source discrepancies |
 | Controllers | [Pixhawk 6C](hardware/controllers/holybro/pixhawk_6c/definition.yml) | Dual processors, 113 pin records, 19 connectors, sensor and pinout revisions; [JSON](hardware/controllers/holybro/pixhawk_6c/definition.json) |
+| Controllers | [NXP FRDM](docs/nxp-frdm.md) | 27 boards, official manuals and processor datasheets, partial pin maps and a revision checklist |
 | Drivers | [TI L293 / L293D](hardware/drivers/ti/l293_family/definition.yml) | Shared PDIP-16 pinout, variant ratings, H-bridge interfaces, logic states, and constraints |
 | Actuators | [Pololu Micro Metal Gearmotors](hardware/actuators/pololu/micro_metal_gearmotors/definition.yml) | [CLI browser and build guide](docs/motors.md), 65 performance rows, 260 orderable items and [family JSON](hardware/actuators/pololu/micro_metal_gearmotors/definition.json) |
 | Sensors | [HC-SR04](hardware/sensors/generic/hc_sr04/definition.yml) | Trigger/echo interface, pinout, electrical and timing characteristics, ranging, and dimensions |
@@ -108,6 +109,7 @@ hardware/
       uno_r3/README.md
     microchip/attiny_x5/definition.yml
     microchip/attiny_x5/README.md
+  controllers/nxp/frdm_*/    FRDM board definitions, JSON mirrors and references
   drivers/ti/l293_family/definition.yml
   drivers/ti/l293_family/README.md
   sensors/generic/hc_sr04/definition.yml

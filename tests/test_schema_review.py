@@ -18,6 +18,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parents[1]
+FRDM_IDS = json.loads((ROOT / 'tests/frdm_ids.json').read_text(encoding='utf-8'))
 FIXTURES = ROOT / 'tests/fixtures/schema_review'
 
 
@@ -116,7 +117,7 @@ class SchemaReviewTests(unittest.TestCase):
         """Purpose: AC-104 shape. Design: Fixed registry expectations. Workflow: Review run. Data Handoff: Assertions."""
         registry = json.loads((ROOT / 'schemas/identity-registry.json').read_text(encoding='utf-8'))
         self.assertEqual(list(validator('identity-registry.schema.json').iter_errors(registry)), [])
-        expected = {'pololu/micro-metal-gearmotors', 'arduino/uno-q', 'arduino/uno-r3', 'arduino/ventuno-q', 'microchip/attiny-x5', 'ti/l293-family', 'generic/hc-sr04', 'holybro/pixhawk-6c'}
+        expected = {*FRDM_IDS, 'pololu/micro-metal-gearmotors', 'arduino/uno-q', 'arduino/uno-r3', 'arduino/ventuno-q', 'microchip/attiny-x5', 'ti/l293-family', 'generic/hc-sr04', 'holybro/pixhawk-6c'}
         self.assertEqual({entry['id'] for entry in registry['entries']}, expected)
         self.assertEqual(registry['status'], 'approved')
         review = runpy.run_path(str(ROOT / 'tests/schema_review_support.py'))

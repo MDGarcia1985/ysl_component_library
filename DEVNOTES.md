@@ -1195,3 +1195,54 @@ Review on the unpublished feature branch.
 Package inclusion, hardware bench testing and publication.
 
 ---
+
+### DEV-2026-12-15-002 — NXP FRDM development boards
+
+**Date:** 2026-12-15
+**Time:** 09:38 EST
+**Engineer:** Codex
+**Status:** IMPLEMENTED
+**Type:** DECISION
+
+#### Problem
+
+Expose NXP development boards and traceable revision references for offline discovery.
+
+#### Context and Constraints
+
+Preserve board boundaries. NXP lists different sets of boards in its platform and shop pages. Access to board documents varies by revision.
+
+#### Solutions Considered
+
+An SDK-only inventory includes additional targets and omits some application processor kits. Use the union of the two NXP listings for this review.
+
+#### Trade-offs
+
+Partial mappings support discovery. Electrical limits, jumper settings and unmapped contacts need board-specific evidence.
+
+#### Final Outcome
+
+Create 27 board definitions with manufacturer product pages, manual and processor datasheet references, pinned SDK or device tree evidence and a revision checklist. Preserve conflicting claims.
+
+#### Implementation Impact
+
+Extend the identity registry, generated catalog, board references and tests. Keep hardware schema 1.0.0 and package inputs unchanged.
+
+#### Verification Required
+
+Validate all 35 definitions, compare mirrors, check actual CLI output, sample routes and verify generated pages.
+
+#### Related Records
+
+- docs/nxp-frdm.md
+- TEST-2026-12-15-004
+
+#### Next Steps
+
+Use matching schematics and manuals to extend the physical pin maps.
+
+#### Deferred Decisions
+
+Legacy Freedom kits and hardware verification remain separate.
+
+---

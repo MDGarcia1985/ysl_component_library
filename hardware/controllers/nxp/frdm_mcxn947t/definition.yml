@@ -1,0 +1,1098 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema_version: 1.0.0
+id: nxp/frdm-mcxn947t
+name: NXP FRDM-MCXN947T
+category: controllers
+kind: board
+manufacturer:
+  status: known
+  name: NXP
+aliases:
+- FRDM-MCXN947T
+- frdm_mcxn947t
+provenance:
+  status: documented
+  source_refs:
+  - product
+  - routing
+sources:
+  product:
+    title: FRDM-MCXN947T hardware features and design resources
+    kind: other
+    url: https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXN947T
+    author: NXP Semiconductors
+    section: Features
+    notes: SPF-97120 Rev 1.0
+  manual:
+    title: UM12018 board manual (HTML)
+    kind: manual
+    url: https://www.nxp.com/webapp/Download?colCode=UM12018&isHTMLorPDF=HTML
+    author: NXP Semiconductors
+    revision: '3.0'
+    notes: Listed by NXP. Access may require an account. Revision refers to the product listing.
+  datasheet:
+    title: MCXNTP184M170F70 processor data sheet (HTML)
+    kind: datasheet
+    url: https://docs.nxp.com/bundle/MCXNTP184M170F70/page/topics/front_matter_content_1.html
+    author: NXP Semiconductors
+    revision: '2.0'
+    notes: Document locator from the NXP processor listing. Verify the revision on opening.
+  routing:
+    title: NXP MCUXpresso SDK board pin configuration
+    kind: pinout
+    url: https://github.com/nxp-mcuxpresso/mcuxsdk-examples/blob/cc8974f843f496ac0ec959c55164766fd0d489bd/_boards/frdmmcxn947t/common/pin_mux/cm33_core0/pin_mux.c
+    author: NXP Semiconductors
+verification:
+  status: not_verified
+  records: {}
+  notes: Reference design data only. No bench verification.
+board:
+  processors:
+    target:
+      model: MCXN947TVDF
+      architecture: Dual Arm Cortex-M33
+      role: microcontroller
+      facts: {}
+      provenance:
+        status: documented
+        source_refs:
+        - product
+        - routing
+facts:
+  family:
+    value: FRDM
+    status: documented
+    source_refs:
+    - product
+  application_flash:
+    value:
+      value: 2
+      unit: MB
+      dimension: storage
+      rating_kind: maximum
+    status: documented
+    source_refs:
+    - product
+  accelerators:
+    value: NPU, PowerQuad, SmartDMA
+    status: documented
+    source_refs:
+    - product
+  expansion:
+    value: Arduino-compatible expansion
+    status: documented
+    source_refs:
+    - product
+  primary_core_clock:
+    value:
+      value: 150
+      unit: MHz
+      dimension: frequency
+      rating_kind: maximum
+    status: documented
+    source_refs:
+    - product
+connectors:
+  J6:
+    type: micro_bus
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    notes: Signal positions from SDK metadata only. Verify population and jumpers before use.
+  J5:
+    type: micro_bus
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    notes: Signal positions from SDK metadata only. Verify population and jumpers before use.
+  J3:
+    type: frdm_arduino
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    notes: Signal positions from SDK metadata only. Verify population and jumpers before use.
+  J2:
+    type: frdm_arduino
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    notes: Signal positions from SDK metadata only. Verify population and jumpers before use.
+  J1:
+    type: frdm_arduino
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    notes: Signal positions from SDK metadata only. Verify population and jumpers before use.
+  J4:
+    type: frdm_arduino
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    notes: Signal positions from SDK metadata only. Verify population and jumpers before use.
+pins:
+  J6_1:
+    maps_to: ADC1_A0
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: AN
+    location:
+      connector: J6
+      position: 1
+    notes: Processor pad T2. Alternate functions depend on mux settings.
+  J6_2:
+    maps_to: PIO1_3
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: RST
+    location:
+      connector: J6
+      position: 2
+    notes: Processor pad B4. Alternate functions depend on mux settings.
+  J6_3:
+    maps_to: PIO3_23
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: CS
+    location:
+      connector: J6
+      position: 3
+    notes: Processor pad M15. Alternate functions depend on mux settings.
+  J6_4:
+    maps_to: PIO3_21
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: SCK
+    location:
+      connector: J6
+      position: 4
+    notes: Processor pad L16. Alternate functions depend on mux settings.
+    shared_with: J1_15
+  J6_5:
+    maps_to: PIO3_22
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: MISO
+    location:
+      connector: J6
+      position: 5
+    notes: Processor pad M16. Alternate functions depend on mux settings.
+  J6_6:
+    maps_to: PIO3_20
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: MOSI
+    location:
+      connector: J6
+      position: 6
+    notes: Processor pad M17. Alternate functions depend on mux settings.
+    shared_with: J1_5
+  J5_1:
+    maps_to: PIO3_19
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PWM
+    location:
+      connector: J5
+      position: 1
+    notes: Processor pad K17. Alternate functions depend on mux settings.
+    shared_with: J1_13
+  J5_2:
+    maps_to: PIO5_7
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: INT
+    location:
+      connector: J5
+      position: 2
+    notes: Processor pad L13. Alternate functions depend on mux settings.
+  J5_3:
+    maps_to: PIO1_16
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: RX
+    location:
+      connector: J5
+      position: 3
+    notes: Processor pad F6. Alternate functions depend on mux settings.
+  J5_4:
+    maps_to: PIO1_17
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: TX
+    location:
+      connector: J5
+      position: 4
+    notes: Processor pad F4. Alternate functions depend on mux settings.
+  J5_5:
+    maps_to: PIO1_1
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: SCL
+    location:
+      connector: J5
+      position: 5
+    notes: Processor pad C5. Alternate functions depend on mux settings.
+    shared_with: J2_15
+  J5_6:
+    maps_to: PIO1_0
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: SDA
+    location:
+      connector: J5
+      position: 6
+    notes: Processor pad C6. Alternate functions depend on mux settings.
+    shared_with: J2_17
+  J3_1:
+    maps_to: PIO2_0
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO2_0
+    location:
+      connector: J3
+      position: 1
+    notes: Processor pad H2. Alternate functions depend on mux settings.
+  J3_2:
+    maps_to: DAC2_OUT
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: DAC2_OUT
+    location:
+      connector: J3
+      position: 2
+    notes: Processor pad U2. Alternate functions depend on mux settings.
+  J3_3:
+    maps_to: PIO1_22
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO1_22
+    location:
+      connector: J3
+      position: 3
+    notes: Processor pad L4. Alternate functions depend on mux settings.
+  J3_5:
+    maps_to: PIO2_3
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO2_3
+    location:
+      connector: J3
+      position: 5
+    notes: Processor pad J3. Alternate functions depend on mux settings.
+  J3_6:
+    maps_to: RESET_B
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: RESET_B
+    location:
+      connector: J3
+      position: 6
+    notes: Processor pad F3. Alternate functions depend on mux settings.
+  J3_7:
+    maps_to: PIO2_2
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO2_2
+    location:
+      connector: J3
+      position: 7
+    notes: Processor pad H3. Alternate functions depend on mux settings.
+  J3_9:
+    maps_to: PIO2_5
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO2_5
+    location:
+      connector: J3
+      position: 9
+    notes: Processor pad K1. Alternate functions depend on mux settings.
+  J3_11:
+    maps_to: PIO2_4
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO2_4
+    location:
+      connector: J3
+      position: 11
+    notes: Processor pad K3. Alternate functions depend on mux settings.
+  J3_13:
+    maps_to: PIO2_7
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO2_7
+    location:
+      connector: J3
+      position: 13
+    notes: Processor pad L2. Alternate functions depend on mux settings.
+  J3_15:
+    maps_to: PIO2_6
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO2_6
+    location:
+      connector: J3
+      position: 15
+    notes: Processor pad K2. Alternate functions depend on mux settings.
+  J2_1:
+    maps_to: ADC1_B0
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: ADC1_B0
+    location:
+      connector: J2
+      position: 1
+    notes: Processor pad T3. Alternate functions depend on mux settings.
+  J2_2:
+    maps_to: PIO0_28
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_28
+    location:
+      connector: J2
+      position: 2
+    notes: Processor pad E8. Alternate functions depend on mux settings.
+  J2_3:
+    maps_to: PIO5_2
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO5_2
+    location:
+      connector: J2
+      position: 3
+    notes: Processor pad M10. Alternate functions depend on mux settings.
+  J2_4:
+    maps_to: PIO0_10
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_10
+    location:
+      connector: J2
+      position: 4
+    notes: Processor pad B12. Alternate functions depend on mux settings.
+  J2_5:
+    maps_to: PIO5_3
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO5_3
+    location:
+      connector: J2
+      position: 5
+    notes: Processor pad N11. Alternate functions depend on mux settings.
+  J2_6:
+    maps_to: PIO0_27
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_27
+    location:
+      connector: J2
+      position: 6
+    notes: Processor pad E10. Alternate functions depend on mux settings.
+  J2_7:
+    maps_to: PIO5_4
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO5_4
+    location:
+      connector: J2
+      position: 7
+    notes: Processor pad M12. Alternate functions depend on mux settings.
+  J2_8:
+    maps_to: PIO0_24
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_24
+    location:
+      connector: J2
+      position: 8
+    notes: Processor pad B6. Alternate functions depend on mux settings.
+  J2_9:
+    maps_to: PIO0_3
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_3
+    location:
+      connector: J2
+      position: 9
+    notes: Processor pad B15. Alternate functions depend on mux settings.
+  J2_10:
+    maps_to: PIO0_26
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_26
+    location:
+      connector: J2
+      position: 10
+    notes: Processor pad F10. Alternate functions depend on mux settings.
+  J2_11:
+    maps_to: PIO0_18
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_18
+    location:
+      connector: J2
+      position: 11
+    notes: Processor pad C10. Alternate functions depend on mux settings.
+  J2_12:
+    maps_to: PIO0_25
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_25
+    location:
+      connector: J2
+      position: 12
+    notes: Processor pad A6. Alternate functions depend on mux settings.
+  J2_13:
+    maps_to: PIO0_19
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_19
+    location:
+      connector: J2
+      position: 13
+    notes: Processor pad C9. Alternate functions depend on mux settings.
+  J2_15:
+    maps_to: PIO1_1
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO1_1
+    location:
+      connector: J2
+      position: 15
+    notes: Processor pad C5. Alternate functions depend on mux settings.
+  J2_17:
+    maps_to: PIO1_0
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO1_0
+    location:
+      connector: J2
+      position: 17
+    notes: Processor pad C6. Alternate functions depend on mux settings.
+  J2_18:
+    maps_to: PIO4_0
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO4_0
+    location:
+      connector: J2
+      position: 18
+    notes: Processor pad P1. Alternate functions depend on mux settings.
+  J2_20:
+    maps_to: PIO4_1
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO4_1
+    location:
+      connector: J2
+      position: 20
+    notes: Processor pad P2. Alternate functions depend on mux settings.
+  J1_1:
+    maps_to: PIO3_16
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO3_16
+    location:
+      connector: J1
+      position: 1
+    notes: Processor pad J15. Alternate functions depend on mux settings.
+  J1_2:
+    maps_to: PIO4_3
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO4_3
+    location:
+      connector: J1
+      position: 2
+    notes: Processor pad U1. Alternate functions depend on mux settings.
+  J1_3:
+    maps_to: PIO4_13
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO4_13
+    location:
+      connector: J1
+      position: 3
+    notes: Processor pad T7. Alternate functions depend on mux settings.
+  J1_4:
+    maps_to: PIO4_2
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO4_2
+    location:
+      connector: J1
+      position: 4
+    notes: Processor pad T1. Alternate functions depend on mux settings.
+  J1_5:
+    maps_to: PIO3_20
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO3_20
+    location:
+      connector: J1
+      position: 5
+    notes: Processor pad M17. Alternate functions depend on mux settings.
+  J1_6:
+    maps_to: PIO0_29
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_29
+    location:
+      connector: J1
+      position: 6
+    notes: Processor pad F8. Alternate functions depend on mux settings.
+  J1_7:
+    maps_to: PIO1_21
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO1_21
+    location:
+      connector: J1
+      position: 7
+    notes: Processor pad L5. Alternate functions depend on mux settings.
+    shared_with: J1_12
+  J1_8:
+    maps_to: PIO1_23
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO1_23
+    location:
+      connector: J1
+      position: 8
+    notes: Processor pad M4. Alternate functions depend on mux settings.
+  J1_9:
+    maps_to: PIO3_18
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO3_18
+    location:
+      connector: J1
+      position: 9
+    notes: Processor pad K16. Alternate functions depend on mux settings.
+  J1_10:
+    maps_to: PIO0_30
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_30
+    location:
+      connector: J1
+      position: 10
+    notes: Processor pad E7. Alternate functions depend on mux settings.
+  J1_11:
+    maps_to: PIO3_17
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO3_17
+    location:
+      connector: J1
+      position: 11
+    notes: Processor pad K15. Alternate functions depend on mux settings.
+  J1_12:
+    maps_to: PIO1_21
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO1_21
+    location:
+      connector: J1
+      position: 12
+    notes: Processor pad L5. Alternate functions depend on mux settings.
+  J1_13:
+    maps_to: PIO3_19
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO3_19
+    location:
+      connector: J1
+      position: 13
+    notes: Processor pad K17. Alternate functions depend on mux settings.
+  J1_14:
+    maps_to: PIO1_2
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO1_2
+    location:
+      connector: J1
+      position: 14
+    notes: Processor pad C4. Alternate functions depend on mux settings.
+  J1_15:
+    maps_to: PIO3_21
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO3_21
+    location:
+      connector: J1
+      position: 15
+    notes: Processor pad L16. Alternate functions depend on mux settings.
+  J1_16:
+    maps_to: PIO0_31
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_31
+    location:
+      connector: J1
+      position: 16
+    notes: Processor pad D7. Alternate functions depend on mux settings.
+  J4_1:
+    maps_to: PIO4_12
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO4_12
+    location:
+      connector: J4
+      position: 1
+    notes: Processor pad T6. Alternate functions depend on mux settings.
+  J4_2:
+    maps_to: ADC0_A0
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: ADC0_A0
+    location:
+      connector: J4
+      position: 2
+    notes: Processor pad P3. Alternate functions depend on mux settings.
+  J4_3:
+    maps_to: OPAMP0_INN
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: OPAMP0_INN
+    location:
+      connector: J4
+      position: 3
+    notes: Processor pad U6. Alternate functions depend on mux settings.
+  J4_4:
+    maps_to: ADC0_B0
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: ADC0_B0
+    location:
+      connector: J4
+      position: 4
+    notes: Processor pad R3. Alternate functions depend on mux settings.
+  J4_5:
+    maps_to: PIO4_16
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO4_16
+    location:
+      connector: J4
+      position: 5
+    notes: Processor pad R8. Alternate functions depend on mux settings.
+  J4_6:
+    maps_to: PIO0_14
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_14
+    location:
+      connector: J4
+      position: 6
+    notes: Processor pad E11. Alternate functions depend on mux settings.
+  J4_7:
+    maps_to: OPAMP1_INN
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: OPAMP1_INN
+    location:
+      connector: J4
+      position: 7
+    notes: Processor pad U8. Alternate functions depend on mux settings.
+  J4_8:
+    maps_to: PIO0_22
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_22
+    location:
+      connector: J4
+      position: 8
+    notes: Processor pad B8. Alternate functions depend on mux settings.
+  J4_9:
+    maps_to: PIO4_20
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO4_20
+    location:
+      connector: J4
+      position: 9
+    notes: Processor pad T10. Alternate functions depend on mux settings.
+  J4_10:
+    maps_to: PIO0_15
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_15
+    location:
+      connector: J4
+      position: 10
+    notes: Processor pad G13. Alternate functions depend on mux settings.
+  J4_11:
+    maps_to: OPAMP2_INN
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: OPAMP2_INN
+    location:
+      connector: J4
+      position: 11
+    notes: Processor pad U10. Alternate functions depend on mux settings.
+  J4_12:
+    maps_to: PIO0_23
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: PIO0_23
+    location:
+      connector: J4
+      position: 12
+    notes: Processor pad B7. Alternate functions depend on mux settings.
+  UART_RX:
+    maps_to: PIO1_8
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: LP_FLEXCOMM4 RX
+    direction: input
+    capabilities:
+    - uart
+    notes: Logical board console signal. No external connector position implied.
+  UART_TX:
+    maps_to: PIO1_9
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: LP_FLEXCOMM4 TX
+    direction: output
+    capabilities:
+    - uart
+    notes: Logical board console signal. No external connector position implied.
+interfaces:
+  debug:
+    type: debug
+    description: Onboard MCU-Link
+    signals: {}
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - product
+  ethernet:
+    type: ethernet
+    description: Ethernet connectivity
+    signals: {}
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - product
+  can_fd:
+    type: can_controller
+    description: CAN FD capability. Verify transceiver and routing before connecting a bus.
+    signals: {}
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - product
+  console:
+    type: uart
+    description: LP_FLEXCOMM4 in the NXP reference configuration
+    signals:
+      RX: UART_RX
+      TX: UART_TX
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+constraints:
+  coverage:
+    kind: condition
+    rule: Partial mapping. Check board revision, header population, mux settings, jumper routes and electrical limits
+      against the schematic and processor datasheet. Omitted contacts are unknown.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - product
+      - routing

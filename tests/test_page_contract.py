@@ -8,6 +8,7 @@ Constraints: Fact literals live in page_checks.py. The renderer is loaded by pat
 Related decision: DEV-2026-11-19-009.
 """
 
+import json
 from pathlib import Path
 import hashlib
 import runpy
@@ -16,6 +17,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+FRDM_IDS = json.loads((ROOT / 'tests/frdm_ids.json').read_text(encoding='utf-8'))
 CHECKS = runpy.run_path(str(ROOT / 'tests/page_checks.py'))
 DEFINITIONS = (
     'hardware/actuators/pololu/micro_metal_gearmotors/definition.yml',
@@ -24,6 +26,7 @@ DEFINITIONS = (
     'hardware/controllers/arduino/ventuno_q/definition.yml',
     'hardware/controllers/holybro/pixhawk_6c/definition.yml',
     'hardware/controllers/microchip/attiny_x5/definition.yml',
+    *(f"hardware/controllers/{key.replace('-', '_')}/definition.yml" for key in FRDM_IDS),
     'hardware/drivers/ti/l293_family/definition.yml',
     'hardware/sensors/generic/hc_sr04/definition.yml',
 )
@@ -63,7 +66,7 @@ class PageContractTests(unittest.TestCase):
         cls.pages = renderer()['build_pages'](ROOT)
 
     def test_ac401_catalog_and_pages_match_the_fact_oracle(self):
-        """Purpose: Require the eight entries and the literal hardware facts.
+        """Purpose: Require all expected entries and the literal hardware facts.
         Design: The oracle does not read renderer snapshots. Workflow: AC-401.
         Data Handoff: Assertion failure text lists every missed fact.
         """

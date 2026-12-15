@@ -1,0 +1,342 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema_version: 1.0.0
+id: nxp/frdm-mcxa346
+name: NXP FRDM-MCXA346
+category: controllers
+kind: board
+manufacturer:
+  status: known
+  name: NXP
+aliases:
+- FRDM-MCXA346
+- frdm_mcxa346
+provenance:
+  status: documented
+  source_refs:
+  - product
+  - routing
+sources:
+  product:
+    title: FRDM-MCXA346 hardware features and design resources
+    kind: other
+    url: https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXA346
+    author: NXP Semiconductors
+    section: Features
+    notes: FRDM-MCXA346-DESIGN-FILES Rev 1.0
+  manual:
+    title: UM12348 board manual (HTML)
+    kind: manual
+    url: https://docs.nxp.com/bundle/UM12348/page/topics/board_overview.html
+    author: NXP Semiconductors
+    revision: '1.1'
+    notes: Listed by NXP. Access may require an account. Revision refers to the product listing.
+  datasheet:
+    title: MCXAP144M240F60 processor data sheet (HTML)
+    kind: datasheet
+    url: https://docs.nxp.com/bundle/MCXAP144M240F60/page/topics/front_page_A16.html
+    author: NXP Semiconductors
+    revision: '6.0'
+    notes: Document locator from the NXP processor listing. Verify the revision on opening.
+  part:
+    title: Processor product information
+    kind: other
+    url: https://www.nxp.com/part/MCXA346VLQ
+    author: NXP Semiconductors
+  routing:
+    title: NXP MCUXpresso SDK board pin configuration
+    kind: pinout
+    url: https://github.com/nxp-mcuxpresso/mcuxsdk-examples/blob/cc8974f843f496ac0ec959c55164766fd0d489bd/_boards/frdmmcxa346/common/pin_mux/pin_mux.c
+    author: NXP Semiconductors
+  pinout:
+    title: UM12348 Arduino header diagram
+    kind: manual
+    url: https://www.nxp.com/docs/en/user-manual/UM12348.pdf#page=26
+    author: NXP Semiconductors
+    revision: '1.1'
+verification:
+  status: not_verified
+  records: {}
+  notes: Reference design data only. No bench verification.
+board:
+  processors:
+    target:
+      model: MCXA346VLQ
+      architecture: Arm Cortex-M33
+      role: microcontroller
+      facts: {}
+      provenance:
+        status: documented
+        source_refs:
+        - product
+        - routing
+facts:
+  family:
+    value: FRDM
+    status: documented
+    source_refs:
+    - product
+  application_flash:
+    value:
+      value: 1
+      unit: MB
+      dimension: storage
+      rating_kind: maximum
+    status: documented
+    source_refs:
+    - product
+  application_ram:
+    value:
+      value: 256
+      unit: kB
+      dimension: storage
+      rating_kind: maximum
+    status: documented
+    source_refs:
+    - product
+  expansion:
+    value: Arduino-compatible expansion
+    status: documented
+    source_refs:
+    - product
+  primary_core_clock:
+    value:
+      value: 180
+      unit: MHz
+      dimension: frequency
+      rating_kind: maximum
+    status: documented
+    source_refs:
+    - product
+connectors:
+  J1:
+    type: frdm_arduino
+    positions: 16
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+pins:
+  SW2:
+    maps_to: P1_7
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    direction: input
+    label: SW2
+  SW3:
+    maps_to: P0_6
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    direction: input
+    label: SW3
+  LED_RED:
+    maps_to: P3_18
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    direction: output
+    label: LED_RED
+  LED_GREEN:
+    maps_to: P3_19
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    direction: output
+    label: LED_GREEN
+  LED_BLUE:
+    maps_to: P3_21
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    direction: output
+    label: LED_BLUE
+  UART_RX:
+    maps_to: P2_3
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: LPUART2 RX
+    direction: input
+    capabilities:
+    - uart
+    notes: Logical board console signal. No external connector position implied.
+    shared_with: J1_2
+  UART_TX:
+    maps_to: P2_2
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: LPUART2 TX
+    direction: output
+    capabilities:
+    - uart
+    notes: Logical board console signal. No external connector position implied.
+    shared_with: J1_4
+  J1_2:
+    maps_to: P2_3
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J1
+      position: 2
+    aliases:
+    - D0
+  J1_4:
+    maps_to: P2_2
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J1
+      position: 4
+    aliases:
+    - D1
+  J1_5:
+    maps_to: P3_17
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J1
+      position: 5
+  J1_7:
+    maps_to: P3_16
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J1
+      position: 7
+  J1_9:
+    maps_to: P3_15
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J1
+      position: 9
+  J1_11:
+    maps_to: P3_14
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J1
+      position: 11
+  J1_13:
+    maps_to: P3_13
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J1
+      position: 13
+  J1_15:
+    maps_to: P3_12
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J1
+      position: 15
+interfaces:
+  debug:
+    type: debug
+    description: Onboard MCU-Link
+    signals: {}
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - product
+  can_fd:
+    type: can_controller
+    description: CAN FD capability. Verify transceiver and routing before connecting a bus.
+    signals: {}
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - product
+  console:
+    type: uart
+    description: LPUART2 in the NXP reference configuration
+    signals:
+      RX: UART_RX
+      TX: UART_TX
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+  arduino_uart:
+    type: uart
+    description: LPUART2 on Arduino D0 and D1
+    signals:
+      RX: J1_2
+      TX: J1_4
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+constraints:
+  coverage:
+    kind: condition
+    rule: Partial mapping. Check board revision, header population, mux settings, jumper routes and electrical limits
+      against the schematic and processor datasheet. Omitted contacts are unknown.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - product
+      - routing

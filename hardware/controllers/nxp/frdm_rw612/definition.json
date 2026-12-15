@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0.0",
+  "id": "nxp/frdm-rw612",
+  "name": "NXP FRDM-RW612",
+  "category": "controllers",
+  "kind": "board",
+  "manufacturer": {
+    "status": "known",
+    "name": "NXP"
+  },
+  "aliases": [
+    "FRDM-RW612",
+    "frdm_rw612"
+  ],
+  "provenance": {
+    "status": "documented",
+    "source_refs": [
+      "product",
+      "routing"
+    ]
+  },
+  "sources": {
+    "product": {
+      "title": "FRDM-RW612 hardware features and design resources",
+      "kind": "other",
+      "url": "https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-RW612",
+      "author": "NXP Semiconductors",
+      "section": "Features",
+      "notes": "FRDM-RW612-SCH Rev 1"
+    },
+    "manual": {
+      "title": "UM12160 board manual (HTML)",
+      "kind": "manual",
+      "url": "https://www.nxp.com/webapp/Download?appType=license&colCode=UM12160&isHTMLorPDF=HTML",
+      "author": "NXP Semiconductors",
+      "revision": "2.0",
+      "notes": "Listed by NXP. Access may require an account. Revision refers to the product listing."
+    },
+    "datasheet": {
+      "title": "RW612 processor data sheet (HTML)",
+      "kind": "datasheet",
+      "url": "https://docs.nxp.com/bundle/RW612/page/RW610-product-overview/topics/product_overview_dual_band.html",
+      "author": "NXP Semiconductors",
+      "revision": "10.0",
+      "notes": "Document locator from the NXP processor listing. Verify the revision on opening."
+    },
+    "routing": {
+      "title": "NXP MCUXpresso SDK board pin configuration",
+      "kind": "pinout",
+      "url": "https://github.com/nxp-mcuxpresso/mcuxsdk-examples/blob/cc8974f843f496ac0ec959c55164766fd0d489bd/_boards/frdmrw612/common/pin_mux/pin_mux.c",
+      "author": "NXP Semiconductors"
+    }
+  },
+  "verification": {
+    "status": "not_verified",
+    "records": {},
+    "notes": "Reference design data only. No bench verification."
+  },
+  "board": {
+    "processors": {
+      "target": {
+        "model": "RW612ETA2I",
+        "architecture": "Arm Cortex-M33",
+        "role": "microcontroller",
+        "facts": {},
+        "provenance": {
+          "status": "documented",
+          "source_refs": [
+            "product",
+            "routing"
+          ]
+        }
+      }
+    }
+  },
+  "facts": {
+    "family": {
+      "value": "FRDM",
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    },
+    "sram": {
+      "value": {
+        "value": 1.2,
+        "unit": "MB",
+        "dimension": "storage",
+        "rating_kind": "nominal"
+      },
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    },
+    "radio": {
+      "value": "Bluetooth LE and 802.15.4 with Wi-Fi",
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    },
+    "expansion": {
+      "value": "Arduino-compatible expansion",
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    },
+    "primary_core_clock": {
+      "value": {
+        "value": 260,
+        "unit": "MHz",
+        "dimension": "frequency",
+        "rating_kind": "maximum"
+      },
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    }
+  },
+  "connectors": {},
+  "pins": {
+    "UART_RX": {
+      "maps_to": "GPIO_24",
+      "processor": "target",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "routing"
+        ]
+      },
+      "label": "FLEXCOMM3 RX",
+      "direction": "input",
+      "capabilities": [
+        "uart"
+      ],
+      "notes": "Logical board console signal. No external connector position implied."
+    },
+    "UART_TX": {
+      "maps_to": "GPIO_26",
+      "processor": "target",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "routing"
+        ]
+      },
+      "label": "FLEXCOMM3 TX",
+      "direction": "output",
+      "capabilities": [
+        "uart"
+      ],
+      "notes": "Logical board console signal. No external connector position implied."
+    }
+  },
+  "interfaces": {
+    "debug": {
+      "type": "debug",
+      "description": "Onboard MCU-Link",
+      "signals": {},
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "product"
+        ]
+      }
+    },
+    "ethernet": {
+      "type": "ethernet",
+      "description": "Ethernet connectivity",
+      "signals": {},
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "product"
+        ]
+      }
+    },
+    "console": {
+      "type": "uart",
+      "description": "FLEXCOMM3 in the NXP reference configuration",
+      "signals": {
+        "RX": "UART_RX",
+        "TX": "UART_TX"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "routing"
+        ]
+      }
+    }
+  },
+  "constraints": {
+    "coverage": {
+      "kind": "condition",
+      "rule": "Partial mapping. Check board revision, header population, mux settings, jumper routes and electrical limits against the schematic and processor datasheet. Omitted contacts are unknown.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "product",
+          "routing"
+        ]
+      }
+    }
+  }
+}

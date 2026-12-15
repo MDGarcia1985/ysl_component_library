@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0.0",
+  "id": "nxp/frdm-imx8mplus",
+  "name": "NXP FRDM-IMX8MPLUS",
+  "category": "controllers",
+  "kind": "board",
+  "manufacturer": {
+    "status": "known",
+    "name": "NXP"
+  },
+  "aliases": [
+    "FRDM-IMX8MPLUS",
+    "frdm_imx8mplus"
+  ],
+  "provenance": {
+    "status": "documented",
+    "source_refs": [
+      "product",
+      "routing"
+    ]
+  },
+  "sources": {
+    "product": {
+      "title": "FRDM-IMX8MPLUS hardware features and design resources",
+      "kind": "other",
+      "url": "https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-IMX8MPLUS",
+      "author": "NXP Semiconductors",
+      "section": "Features",
+      "notes": "FRDM-IMX8MPLUS-SCH-95022_B1 Rev 1.0"
+    },
+    "manual": {
+      "title": "UM12340 board manual (HTML)",
+      "kind": "manual",
+      "url": "https://www.nxp.com/webapp/Download?colCode=UM12340&isHTMLorPDF=HTML",
+      "author": "NXP Semiconductors",
+      "revision": "3.0",
+      "notes": "Listed by NXP. Access may require an account. Revision refers to the product listing."
+    },
+    "datasheet": {
+      "title": "IMX8MPIEC processor data sheet (HTML)",
+      "kind": "datasheet",
+      "url": "https://www.nxp.com/webapp/Download?colCode=IMX8MPIEC&isHTMLorPDF=HTML",
+      "author": "NXP Semiconductors",
+      "revision": "2.2",
+      "notes": "Document locator from the NXP processor listing. Verify the revision on opening. Industrial grade reference only. Confirm fitted part grade before applying electrical limits."
+    },
+    "routing": {
+      "title": "NXP Linux device tree console pin configuration",
+      "kind": "pinout",
+      "url": "https://github.com/nxp-imx/linux-imx/blob/95410b04686fe850013838671606751bf66370a4/arch/arm64/boot/dts/freescale/imx8mp-frdm.dts",
+      "author": "NXP Semiconductors"
+    }
+  },
+  "verification": {
+    "status": "not_verified",
+    "records": {},
+    "notes": "Reference design data only. No bench verification."
+  },
+  "board": {
+    "processors": {
+      "target": {
+        "model": "i.MX 8M Plus Quad",
+        "architecture": "Arm Cortex 4x A53 + M7",
+        "role": "application processor",
+        "facts": {},
+        "provenance": {
+          "status": "documented",
+          "source_refs": [
+            "product",
+            "routing"
+          ]
+        }
+      }
+    }
+  },
+  "facts": {
+    "family": {
+      "value": "FRDM",
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    },
+    "dram": {
+      "value": {
+        "value": 4,
+        "unit": "GB",
+        "dimension": "storage",
+        "rating_kind": "nominal"
+      },
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    },
+    "dram_type": {
+      "value": "LPDDR4",
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    },
+    "emmc": {
+      "value": {
+        "value": 32,
+        "unit": "GB",
+        "dimension": "storage",
+        "rating_kind": "nominal"
+      },
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    },
+    "primary_core_clock": {
+      "value": {
+        "value": 1800,
+        "unit": "MHz",
+        "dimension": "frequency",
+        "rating_kind": "nominal"
+      },
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    }
+  },
+  "connectors": {},
+  "pins": {
+    "UART_RX": {
+      "maps_to": "MX8MP_IOMUXC_UART2_RXD",
+      "processor": "target",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "routing"
+        ]
+      },
+      "label": "UART2 RX",
+      "direction": "input",
+      "capabilities": [
+        "uart"
+      ],
+      "notes": "Logical board console signal. No external connector position implied."
+    },
+    "UART_TX": {
+      "maps_to": "MX8MP_IOMUXC_UART2_TXD",
+      "processor": "target",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "routing"
+        ]
+      },
+      "label": "UART2 TX",
+      "direction": "output",
+      "capabilities": [
+        "uart"
+      ],
+      "notes": "Logical board console signal. No external connector position implied."
+    }
+  },
+  "interfaces": {
+    "ethernet": {
+      "type": "ethernet",
+      "description": "Wired Ethernet",
+      "signals": {},
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "product"
+        ]
+      }
+    },
+    "usb": {
+      "type": "usb",
+      "description": "USB host or device connectivity per board configuration",
+      "signals": {},
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "product"
+        ]
+      }
+    },
+    "camera": {
+      "type": "mipi_csi2",
+      "description": "MIPI camera interface",
+      "signals": {},
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "product"
+        ]
+      }
+    },
+    "console": {
+      "type": "uart",
+      "description": "UART2 in the NXP reference configuration",
+      "signals": {
+        "RX": "UART_RX",
+        "TX": "UART_TX"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "routing"
+        ]
+      }
+    }
+  },
+  "constraints": {
+    "coverage": {
+      "kind": "condition",
+      "rule": "Partial mapping. Check board revision, header population, mux settings, jumper routes and electrical limits against the schematic and processor datasheet. Omitted contacts are unknown.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "product",
+          "routing"
+        ]
+      }
+    }
+  }
+}

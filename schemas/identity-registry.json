@@ -100,6 +100,276 @@
       ],
       "variant_selectors": [],
       "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-imx8mplus",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_imx8mplus/definition.yml",
+      "legacy_aliases": [
+        "frdm_imx8mplus"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-imx91",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_imx91/definition.yml",
+      "legacy_aliases": [
+        "frdm_imx91"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-imx91s",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_imx91s/definition.yml",
+      "legacy_aliases": [
+        "frdm_imx91s"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-imx93",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_imx93/definition.yml",
+      "legacy_aliases": [
+        "frdm_imx93"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-imx95",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_imx95/definition.yml",
+      "legacy_aliases": [
+        "frdm_imx95"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-imx95-pro",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_imx95_pro/definition.yml",
+      "legacy_aliases": [
+        "frdm_imx95_pro"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-imxrt1186",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_imxrt1186/definition.yml",
+      "legacy_aliases": [
+        "frdm_imxrt1186"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxa153",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxa153/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxa153"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxa156",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxa156/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxa156"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxa174",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxa174/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxa174"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxa266",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxa266/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxa266"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxa344",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxa344/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxa344"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxa346",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxa346/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxa346"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxa366",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxa366/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxa366"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxc041",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxc041/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxc041"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxc162",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxc162/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxc162"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxc242",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxc242/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxc242"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxc444",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxc444/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxc444"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxe247",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxe247/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxe247"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxe31b",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxe31b/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxe31b"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxn236",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxn236/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxn236"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxn947",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxn947/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxn947"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxn947t",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxn947t/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxn947t"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxw23",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxw23/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxw23"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxw71",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxw71/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxw71"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-mcxw72",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_mcxw72/definition.yml",
+      "legacy_aliases": [
+        "frdm_mcxw72"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "nxp/frdm-rw612",
+      "kind": "board",
+      "definition_path": "hardware/controllers/nxp/frdm_rw612/definition.yml",
+      "legacy_aliases": [
+        "frdm_rw612"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
     }
   ]
 }

@@ -26,6 +26,114 @@
       "sha256": "d3c444e025e8bafa9c1795ecea56f1a2202adf4ed644306dda6ad17479c0e025"
     },
     {
+      "path": "hardware/controllers/nxp/frdm_imx8mplus/definition.yml",
+      "sha256": "834e7f38e132f42bc0f0552558fd019ec38e7e21ab4ae5ed21d5e8b573084aba"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_imx91/definition.yml",
+      "sha256": "35b7820ea4d67470e7afe74e2fcb9c586e6ad01c4a3f82eef6d6ebff94eeb855"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_imx91s/definition.yml",
+      "sha256": "613b1ba5b645c8c054d8f7f838d9225c32fdd70143a6fb597ede445b186e3347"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_imx93/definition.yml",
+      "sha256": "07bc95a7654759be7701ed1cf882de733ff52964976ef6d6d895fd70ee606819"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_imx95/definition.yml",
+      "sha256": "9eb00106fa9b2104f49f816223512f6dd5a14b0e58fac5092735a1cd8f282989"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_imx95_pro/definition.yml",
+      "sha256": "c3b323a17275901665eb2a93d9ecc15d7daaea90c6c1667961395fe47934225b"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_imxrt1186/definition.yml",
+      "sha256": "67b8ec5e2e79f875795ff69273489799596017fb5886709e0194304b6b83fc7c"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxa153/definition.yml",
+      "sha256": "fdd787e45201258a89dc27d02cbd71f0d8913c782ffb3a4e58ba31ec3f37479a"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxa156/definition.yml",
+      "sha256": "d3cfba23f4a7ca16f17b4435a53365409ee94e0f84d14742b3628314552f712f"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxa174/definition.yml",
+      "sha256": "bf30d4fd519b4e0c9d331ea9e04b9ae94ffa5b609ea4b92adf475bbe5c164903"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxa266/definition.yml",
+      "sha256": "4fcbaabb6faacbe6222bd7372031445d4803bcd803d599e368710748f666b1d6"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxa344/definition.yml",
+      "sha256": "99e185c81e26e83873210508543ddf84dcc685a49ac6de83e7fbc71538b11f6a"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxa346/definition.yml",
+      "sha256": "2371c8914fb4657faf8702105514ed41a70e887c45e5f0e7abebb515d281ed38"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxa366/definition.yml",
+      "sha256": "526dbf627afe1d859c234ba21258a9c4ff865febcb22af736b4cb0c20af897b6"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxc041/definition.yml",
+      "sha256": "b65ee2348313fea2a28a719137c0c958a28c84f0b11e4dcd4e3645eacefeb2c8"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxc162/definition.yml",
+      "sha256": "fc031bbae22292cd6b3218ab96666b118eef32bde859f548aea2dd57acec8581"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxc242/definition.yml",
+      "sha256": "e044af447649cf28039a77d72de097ee75b50df4ecd95712fe23a02611e88514"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxc444/definition.yml",
+      "sha256": "8e80356ed30fc03d5e92e3a585aa2a8c867f65355bac7416b159012b51d73589"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxe247/definition.yml",
+      "sha256": "a448383072c7ea1191417a58e742997dd8c296dadd61cea56b3acb35b2b6725e"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxe31b/definition.yml",
+      "sha256": "3a0e221daf4007dbd5b383bd618f345fa13db62af90e45a2d93bf5f52c6f8d6d"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxn236/definition.yml",
+      "sha256": "2ae664a8f4141d18fa6f163754a1c1fa665daaf89a6cf969f2ff1b5a83726041"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxn947/definition.yml",
+      "sha256": "1f73b84156a388619a5fb75f121277175950899026014d5dbe1a1929d724abdd"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxn947t/definition.yml",
+      "sha256": "d87a9a3f36ea66ec5b2aee2eb58e08bc6f0c46dd079553029868ef126428d29a"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxw23/definition.yml",
+      "sha256": "9423d8b13f8829c234290c79de392cec0b082be95c923145e750880a05474e79"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxw71/definition.yml",
+      "sha256": "363868078137c608b8bc4cb4657978e8ee05b273ec2ac856c2d7f0bc54ccf555"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_mcxw72/definition.yml",
+      "sha256": "b8f0df854b84c7967d6c94f06b0dc90d69663d0b821ae8dc1a955feba404a806"
+    },
+    {
+      "path": "hardware/controllers/nxp/frdm_rw612/definition.yml",
+      "sha256": "d43ccea146fc5fe145acbad08f94e567e8c5dad7827580575af79138ab4d7ee7"
+    },
+    {
       "path": "hardware/drivers/ti/l293_family/definition.yml",
       "sha256": "0acea50318d20efcade6d0081765c80cd0562fe32aea3cd1da0512325fedca57"
     },

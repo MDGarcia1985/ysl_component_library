@@ -1,0 +1,234 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+schema_version: 1.0.0
+id: nxp/frdm-mcxw23
+name: NXP FRDM-MCXW23
+category: controllers
+kind: board
+manufacturer:
+  status: known
+  name: NXP
+aliases:
+- FRDM-MCXW23
+- frdm_mcxw23
+provenance:
+  status: documented
+  source_refs:
+  - product
+  - routing
+sources:
+  product:
+    title: FRDM-MCXW23 hardware features and design resources
+    kind: other
+    url: https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXW23
+    author: NXP Semiconductors
+    section: Features
+    notes: FRDM-MCXW23-DESIGN-FILES Rev 1.0
+  manual:
+    title: UM12359 board manual (HTML)
+    kind: manual
+    url: https://www.nxp.com/webapp/Download?appType=license&colCode=UM12359&isHTMLorPDF=HTML
+    author: NXP Semiconductors
+    revision: '1.0'
+    notes: Listed by NXP. Access may require an account. Revision refers to the product listing.
+  datasheet:
+    title: MCXW23 processor data sheet (HTML)
+    kind: datasheet
+    url: https://docs.nxp.com/bundle/MCXW23/page/DITA_sourceNDF/topics/general_description.html
+    author: NXP Semiconductors
+    revision: '3.1'
+    notes: Document locator from the NXP processor listing. Verify the revision on opening.
+  routing:
+    title: NXP MCUXpresso SDK board pin configuration
+    kind: pinout
+    url: https://github.com/nxp-mcuxpresso/mcuxsdk-examples/blob/cc8974f843f496ac0ec959c55164766fd0d489bd/_boards/frdmmcxw23/common/pin_mux/pin_mux.c
+    author: NXP Semiconductors
+verification:
+  status: not_verified
+  records: {}
+  notes: Reference design data only. No bench verification.
+board:
+  processors:
+    target:
+      model: MCXW236BIHNAR
+      architecture: Arm Cortex-M33
+      role: microcontroller
+      facts: {}
+      provenance:
+        status: documented
+        source_refs:
+        - product
+        - routing
+facts:
+  family:
+    value: FRDM
+    status: documented
+    source_refs:
+    - product
+  application_flash:
+    value:
+      value: 1
+      unit: MB
+      dimension: storage
+      rating_kind: maximum
+    status: documented
+    source_refs:
+    - product
+  application_ram:
+    value:
+      value: 128
+      unit: kB
+      dimension: storage
+      rating_kind: maximum
+    status: documented
+    source_refs:
+    - product
+  radio:
+    value: Bluetooth LE
+    status: documented
+    source_refs:
+    - product
+  expansion:
+    value: Arduino-compatible expansion
+    status: documented
+    source_refs:
+    - product
+  primary_core_clock:
+    value:
+      value: 32
+      unit: MHz
+      dimension: frequency
+      rating_kind: maximum
+    status: documented
+    source_refs:
+    - product
+connectors: {}
+pins:
+  LED_B:
+    maps_to: PIO0_19
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    direction: output
+    label: LED_B
+  RGB_G:
+    maps_to: PIO0_0
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    direction: output
+    label: RGB_G
+  RGB_R:
+    maps_to: PIO0_1
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    direction: output
+    label: RGB_R
+  RGB_B:
+    maps_to: PIO0_4
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    direction: output
+    label: RGB_B
+  SW2:
+    maps_to: PIO0_18
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    direction: input
+    label: SW2
+  SW3:
+    maps_to: PIO0_20
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    direction: input
+    label: SW3
+  SW5:
+    maps_to: PIO0_21
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    direction: input
+    label: SW5
+  UART_RX:
+    maps_to: PIO0_2
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: FLEXCOMM0 RX
+    direction: input
+    capabilities:
+    - uart
+    notes: Logical board console signal. No external connector position implied.
+  UART_TX:
+    maps_to: PIO0_3
+    processor: target
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+    label: FLEXCOMM0 TX
+    direction: output
+    capabilities:
+    - uart
+    notes: Logical board console signal. No external connector position implied.
+interfaces:
+  debug:
+    type: debug
+    description: Onboard MCU-Link
+    signals: {}
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - product
+  console:
+    type: uart
+    description: FLEXCOMM0 in the NXP reference configuration
+    signals:
+      RX: UART_RX
+      TX: UART_TX
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - routing
+constraints:
+  coverage:
+    kind: condition
+    rule: Partial mapping. Check board revision, header population, mux settings, jumper routes and electrical limits
+      against the schematic and processor datasheet. Omitted contacts are unknown.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - product
+      - routing

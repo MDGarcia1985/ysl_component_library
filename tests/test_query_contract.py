@@ -21,6 +21,7 @@ import unittest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+FRDM_IDS = json.loads((ROOT / 'tests/frdm_ids.json').read_text(encoding='utf-8'))
 BOARD = json.loads((ROOT / 'tests/fixtures/schema_review/board.json').read_text(encoding='utf-8'))
 MODULE = json.loads((ROOT / 'tests/fixtures/schema_review/module.json').read_text(encoding='utf-8'))
 CATALOG_IDS = [
@@ -30,6 +31,7 @@ CATALOG_IDS = [
     'generic/hc-sr04',
     'holybro/pixhawk-6c',
     'microchip/attiny-x5',
+    *FRDM_IDS,
     'pololu/micro-metal-gearmotors',
     'ti/l293-family',
 ]
@@ -208,7 +210,9 @@ class QueryContractTests(unittest.TestCase):
         echo = run_cli(['search', '--interface-type', 'ultrasonic_time_of_flight'], ROOT)
         self.assertEqual([item['id'] for item in parsed(echo)[0]['result']['components']], ['generic/hc-sr04'])
         conflicts = run_cli(['search', '--fact-status', 'conflicting'], ROOT)
-        self.assertEqual([item['id'] for item in parsed(conflicts)[0]['result']['components']], ['arduino/uno-q', 'arduino/ventuno-q'])
+        self.assertEqual([item['id'] for item in parsed(conflicts)[0]['result']['components']],
+                         ['arduino/uno-q', 'arduino/ventuno-q', 'nxp/frdm-imx91s',
+                          'nxp/frdm-imxrt1186', 'nxp/frdm-mcxc242'])
         with tempfile.TemporaryDirectory() as temporary:
             other = Path(temporary)
             write_yaml(other, 'widget/definition.yml', MODULE)

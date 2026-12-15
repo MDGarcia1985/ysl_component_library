@@ -15,6 +15,7 @@ import re
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
+FRDM_IDS = json.loads((ROOT / 'tests/frdm_ids.json').read_text(encoding='utf-8'))
 MANUAL = 'hardware/controllers/arduino/ventuno_q/sources/user_manual.md'
 GENERATED_PAGES = (
     'docs/catalog.md',
@@ -24,6 +25,7 @@ GENERATED_PAGES = (
     'hardware/controllers/arduino/ventuno_q/README.md',
     'hardware/controllers/holybro/pixhawk_6c/README.md',
     'hardware/controllers/microchip/attiny_x5/README.md',
+    *(f"hardware/controllers/{key.replace('-', '_')}/README.md" for key in FRDM_IDS),
     'hardware/drivers/ti/l293_family/README.md',
     'hardware/sensors/generic/hc_sr04/README.md',
 )
@@ -33,6 +35,7 @@ CATALOG_IDS = (
     'arduino/ventuno-q',
     'holybro/pixhawk-6c',
     'microchip/attiny-x5',
+    *FRDM_IDS,
     'pololu/micro-metal-gearmotors',
     'ti/l293-family',
     'generic/hc-sr04',

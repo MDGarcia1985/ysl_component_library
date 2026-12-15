@@ -1,0 +1,244 @@
+{
+  "schema_version": "1.0.0",
+  "id": "nxp/frdm-imx91s",
+  "name": "NXP FRDM-IMX91S",
+  "category": "controllers",
+  "kind": "board",
+  "manufacturer": {
+    "status": "known",
+    "name": "NXP"
+  },
+  "aliases": [
+    "FRDM-IMX91S",
+    "frdm_imx91s"
+  ],
+  "provenance": {
+    "status": "documented",
+    "source_refs": [
+      "product",
+      "routing"
+    ]
+  },
+  "sources": {
+    "product": {
+      "title": "FRDM-IMX91S hardware features and design resources",
+      "kind": "other",
+      "url": "https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-IMX91S",
+      "author": "NXP Semiconductors",
+      "section": "Features",
+      "notes": "SPF-95020 Rev B"
+    },
+    "manual": {
+      "title": "UM12349 board manual (HTML)",
+      "kind": "manual",
+      "url": "https://www.nxp.com/webapp/Download?colCode=UM12349&isHTMLorPDF=HTML",
+      "author": "NXP Semiconductors",
+      "revision": "1.0",
+      "notes": "Listed by NXP. Access may require an account. Revision refers to the product listing."
+    },
+    "datasheet": {
+      "title": "IMX91IEC processor data sheet (HTML)",
+      "kind": "datasheet",
+      "url": "https://docs.nxp.com/bundle/IMX91IEC/page/topics/front_page.html",
+      "author": "NXP Semiconductors",
+      "revision": "5.0",
+      "notes": "Document locator from the NXP processor listing. Verify the revision on opening. Industrial grade reference only. Confirm fitted part grade before applying electrical limits."
+    },
+    "routing": {
+      "title": "NXP Linux device tree console pin configuration",
+      "kind": "pinout",
+      "url": "https://github.com/nxp-imx/linux-imx/blob/95410b04686fe850013838671606751bf66370a4/arch/arm64/boot/dts/freescale/imx91-11x11-frdm-s.dts",
+      "author": "NXP Semiconductors"
+    },
+    "portfolio": {
+      "title": "NXP FRDM platform comparison",
+      "kind": "other",
+      "url": "https://www.nxp.com/design/design-center/development-boards-and-designs/frdm-ecosystem/frdm-development-platform:FRDM",
+      "author": "NXP Semiconductors"
+    }
+  },
+  "verification": {
+    "status": "not_verified",
+    "records": {},
+    "notes": "Reference design data only. No bench verification."
+  },
+  "board": {
+    "processors": {
+      "target": {
+        "model": "i.MX 91",
+        "architecture": "Arm Cortex A55",
+        "role": "application processor",
+        "facts": {},
+        "provenance": {
+          "status": "documented",
+          "source_refs": [
+            "product",
+            "routing"
+          ]
+        }
+      }
+    }
+  },
+  "facts": {
+    "family": {
+      "value": "FRDM",
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    },
+    "dram": {
+      "value": {
+        "value": 512,
+        "unit": "MB",
+        "dimension": "storage",
+        "rating_kind": "nominal"
+      },
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    },
+    "dram_type": {
+      "value": "LPDDR4",
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    },
+    "nand": {
+      "value": {
+        "value": 256,
+        "unit": "MB",
+        "dimension": "storage",
+        "rating_kind": "nominal"
+      },
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    },
+    "storage_medium": {
+      "status": "conflicting",
+      "claims": [
+        {
+          "value": "256 MB NAND",
+          "source_refs": [
+            "product"
+          ]
+        },
+        {
+          "value": "256 MB eMMC",
+          "source_refs": [
+            "portfolio"
+          ]
+        }
+      ],
+      "notes": "The board-specific product page takes precedence over the portfolio summary. Confirm against the matching hardware revision."
+    },
+    "primary_core_clock": {
+      "value": {
+        "value": 1400,
+        "unit": "MHz",
+        "dimension": "frequency",
+        "rating_kind": "nominal"
+      },
+      "status": "documented",
+      "source_refs": [
+        "product"
+      ]
+    }
+  },
+  "connectors": {},
+  "pins": {
+    "UART_RX": {
+      "maps_to": "MX91_PAD_UART1_RXD",
+      "processor": "target",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "routing"
+        ]
+      },
+      "label": "LPUART1 RX",
+      "direction": "input",
+      "capabilities": [
+        "uart"
+      ],
+      "notes": "Logical board console signal. No external connector position implied."
+    },
+    "UART_TX": {
+      "maps_to": "MX91_PAD_UART1_TXD",
+      "processor": "target",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "routing"
+        ]
+      },
+      "label": "LPUART1 TX",
+      "direction": "output",
+      "capabilities": [
+        "uart"
+      ],
+      "notes": "Logical board console signal. No external connector position implied."
+    }
+  },
+  "interfaces": {
+    "ethernet": {
+      "type": "ethernet",
+      "description": "Wired Ethernet",
+      "signals": {},
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "product"
+        ]
+      }
+    },
+    "usb": {
+      "type": "usb",
+      "description": "USB host or device connectivity per board configuration",
+      "signals": {},
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "product"
+        ]
+      }
+    },
+    "console": {
+      "type": "uart",
+      "description": "LPUART1 in the NXP reference configuration",
+      "signals": {
+        "RX": "UART_RX",
+        "TX": "UART_TX"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "routing"
+        ]
+      }
+    }
+  },
+  "constraints": {
+    "coverage": {
+      "kind": "condition",
+      "rule": "Partial mapping. Check board revision, header population, mux settings, jumper routes and electrical limits against the schematic and processor datasheet. Omitted contacts are unknown.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "product",
+          "routing"
+        ]
+      }
+    }
+  }
+}

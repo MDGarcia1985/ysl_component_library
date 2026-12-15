@@ -2324,3 +2324,64 @@ TEST-2026-12-15-002
 Linux installation verified for the motor catalog branch.
 
 ---
+
+### TEST-2026-12-15-004 — FRDM inventory and source CLI
+
+**Date:** 2026-12-15
+**Time:** 09:39 EST
+**Tester:** Codex
+**Level:** T2
+**Result:** PASS
+
+#### Scope
+
+FRDM definitions, offline queries, generated references, regression tests and source link metadata.
+
+#### Files Under Validation
+
+hardware/controllers/nxp, registry, index, YAML and JSON pairs, docs, tests.
+
+#### Objective
+
+Ensure the catalog resolves each expected board independently and retains explicit source disagreements and partial pin coverage.
+
+#### Preconditions
+
+Linux with the repository requirements installed, base 68b9944.
+
+#### Procedure
+
+Use the source environment for `python tools/refresh_catalog.py --check`,
+`python -m ysl_components --catalog . validate` and
+`python -m ysl_components --catalog . list --manufacturer NXP`.
+Run unittest discovery for every test module. Inspect representative NXP console and header signals.
+
+#### Expected Result
+
+27 NXP boards, 35 total definitions, reproducible pages and no unresolved references.
+
+#### Actual Result
+
+Zero validation diagnostics. All 27 NXP IDs returned. 58 passes and one existing package skip across 59 tests.
+
+#### Evidence
+
+Independent inventory fixture, 27 matching JSON mirrors, 417 pin records including 320 header coordinates. Three new FRDM tests passed. The final query module passed all eight tests.
+
+#### Failures / Observations
+
+The schema rejected an initial list of shared pin references. Each shared pad now points to one canonical pin. During regeneration a concurrent query lacked the expected maps_to result. Repeating the command after refresh returned PC9, and every module passed its applicable cases on the stable catalog.
+
+#### Related DEVNOTES
+
+DEV-2026-12-15-002
+
+#### Related Tests
+
+TEST-2026-12-15-003
+
+#### Disposition
+
+For hardware review. Board-level electrical verification and package publication remain pending.
+
+---
