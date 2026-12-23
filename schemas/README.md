@@ -82,6 +82,18 @@ exhaustive hardware vocabulary or validate every name's engineering meaning.
 
 ## Quantities and factual uncertainty
 
+A `facts` map records intrinsic hardware properties and operating limits not
+already represented by dedicated schema fields. Record shared characteristics
+at their documented applicable scope and pin-specific characteristics at the
+pin. Supported configurations, ranges, and hardware defaults are descriptive
+facts; actual application selections and commanded states belong to
+implementation. An empty map (`facts: {}`) means no additional local facts
+are recorded, not that electrical limits are absent or that parent facts are
+automatically inherited. Explicitly identify material missing specifications
+and conflicting claims. See the
+[contribution guidance](../CONTRIBUTING.md#hardware-facts-and-implementation-state)
+for examples and authoring requirements.
+
 Every numerical hardware fact uses a quantity with `dimension`, `unit`, and
 `rating_kind`, plus at least one of `value`, `min`, `max`, `nominal`, `typical`, or
 `values`. Bare numerical facts and mixed untyped arrays are not accepted.
