@@ -1,0 +1,292 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+
+schema_version: 1.0.0
+id: seeed/xiao-esp32s3
+name: Seeed Studio XIAO ESP32-S3
+category: controllers
+kind: board
+manufacturer:
+  status: known
+  name: Seeed Studio
+aliases:
+- seeed_xiao_esp32s3
+provenance:
+  status: documented
+  source_refs:
+  - manual
+sources:
+  manual:
+    title: XIAO ESP32-S3 hardware pin mapping
+    kind: pinout
+    url: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+verification:
+  status: not_verified
+  records: {}
+  notes: Manufacturer documentation only; no bench verification or independent review.
+facts:
+  logic_voltage:
+    status: documented
+    value:
+      dimension: voltage
+      unit: V
+      rating_kind: operating
+      nominal: 3.3
+    source_refs:
+    - manual
+  lo_ra_onboard:
+    status: documented
+    value: false
+    source_refs:
+    - manual
+  wifi:
+    status: documented
+    value: 2.4 GHz Wi-Fi
+    source_refs:
+    - manual
+  bluetooth:
+    status: documented
+    value: Bluetooth LE
+    source_refs:
+    - manual
+pins:
+  D0:
+    maps_to: GPIO1
+    direction: bidirectional
+    capabilities:
+    - gpio
+    - adc
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  D1:
+    maps_to: GPIO2
+    direction: bidirectional
+    capabilities:
+    - gpio
+    - adc
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  D2:
+    maps_to: GPIO3
+    direction: bidirectional
+    capabilities:
+    - gpio
+    - adc
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  D3:
+    maps_to: GPIO4
+    direction: bidirectional
+    capabilities:
+    - gpio
+    - adc
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  D4:
+    maps_to: GPIO5
+    direction: bidirectional
+    capabilities:
+    - gpio
+    - adc
+    - i2c_sda
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  D5:
+    maps_to: GPIO6
+    direction: bidirectional
+    capabilities:
+    - gpio
+    - adc
+    - i2c_scl
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  D6:
+    maps_to: GPIO43
+    direction: bidirectional
+    capabilities:
+    - gpio
+    - uart_tx
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  D7:
+    maps_to: GPIO44
+    direction: bidirectional
+    capabilities:
+    - gpio
+    - uart_rx
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  D8:
+    maps_to: GPIO7
+    direction: bidirectional
+    capabilities:
+    - gpio
+    - adc
+    - spi_sck
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  D9:
+    maps_to: GPIO8
+    direction: bidirectional
+    capabilities:
+    - gpio
+    - adc
+    - spi_miso
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  D10:
+    maps_to: GPIO9
+    direction: bidirectional
+    capabilities:
+    - gpio
+    - adc
+    - spi_mosi
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  VBUS:
+    maps_to: 5V
+    aliases:
+    - 5V
+    direction: bidirectional
+    capabilities:
+    - power
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  GND:
+    maps_to: GND
+    direction: power_return
+    capabilities:
+    - ground_reference
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  3V3:
+    maps_to: 3V3_OUT
+    direction: power_output
+    capabilities:
+    - power
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+connectors:
+  LEFT:
+    type: header
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+    positions: 7
+  RIGHT:
+    type: header
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+    positions: 7
+interfaces:
+  uart:
+    type: uart
+    signals:
+      tx: D6
+      rx: D7
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  i2c:
+    type: i2c
+    signals:
+      sda: D4
+      scl: D5
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  spi:
+    type: spi
+    signals:
+      sck: D8
+      miso: D9
+      mosi: D10
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  power:
+    type: power
+    signals:
+      vbus: VBUS
+      ground: GND
+      regulated_output: 3V3
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+board:
+  processors:
+    mcu:
+      model: ESP32-S3
+      role: Microcontroller
+      facts: {}
+      provenance:
+        status: documented
+        source_refs:
+        - manual
+      architecture: Xtensa LX7 dual-core
+notes: Base XIAO board only, not Sense or Plus. Pin identifiers are board labels; no physical position
+  numbering imposed.
+constraints:
+  logic:
+    kind: warning
+    rule: Use 3.3 V IO; verify tolerance and power direction before interfacing.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual

@@ -2,7 +2,7 @@
 
 **Version** `1.0.0` · **Status** Approved · **Dialect** JSON Schema Draft 2020-12
 
-All eight [catalog entries](../docs/catalog.md) use the same schema version.
+All seventeen [catalog entries](../docs/catalog.md) use the same schema version.
 Use `schema_version: 1.0.0` in YAML and `"schema_version": "1.0.0"` in JSON.
 The source CLI accepts this version only. To migrate a local copy of a previous
 definition, update its version, regenerate the catalog and validate it using the
@@ -23,7 +23,7 @@ remain available. The Python package has a separate release cycle.
 | [relations.schema.json](relations.schema.json) | Connections, resource conflicts, power domains, and constraints |
 | [provenance.schema.json](provenance.schema.json) | Source locators, provenance, and scoped verification records |
 | [identity-registry.schema.json](identity-registry.schema.json) | Identity registry contract |
-| [identity-registry.json](identity-registry.json) | Eight catalog IDs, current paths, legacy aliases, variant/profile selectors |
+| [identity-registry.json](identity-registry.json) | Seventeen catalog IDs, current paths, legacy aliases, variant/profile selectors |
 
 Each schema has a distinct URN. Register the six resources locally for offline
 validation. All YSL IDs and cross-schema references end in `:1.0.0` before
@@ -41,6 +41,16 @@ any fragment. The registry status and schema review annotations are `approved`.
 | `ti/l293-family` | ic_family | `l293_family` |
 | `pololu/micro-metal-gearmotors` | module | `pololu_micro_metal_gearmotors` |
 | `generic/hc-sr04` | module | `hc_sr04` |
+
+| `dfrobot/c1001` | module | `dfrobot_c1001` |
+| `dfrobot/c4002` | module | `dfrobot_c4002` |
+| `adafruit/rfm95w-breakout` | module | `adafruit_rfm95w_breakout` |
+| `seeed/xiao-esp32s3` | board | `seeed_xiao_esp32s3` |
+| `seeed/xiao-nrf52840` | board | `seeed_xiao_nrf52840` |
+| `seeed/wio-sx1262-for-xiao` | module | `seeed_wio_sx1262_for_xiao` |
+| `heltec/wifi-lora-32-v3` | board | `heltec_wifi_lora_32_v3` |
+| `lilygo/t3-s3-sx1262` | board | `lilygo_t3_s3_sx1262` |
+| `heltec/wireless-stick-lite-v3` | board | `heltec_wireless_stick_lite_v3` |
 
 IDs are lowercase `<namespace>/<hyphenated-name>` and independent of filesystem
 paths. `generic` records an unspecified manufacturer namespace, not a manufacturer

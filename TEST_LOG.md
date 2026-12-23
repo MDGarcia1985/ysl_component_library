@@ -2324,3 +2324,65 @@ TEST-2026-12-15-002
 Linux installation verified for the motor catalog branch.
 
 ---
+
+
+### TEST-2026-12-22-001 — Radar and LoRa hardware catalog validation
+
+**Date:** 2026-12-22
+**Time:** 19:24 EST
+**Tester:** Codex
+**Level:** T0
+**Result:** STATIC_ONLY
+
+#### Scope
+
+Nine new source definitions, registry and regenerated reference artifacts; all seventeen definition documents included in validation.
+
+#### Files Under Validation
+
+- hardware/**/definition.yml
+- schemas/identity-registry.json
+- catalog-index.json
+- Generated reference pages and new JSON mirrors
+
+#### Objective
+
+Validate the authoritative catalog against the existing 1.0.0 schemas, check identity and reference semantics, and verify deterministic generation.
+
+#### Preconditions
+
+Linux, Python with PyYAML, jsonschema and referencing; base commit 198fe49295402d63269c49126eec52e94b40f030. Source files materialized via GitHub connector; full checkout was unavailable.
+
+#### Procedure
+
+- Run tools/refresh_catalog.py with --component for each new ID, then --check.
+- Load each definition with tests/schema_review_support.py load_review_yaml; validate using Draft202012Validator, the local schema registry and FormatChecker.
+- Validate the identity registry and run semantic_errors and registry_errors; assert registry IDs equal definition IDs.
+
+#### Expected Result
+
+Seventeen schema-valid definitions, no semantic or identity diagnostics, and no stale generated files.
+
+#### Actual Result
+
+All seventeen definitions and registry passed schema validation; semantic and registry checks returned no errors. Generator check exited successfully.
+
+#### Evidence
+
+Local output: Validated 17 definitions, registry and semantic cross-references.
+
+#### Failures / Observations
+
+Direct Git clone failed certificate validation. Full repository test suite and physical tests were not executed. Manufacturer documentation is not proof of accuracy or hardware compatibility. Some new board pin maps are partial; unverified reseller and antenna claims were not promoted to canonical definitions.
+
+#### Related DEVNOTES
+
+None.
+
+#### Related Tests
+
+TEST-2026-12-15-002
+
+#### Disposition
+
+Proposed source catalog additions for review; run full suite on a complete checkout before merge. No hardware verification or package publication.

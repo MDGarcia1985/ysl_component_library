@@ -1,0 +1,562 @@
+{
+  "schema_version": "1.0.0",
+  "id": "lilygo/t3-s3-sx1262",
+  "name": "LILYGO T3-S3 SX1262",
+  "category": "controllers",
+  "kind": "board",
+  "manufacturer": {
+    "status": "known",
+    "name": "LILYGO"
+  },
+  "aliases": [
+    "lilygo_t3_s3_sx1262"
+  ],
+  "provenance": {
+    "status": "documented",
+    "source_refs": [
+      "manual"
+    ]
+  },
+  "sources": {
+    "manual": {
+      "title": "T3-S3 SX1262 board hardware guide",
+      "kind": "manual",
+      "url": "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t3_s3_sx1262/t3_s3_sx1262_hw.md"
+    },
+    "pinout": {
+      "title": "T3-S3 SX1262 GPIO allocation",
+      "kind": "pinout",
+      "url": "https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t3_s3_sx1262/t3_s3_sx1262_hw.md"
+    }
+  },
+  "verification": {
+    "status": "not_verified",
+    "records": {},
+    "notes": "Manufacturer documentation only; no bench verification or independent review."
+  },
+  "facts": {
+    "radio_model": {
+      "status": "documented",
+      "value": "SX1262",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "wireless": {
+      "status": "documented",
+      "value": "2.4 GHz Wi-Fi and Bluetooth LE plus sub-GHz LoRa",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "flash_capacity": {
+      "status": "documented",
+      "value": {
+        "dimension": "storage",
+        "unit": "MB",
+        "rating_kind": "nominal",
+        "value": 4
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "psram_capacity": {
+      "status": "documented",
+      "value": {
+        "dimension": "storage",
+        "unit": "MB",
+        "rating_kind": "nominal",
+        "value": 2
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "revision_scope": {
+      "status": "documented",
+      "value": "V1.2 and V1.3 share pin allocations but use different charging circuits.",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "oled_present": {
+      "status": "documented",
+      "value": true,
+      "source_refs": [
+        "manual"
+      ]
+    }
+  },
+  "pins": {
+    "GPIO5": {
+      "maps_to": "GPIO5",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_sck"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO3": {
+      "maps_to": "GPIO3",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_miso"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO6": {
+      "maps_to": "GPIO6",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_mosi"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO8": {
+      "maps_to": "GPIO8",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_reset"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO33": {
+      "maps_to": "GPIO33",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_dio1"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO34": {
+      "maps_to": "GPIO34",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_busy"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO7": {
+      "maps_to": "GPIO7",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_radio_cs"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      },
+      "notes": "Onboard radio signal; not a free host pin."
+    },
+    "GPIO43": {
+      "maps_to": "GPIO43",
+      "direction": "bidirectional",
+      "capabilities": [
+        "gpio"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO44": {
+      "maps_to": "GPIO44",
+      "direction": "bidirectional",
+      "capabilities": [
+        "gpio"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO18": {
+      "maps_to": "GPIO18",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_oled_sda"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO17": {
+      "maps_to": "GPIO17",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_oled_scl"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO13": {
+      "maps_to": "GPIO13",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_sd_cs"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO11": {
+      "maps_to": "GPIO11",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_sd_mosi"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO2": {
+      "maps_to": "GPIO2",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_sd_miso"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO14": {
+      "maps_to": "GPIO14",
+      "direction": "bidirectional",
+      "capabilities": [
+        "internal_sd_sck"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "RF": {
+      "maps_to": "RF",
+      "direction": "bidirectional",
+      "capabilities": [
+        "rf"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "GPIO0": {
+      "maps_to": "GPIO0",
+      "direction": "bidirectional",
+      "capabilities": [
+        "boot_switch"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO1": {
+      "maps_to": "GPIO1",
+      "direction": "bidirectional",
+      "capabilities": [
+        "battery_adc"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO37": {
+      "maps_to": "GPIO37",
+      "direction": "bidirectional",
+      "capabilities": [
+        "led"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO10": {
+      "maps_to": "GPIO10",
+      "direction": "bidirectional",
+      "capabilities": [
+        "conditional_radio_signal"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "GPIO21": {
+      "maps_to": "GPIO21",
+      "direction": "bidirectional",
+      "capabilities": [
+        "conditional_radio_signal"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    }
+  },
+  "connectors": {},
+  "interfaces": {
+    "radio_spi": {
+      "type": "spi",
+      "signals": {
+        "sck": "GPIO5",
+        "mosi": "GPIO6",
+        "miso": "GPIO3",
+        "cs": "GPIO7"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "radio_control": {
+      "type": "gpio",
+      "signals": {
+        "reset": "GPIO8",
+        "busy": "GPIO34",
+        "dio1": "GPIO33"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "oled": {
+      "type": "i2c",
+      "signals": {
+        "sda": "GPIO18",
+        "scl": "GPIO17"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "sd": {
+      "type": "spi",
+      "signals": {
+        "cs": "GPIO13",
+        "mosi": "GPIO11",
+        "miso": "GPIO2",
+        "sck": "GPIO14"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "rf": {
+      "type": "custom",
+      "signals": {
+        "rf": "RF"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      },
+      "description": "Radio-frequency antenna connection"
+    },
+    "qwiic_uart": {
+      "type": "uart",
+      "signals": {
+        "tx": "GPIO43",
+        "rx": "GPIO44"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    }
+  },
+  "board": {
+    "processors": {
+      "mcu": {
+        "model": "ESP32-S3FH4R2",
+        "role": "Microcontroller",
+        "facts": {},
+        "provenance": {
+          "status": "documented",
+          "source_refs": [
+            "manual"
+          ]
+        },
+        "architecture": "Xtensa LX7 dual-core"
+      }
+    }
+  },
+  "onboard_components": {
+    "radio": {
+      "model": "SX1262",
+      "role": "LoRa transceiver",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    }
+  },
+  "constraints": {
+    "antenna": {
+      "kind": "warning",
+      "rule": "Attach the correct frequency-band antenna before RF transmission.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "radio_pins": {
+      "kind": "warning",
+      "rule": "Onboard radio signals are reserved; do not treat them as unconstrained external GPIO.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    },
+    "battery": {
+      "kind": "warning",
+      "rule": "Board has no BMS; use a protected lithium-ion battery.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "conditional_gpio": {
+      "kind": "warning",
+      "rule": "GPIO10 and GPIO21 connect to radio signals by default; external reuse requires removal of the specific resistors in the manufacturer guide.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "pinout"
+        ]
+      }
+    }
+  },
+  "notes": "Scope restricted to SX1262 variant, V1.2 and V1.3 pin allocations. No inferred physical connector positions."
+}

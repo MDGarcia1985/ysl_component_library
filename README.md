@@ -81,6 +81,16 @@ and in the guide.
 | Actuators | [Pololu Micro Metal Gearmotors](hardware/actuators/pololu/micro_metal_gearmotors/definition.yml) | [CLI browser and build guide](docs/motors.md), 65 performance rows, 260 orderable items and [family JSON](hardware/actuators/pololu/micro_metal_gearmotors/definition.json) |
 | Sensors | [HC-SR04](hardware/sensors/generic/hc_sr04/definition.yml) | Trigger/echo interface, pinout, electrical and timing characteristics, ranging, and dimensions |
 
+| Controllers | [Heltec WiFi LoRa 32 V3](hardware/controllers/heltec/wifi_lora_32_v3/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/controllers/heltec/wifi_lora_32_v3/definition.json) |
+| Controllers | [Heltec Wireless Stick Lite V3](hardware/controllers/heltec/wireless_stick_lite_v3/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/controllers/heltec/wireless_stick_lite_v3/definition.json) |
+| Controllers | [LILYGO T3-S3 SX1262](hardware/controllers/lilygo/t3_s3_sx1262/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/controllers/lilygo/t3_s3_sx1262/definition.json) |
+| Controllers | [Seeed Studio XIAO ESP32-S3](hardware/controllers/seeed/xiao_esp32s3/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/controllers/seeed/xiao_esp32s3/definition.json) |
+| Controllers | [Seeed Studio XIAO nRF52840](hardware/controllers/seeed/xiao_nrf52840/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/controllers/seeed/xiao_nrf52840/definition.json) |
+| Interfaces | [Adafruit RFM95W LoRa radio breakout (3072)](hardware/interfaces/adafruit/rfm95w_breakout/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/interfaces/adafruit/rfm95w_breakout/definition.json) |
+| Interfaces | [Seeed Studio Wio-SX1262 for XIAO (113010003)](hardware/interfaces/seeed/wio_sx1262_for_xiao/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/interfaces/seeed/wio_sx1262_for_xiao/definition.json) |
+| Sensors | [DFRobot C1001 60 GHz human detection radar](hardware/sensors/dfrobot/c1001/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/sensors/dfrobot/c1001/definition.json) |
+| Sensors | [DFRobot Fermion C4002 24 GHz presence radar](hardware/sensors/dfrobot/c4002/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/sensors/dfrobot/c4002/definition.json) |
+
 Browse the generated [hardware catalog](docs/catalog.md) or open the README beside
 each definition. The VENTUNO Q definition is transcribed from the included
 [user manual](hardware/controllers/arduino/ventuno_q/sources/user_manual.md). Conflicting claims and
