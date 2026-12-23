@@ -78,6 +78,39 @@ stable IDs and aliases, and run schema/semantic/migration checks after edits.
 - Resolve interface pin references against the definition's pin sections and documented aliases.
 - Do not assume every interface value is a pin reference; some fields describe implementation or metadata.
 
+### Hardware facts and implementation state
+
+The `facts` mapping describes intrinsic, documented, derived, or experimentally
+established hardware properties and operating limits that are not otherwise
+represented by dedicated schema fields. Use the appropriate fact status and
+source/evidence references; a bench measurement is not a general manufacturer
+rating.
+
+Facts shall be recorded at the most specific applicable entity or at a
+documented shared scope when they apply uniformly to multiple entities.
+
+Configurable hardware shall document its supported capabilities, configuration
+ranges, defaults, dependencies, and constraints. Runtime selections,
+application-specific assignments, and commanded states shall be left to
+implementation.
+
+An empty `facts: {}` mapping is permissible when no additional local facts
+apply. It does not imply unrestricted operation, complete documentation, or
+automatic inheritance of characteristics from another entity.
+
+Material unknowns and conflicting specifications shall be explicitly identified.
+
+For example, a GPIO pin's mapping, direction and supported UART function belong
+in `maps_to`, `direction` and `capabilities`. Documented pin voltage thresholds,
+current limits and reset defaults belong in `facts` when not represented by a
+dedicated field; conditional multiplexing restrictions belong in `constraints`.
+The chosen GPIO mode, selected UART baud rate and commanded output level are
+implementation state, not component facts. Record a hardware-supported baud
+rate or documented factory default when applicable, with its scope.
+
+See [facts and factual uncertainty](schemas/README.md#quantities-and-factual-uncertainty)
+for the permitted fact payloads and statuses.
+
 ### Quantities and ratings
 
 - Store numeric facts as typed quantities with `dimension`, `unit`, `rating_kind`, and the relevant value/range fields.
