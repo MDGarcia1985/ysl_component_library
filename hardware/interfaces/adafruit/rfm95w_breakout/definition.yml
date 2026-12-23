@@ -1,0 +1,337 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+
+schema_version: 1.0.0
+id: adafruit/rfm95w-breakout
+name: Adafruit RFM95W LoRa radio breakout (3072)
+category: interfaces
+kind: module
+manufacturer:
+  status: known
+  name: Adafruit
+aliases:
+- adafruit_rfm95w_breakout
+- adafruit_3072
+provenance:
+  status: documented
+  source_refs:
+  - manual
+sources:
+  manual:
+    title: RFM95W breakout product 3072
+    kind: other
+    url: https://www.adafruit.com/product/3072
+  pinout:
+    title: RadioFruit breakout pinout
+    kind: pinout
+    url: https://learn.adafruit.com/adafruit-rfm69hcw-and-rfm96-rfm95-rfm98-lora-packet-padio-breakouts/pinouts
+verification:
+  status: not_verified
+  records: {}
+  notes: Manufacturer documentation only; no bench verification or independent review.
+facts:
+  frequency_bands:
+    status: documented
+    value:
+      dimension: frequency
+      unit: MHz
+      rating_kind: nominal
+      values:
+      - 868
+      - 915
+    source_refs:
+    - manual
+  required_supply_capability:
+    status: documented
+    value:
+      dimension: current
+      unit: mA
+      rating_kind: minimum
+      min: 150
+      conditions: Host power supply capability for radio current peaks; not continuous consumption.
+    source_refs:
+    - pinout
+  input_logic_voltage:
+    status: documented
+    value:
+      dimension: voltage
+      unit: V
+      rating_kind: operating
+      min: 3
+      max: 5
+    source_refs:
+    - pinout
+  miso_logic_voltage:
+    status: documented
+    value:
+      dimension: voltage
+      unit: V
+      rating_kind: operating
+      nominal: 3.3
+    source_refs:
+    - pinout
+  board_width:
+    status: documented
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: operating
+      value: 25
+    source_refs:
+    - manual
+  board_length:
+    status: documented
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: operating
+      value: 29
+    source_refs:
+    - manual
+  board_thickness:
+    status: documented
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: operating
+      value: 4
+    source_refs:
+    - manual
+  antenna_included:
+    status: documented
+    value: false
+    source_refs:
+    - manual
+  radio_family:
+    status: documented
+    value: RFM95W / SX127x
+    source_refs:
+    - manual
+  supply_voltage:
+    status: unknown
+    notes: Product and family guide describe different supply ranges; consult revision schematic and use
+      a verified supply.
+pins:
+  VIN:
+    maps_to: VIN
+    direction: power_input
+    capabilities:
+    - power_input
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  GND:
+    maps_to: GND
+    direction: power_return
+    capabilities:
+    - ground_reference
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  EN:
+    maps_to: EN
+    direction: input
+    capabilities:
+    - regulator_enable
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  SCK:
+    maps_to: SCK
+    direction: input
+    capabilities:
+    - spi_sck
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  MISO:
+    maps_to: MISO
+    direction: output
+    capabilities:
+    - spi_miso
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  MOSI:
+    maps_to: MOSI
+    direction: input
+    capabilities:
+    - spi_mosi
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  CS:
+    maps_to: CS
+    direction: input
+    capabilities:
+    - spi_chip_select
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  RST:
+    maps_to: RST
+    direction: input
+    capabilities:
+    - reset
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  G0:
+    maps_to: G0
+    direction: output
+    capabilities:
+    - interrupt
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  G1:
+    maps_to: G1
+    direction: bidirectional
+    capabilities:
+    - radio_dio
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  G2:
+    maps_to: G2
+    direction: bidirectional
+    capabilities:
+    - radio_dio
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  G3:
+    maps_to: G3
+    direction: bidirectional
+    capabilities:
+    - radio_dio
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  G4:
+    maps_to: G4
+    direction: bidirectional
+    capabilities:
+    - radio_dio
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  G5:
+    maps_to: G5
+    direction: bidirectional
+    capabilities:
+    - radio_dio
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  ANT:
+    maps_to: ANT
+    direction: bidirectional
+    capabilities:
+    - rf
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+connectors: {}
+interfaces:
+  spi:
+    type: spi
+    signals:
+      sck: SCK
+      miso: MISO
+      mosi: MOSI
+      cs: CS
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  control:
+    type: gpio
+    signals:
+      reset: RST
+      enable: EN
+      interrupt: G0
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  rf:
+    type: custom
+    signals:
+      rf: ANT
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    description: Radio-frequency antenna connection
+  power:
+    type: power
+    signals:
+      supply: VIN
+      ground: GND
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+module:
+  module_type: lora_radio_breakout
+constraints:
+  antenna:
+    kind: warning
+    rule: Install a frequency-matched antenna before transmission.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  logic:
+    kind: warning
+    rule: G0–G5 use 3.3 V logic; G1–G5 have no level shifting. MISO is 3.3 V.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  reset:
+    kind: warning
+    rule: Family guide reset wording is ambiguous; verify reset polarity against the exact radio and schematic
+      before driving RST.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout

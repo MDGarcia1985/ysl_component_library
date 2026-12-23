@@ -24,13 +24,22 @@ ROOT = Path(__file__).resolve().parents[1]
 BOARD = json.loads((ROOT / 'tests/fixtures/schema_review/board.json').read_text(encoding='utf-8'))
 MODULE = json.loads((ROOT / 'tests/fixtures/schema_review/module.json').read_text(encoding='utf-8'))
 CATALOG_IDS = [
+    'adafruit/rfm95w-breakout',
     'arduino/uno-q',
     'arduino/uno-r3',
     'arduino/ventuno-q',
+    'dfrobot/c1001',
+    'dfrobot/c4002',
     'generic/hc-sr04',
+    'heltec/wifi-lora-32-v3',
+    'heltec/wireless-stick-lite-v3',
     'holybro/pixhawk-6c',
+    'lilygo/t3-s3-sx1262',
     'microchip/attiny-x5',
     'pololu/micro-metal-gearmotors',
+    'seeed/wio-sx1262-for-xiao',
+    'seeed/xiao-esp32s3',
+    'seeed/xiao-nrf52840',
     'ti/l293-family',
 ]
 
@@ -187,7 +196,7 @@ class QueryContractTests(unittest.TestCase):
             ['microchip/attiny-x5', 'ti/l293-family'],
         )
         sensors = run_cli(['list', '--category', 'sensors'], ROOT)
-        self.assertEqual([item['id'] for item in parsed(sensors)[0]['result']['components']], ['generic/hc-sr04'])
+        self.assertEqual([item['id'] for item in parsed(sensors)[0]['result']['components']], ['dfrobot/c1001', 'dfrobot/c4002', 'generic/hc-sr04'])
         arduino = run_cli(['list', '--manufacturer', 'Arduino'], ROOT)
         self.assertEqual([item['id'] for item in parsed(arduino)[0]['result']['components']], ['arduino/uno-q', 'arduino/ventuno-q'])
         unknown = run_cli(['search', '--manufacturer', 'unknown'], ROOT)
@@ -203,12 +212,12 @@ class QueryContractTests(unittest.TestCase):
         pwm = run_cli(['search', '--capability', 'pwm'], ROOT)
         self.assertEqual(
             [item['id'] for item in parsed(pwm)[0]['result']['components']],
-            ['arduino/uno-q', 'arduino/uno-r3', 'arduino/ventuno-q', 'holybro/pixhawk-6c', 'microchip/attiny-x5'],
+            ['arduino/uno-q', 'arduino/uno-r3', 'arduino/ventuno-q', 'holybro/pixhawk-6c', 'microchip/attiny-x5', 'seeed/xiao-nrf52840'],
         )
         echo = run_cli(['search', '--interface-type', 'ultrasonic_time_of_flight'], ROOT)
         self.assertEqual([item['id'] for item in parsed(echo)[0]['result']['components']], ['generic/hc-sr04'])
         conflicts = run_cli(['search', '--fact-status', 'conflicting'], ROOT)
-        self.assertEqual([item['id'] for item in parsed(conflicts)[0]['result']['components']], ['arduino/uno-q', 'arduino/ventuno-q'])
+        self.assertEqual([item['id'] for item in parsed(conflicts)[0]['result']['components']], ['arduino/uno-q', 'arduino/ventuno-q', 'dfrobot/c4002'])
         with tempfile.TemporaryDirectory() as temporary:
             other = Path(temporary)
             write_yaml(other, 'widget/definition.yml', MODULE)

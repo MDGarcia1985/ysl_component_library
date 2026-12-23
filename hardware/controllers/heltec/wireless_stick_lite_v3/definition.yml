@@ -1,0 +1,243 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+
+schema_version: 1.0.0
+id: heltec/wireless-stick-lite-v3
+name: Heltec Wireless Stick Lite V3
+category: controllers
+kind: board
+manufacturer:
+  status: known
+  name: Heltec Automation
+aliases:
+- heltec_wireless_stick_lite_v3
+provenance:
+  status: documented
+  source_refs:
+  - manual
+sources:
+  manual:
+    title: Wireless Stick Lite V3 hardware overview
+    kind: manual
+    url: https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wireless-stick-lite/
+  pinout:
+    title: HTIT-WSL V3 Rev 1.1 datasheet pin map
+    kind: datasheet
+    url: https://resource.heltec.cn/download/Wireless_Stick_Lite_V3/HTIT-WSL_V3%28Rev1.1%29.pdf
+  schematic:
+    title: HTIT-WSL V3 schematic
+    kind: schematic
+    url: https://resource.heltec.cn/download/Wireless_Stick_Lite_V3/HTIT-WSL_V3_Schematic_Diagram.pdf
+verification:
+  status: not_verified
+  records: {}
+  notes: Manufacturer documentation only; no bench verification or independent review.
+facts:
+  radio_model:
+    status: documented
+    value: SX1262
+    source_refs:
+    - manual
+  usb_connector:
+    status: documented
+    value: USB-C
+    source_refs:
+    - manual
+  battery_voltage:
+    status: documented
+    value:
+      dimension: voltage
+      unit: V
+      rating_kind: operating
+      min: 3
+      max: 4.2
+    source_refs:
+    - manual
+  sleep_current:
+    status: documented
+    value:
+      dimension: current
+      unit: uA
+      rating_kind: operating
+      max: 800
+      conditions: Manufacturer board sleep specification; configuration not established.
+    source_refs:
+    - manual
+  max_transmit_power:
+    status: documented
+    value: 21 ± 1 dBm
+    source_refs:
+    - manual
+  oled_present:
+    status: documented
+    value: false
+    source_refs:
+    - manual
+    notes: Overview states no OLED; same page contains an inconsistent display-resolution row.
+  radio_gpio_mapping:
+    status: unknown
+    notes: No independently verified mapping from schematic in this transcription; do not reuse WiFi LoRa
+      32 V3 mapping.
+pins:
+  GPIO44:
+    maps_to: GPIO44
+    direction: bidirectional
+    capabilities:
+    - gpio
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J2
+      position: 4
+    notes: UART bridge or battery sensing may share this pin; consult datasheet.
+  GPIO43:
+    maps_to: GPIO43
+    direction: bidirectional
+    capabilities:
+    - gpio
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J2
+      position: 5
+    notes: UART bridge or battery sensing may share this pin; consult datasheet.
+  GPIO1:
+    maps_to: GPIO1
+    direction: bidirectional
+    capabilities:
+    - gpio
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J2
+      position: 18
+    notes: UART bridge or battery sensing may share this pin; consult datasheet.
+  GPIO2:
+    maps_to: GPIO2
+    direction: bidirectional
+    capabilities:
+    - gpio
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J2
+      position: 19
+    notes: UART bridge or battery sensing may share this pin; consult datasheet.
+  GPIO3:
+    maps_to: GPIO3
+    direction: bidirectional
+    capabilities:
+    - gpio
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J2
+      position: 20
+    notes: UART bridge or battery sensing may share this pin; consult datasheet.
+  GND:
+    maps_to: GND
+    direction: power_return
+    capabilities:
+    - ground_reference
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    location:
+      connector: J2
+      position: 2
+  RF:
+    maps_to: RF
+    direction: bidirectional
+    capabilities:
+    - rf
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - schematic
+connectors:
+  J2:
+    type: header
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+    positions: 20
+interfaces:
+  usb_serial_uart:
+    type: uart
+    signals:
+      tx: GPIO43
+      rx: GPIO44
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - pinout
+  rf:
+    type: custom
+    signals:
+      rf: RF
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - schematic
+    description: Radio-frequency antenna connection
+board:
+  processors:
+    mcu:
+      model: ESP32-S3FN8
+      role: Microcontroller
+      facts: {}
+      provenance:
+        status: documented
+        source_refs:
+        - manual
+      architecture: Xtensa LX7 dual-core
+onboard_components:
+  radio:
+    model: SX1262
+    role: LoRa transceiver
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  usb_bridge:
+    model: CP2102
+    role: USB serial bridge
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+constraints:
+  antenna:
+    kind: warning
+    rule: Attach an appropriate antenna before transmission.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+notes: Partial pin map, not an exhaustive header or radio routing definition. OLED absent per product
+  description; ignore contradictory display-resolution row.

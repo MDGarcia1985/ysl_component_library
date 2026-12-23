@@ -1,0 +1,469 @@
+{
+  "schema_version": "1.0.0",
+  "id": "seeed/wio-sx1262-for-xiao",
+  "name": "Seeed Studio Wio-SX1262 for XIAO (113010003)",
+  "category": "interfaces",
+  "kind": "module",
+  "manufacturer": {
+    "status": "known",
+    "name": "Seeed Studio"
+  },
+  "aliases": [
+    "seeed_wio_sx1262_for_xiao",
+    "113010003"
+  ],
+  "provenance": {
+    "status": "documented",
+    "source_refs": [
+      "manual"
+    ]
+  },
+  "sources": {
+    "manual": {
+      "title": "Wio-SX1262 for XIAO product",
+      "kind": "other",
+      "url": "https://www.seeedstudio.com/Wio-SX1262-for-XIAO-p-6379.html"
+    },
+    "schematic": {
+      "title": "Wio-SX1262 for XIAO V1.0 schematic",
+      "kind": "schematic",
+      "url": "https://files.seeedstudio.com/products/113010003/Wio-SX1262%20for%20XIAO%20V1.0.pdf"
+    },
+    "module_datasheet": {
+      "title": "Wio-SX1262 module datasheet",
+      "kind": "datasheet",
+      "url": "https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_Module_Datasheet.pdf"
+    },
+    "kit": {
+      "title": "XIAO nRF52840 and Wio-SX1262 kit hardware",
+      "kind": "manual",
+      "url": "https://wiki.seeedstudio.com/xiao_nrf52840%26_wio_SX1262_kit_for_meshtastic/"
+    },
+    "esp_kit": {
+      "title": "XIAO ESP32-S3 Wio-SX1262 kit hardware",
+      "kind": "manual",
+      "url": "https://wiki.seeedstudio.com/wio_sx1262_with_xiao_esp32s3_kit/"
+    }
+  },
+  "verification": {
+    "status": "not_verified",
+    "records": {},
+    "notes": "Manufacturer documentation only; no bench verification or independent review."
+  },
+  "facts": {
+    "radio_frequency": {
+      "status": "documented",
+      "value": {
+        "dimension": "frequency",
+        "unit": "MHz",
+        "rating_kind": "operating",
+        "min": 862,
+        "max": 930
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "radio_supply_voltage": {
+      "status": "documented",
+      "value": {
+        "dimension": "voltage",
+        "unit": "V",
+        "rating_kind": "operating",
+        "nominal": 3.3
+      },
+      "source_refs": [
+        "schematic"
+      ]
+    },
+    "transmit_power": {
+      "status": "derived",
+      "value": {
+        "dimension": "power",
+        "unit": "mW",
+        "rating_kind": "unspecified",
+        "value": 158.489319
+      },
+      "source_refs": [
+        "manual"
+      ],
+      "derivation": "10^(dBm/10); source specifies 22 dBm."
+    },
+    "header_pitch": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "mm",
+        "rating_kind": "nominal",
+        "value": 2.54
+      },
+      "source_refs": [
+        "schematic"
+      ]
+    },
+    "assembly_variant": {
+      "status": "documented",
+      "value": "Two 7-position pin headers; do not assume the ESP32-S3 board-to-board kit has the same physical connector.",
+      "source_refs": [
+        "schematic"
+      ]
+    }
+  },
+  "pins": {
+    "D0": {
+      "maps_to": "D0",
+      "direction": "passive",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J1",
+        "position": 1
+      },
+      "notes": "Onboard button pulls this signal to ground; pull-up to 3.3 V."
+    },
+    "DIO1": {
+      "maps_to": "DIO1",
+      "direction": "output",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J1",
+        "position": 2
+      }
+    },
+    "RST": {
+      "maps_to": "RST",
+      "direction": "input",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J1",
+        "position": 3
+      }
+    },
+    "BUSY": {
+      "maps_to": "BUSY",
+      "direction": "output",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J1",
+        "position": 4
+      }
+    },
+    "NSS": {
+      "maps_to": "NSS",
+      "direction": "input",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J1",
+        "position": 5
+      }
+    },
+    "RF_SW1": {
+      "maps_to": "RF_SW1",
+      "direction": "input",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J1",
+        "position": 6
+      },
+      "notes": "Control net exposed on J1; refer to module datasheet for RF switch behavior."
+    },
+    "J1_NC": {
+      "maps_to": "J1_NC",
+      "direction": "not_connected",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J1",
+        "position": 7
+      }
+    },
+    "VIN": {
+      "maps_to": "VIN",
+      "direction": "unspecified",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J2",
+        "position": 1
+      },
+      "notes": "Header net only; reviewed schematic does not establish a radio input supply via VIN."
+    },
+    "GND": {
+      "maps_to": "GND",
+      "direction": "power_return",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J2",
+        "position": 2
+      }
+    },
+    "3V3": {
+      "maps_to": "3V3",
+      "direction": "power_input",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J2",
+        "position": 3
+      }
+    },
+    "MOSI": {
+      "maps_to": "MOSI",
+      "direction": "input",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J2",
+        "position": 4
+      }
+    },
+    "MISO": {
+      "maps_to": "MISO",
+      "direction": "output",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J2",
+        "position": 5
+      }
+    },
+    "SCK": {
+      "maps_to": "SCK",
+      "direction": "input",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J2",
+        "position": 6
+      }
+    },
+    "J2_NC": {
+      "maps_to": "J2_NC",
+      "direction": "not_connected",
+      "capabilities": [],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "location": {
+        "connector": "J2",
+        "position": 7
+      }
+    },
+    "RF_CONNECTOR": {
+      "maps_to": "IPEX",
+      "direction": "bidirectional",
+      "capabilities": [
+        "rf"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "module_datasheet"
+        ]
+      },
+      "notes": "Default RF path is through IPEX connector; module ANT pad marked NC."
+    }
+  },
+  "connectors": {
+    "J1": {
+      "type": "header",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "positions": 7
+    },
+    "J2": {
+      "type": "header",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      },
+      "positions": 7
+    }
+  },
+  "interfaces": {
+    "spi": {
+      "type": "spi",
+      "signals": {
+        "sck": "SCK",
+        "miso": "MISO",
+        "mosi": "MOSI",
+        "cs": "NSS"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      }
+    },
+    "control": {
+      "type": "gpio",
+      "signals": {
+        "reset": "RST",
+        "interrupt": "DIO1",
+        "busy": "BUSY",
+        "rf_switch": "RF_SW1"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      }
+    },
+    "rf": {
+      "type": "custom",
+      "signals": {
+        "rf": "RF_CONNECTOR"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "module_datasheet"
+        ]
+      },
+      "description": "Radio-frequency antenna connection"
+    },
+    "power": {
+      "type": "power",
+      "signals": {
+        "supply": "3V3",
+        "ground": "GND"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      }
+    }
+  },
+  "module": {
+    "module_type": "lora_radio_expansion"
+  },
+  "constraints": {
+    "antenna": {
+      "kind": "warning",
+      "rule": "Connect a suitable antenna before transmitting.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "kit"
+        ]
+      }
+    },
+    "pin_header": {
+      "kind": "warning",
+      "rule": "This definition is for the pin-header expansion only; the B2B version in the ESP32-S3 kit is a separate mechanical configuration.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "schematic"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,289 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+
+schema_version: 1.0.0
+id: dfrobot/c4002
+name: DFRobot Fermion C4002 24 GHz presence radar
+category: sensors
+kind: module
+manufacturer:
+  status: known
+  name: DFRobot
+aliases:
+- dfrobot_c4002
+- SEN0691
+- C4002
+provenance:
+  status: documented
+  source_refs:
+  - manual
+sources:
+  manual:
+    title: C4002 SEN0691 specifications and pinout
+    kind: manual
+    url: https://wiki.dfrobot.com/sen0691/
+  protocol:
+    title: C4002 UART configuration
+    kind: manual
+    url: https://wiki.dfrobot.com/sen0691/docs/23478
+  gates:
+    title: C4002 range gate configuration
+    kind: manual
+    url: https://wiki.dfrobot.com/sen0691/docs/23398
+  library:
+    title: DFRobot C4002 manufacturer interface reference
+    kind: manual
+    url: https://github.com/DFRobot/DFRobot_C4002
+verification:
+  status: not_verified
+  records: {}
+  notes: Manufacturer documentation only; no bench verification or independent review.
+facts:
+  supply_voltage:
+    status: documented
+    value:
+      dimension: voltage
+      unit: V
+      rating_kind: operating
+      min: 3.6
+      max: 5.5
+    source_refs:
+    - manual
+  radar_frequency:
+    status: documented
+    value:
+      dimension: frequency
+      unit: GHz
+      rating_kind: operating
+      min: 24
+      max: 24.25
+    source_refs:
+    - manual
+  motion_detection_range:
+    status: documented
+    value:
+      dimension: length
+      unit: m
+      rating_kind: maximum
+      max: 11
+    source_refs:
+    - manual
+  static_detection_range:
+    status: conflicting
+    notes: Product wiki specifies 10 m; manufacturer library README specifies 11 m. No selected value.
+    claims:
+    - value:
+        dimension: length
+        unit: m
+        rating_kind: maximum
+        max: 10
+      source_refs:
+      - manual
+    - value:
+        dimension: length
+        unit: m
+        rating_kind: maximum
+        max: 11
+      source_refs:
+      - library
+  horizontal_fov:
+    status: documented
+    value:
+      dimension: angle
+      unit: deg
+      rating_kind: operating
+      value: 120
+    source_refs:
+    - manual
+  vertical_fov:
+    status: documented
+    value:
+      dimension: angle
+      unit: deg
+      rating_kind: operating
+      value: 120
+    source_refs:
+    - manual
+  light_detection_range:
+    status: documented
+    value: 0–50 lux
+    source_refs:
+    - manual
+  operating_temperature:
+    status: documented
+    value:
+      dimension: temperature
+      unit: degC
+      rating_kind: operating
+      min: -20
+      max: 85
+    source_refs:
+    - manual
+  board_width:
+    status: documented
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: operating
+      value: 22
+    source_refs:
+    - manual
+  board_length:
+    status: documented
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: operating
+      value: 26
+    source_refs:
+    - manual
+  gate_resolution_coarse:
+    status: documented
+    value:
+      dimension: length
+      unit: cm
+      rating_kind: resolution
+      value: 80
+    source_refs:
+    - gates
+  gate_resolution_fine:
+    status: documented
+    value:
+      dimension: length
+      unit: cm
+      rating_kind: resolution
+      value: 20
+    source_refs:
+    - gates
+  measurement_outputs:
+    status: documented
+    value: Motion, micromotion/static presence and configurable range-gate information.
+    source_refs:
+    - library
+  vital_sign_measurement:
+    status: unknown
+    notes: No calibrated respiration or heart-rate output documented.
+  uart_and_out_logic_levels:
+    status: unknown
+    notes: Verify logic thresholds before connecting; the supply voltage does not establish IO tolerance.
+pins:
+  VIN:
+    maps_to: VIN
+    direction: power_input
+    capabilities:
+    - power_input
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  GND:
+    maps_to: GND
+    direction: power_return
+    capabilities:
+    - ground_reference
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  RX:
+    maps_to: RX
+    direction: input
+    capabilities:
+    - uart_rx
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  TX:
+    maps_to: TX
+    direction: output
+    capabilities:
+    - uart_tx
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  OUT:
+    maps_to: OUT
+    direction: output
+    capabilities:
+    - digital_output
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+    notes: Configurable level output; thresholds not established.
+connectors:
+  HEADER:
+    type: module_header
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+    positions: 5
+interfaces:
+  uart:
+    type: uart
+    signals:
+      rx: RX
+      tx: TX
+    facts:
+      baud_rate:
+        status: documented
+        value:
+          dimension: data_rate
+          unit: bit/s
+          rating_kind: nominal
+          value: 115200
+        source_refs:
+        - protocol
+    provenance:
+      status: documented
+      source_refs:
+      - protocol
+  power:
+    type: power
+    signals:
+      supply: VIN
+      ground: GND
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  status:
+    type: gpio
+    signals:
+      out: OUT
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+module:
+  module_type: mmwave_presence_radar
+notes: Pin labels are documented; physical header ordering is not assigned without a verified coordinate
+  reference.
+constraints:
+  range_conflict:
+    kind: source_conflict
+    rule: Static detection range conflicts across manufacturer documentation; use revision-specific verification.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  vital_sign_use:
+    kind: warning
+    rule: Do not infer calibrated vital-sign data from stationary presence detection.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual

@@ -100,6 +100,102 @@
       ],
       "variant_selectors": [],
       "profile_selectors": []
+    },
+    {
+      "id": "dfrobot/c1001",
+      "kind": "module",
+      "definition_path": "hardware/sensors/dfrobot/c1001/definition.yml",
+      "legacy_aliases": [
+        "dfrobot_c1001",
+        "SEN0623",
+        "C1001"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "dfrobot/c4002",
+      "kind": "module",
+      "definition_path": "hardware/sensors/dfrobot/c4002/definition.yml",
+      "legacy_aliases": [
+        "dfrobot_c4002",
+        "SEN0691",
+        "C4002"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "adafruit/rfm95w-breakout",
+      "kind": "module",
+      "definition_path": "hardware/interfaces/adafruit/rfm95w_breakout/definition.yml",
+      "legacy_aliases": [
+        "adafruit_rfm95w_breakout",
+        "adafruit_3072"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "seeed/xiao-esp32s3",
+      "kind": "board",
+      "definition_path": "hardware/controllers/seeed/xiao_esp32s3/definition.yml",
+      "legacy_aliases": [
+        "seeed_xiao_esp32s3"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "seeed/xiao-nrf52840",
+      "kind": "board",
+      "definition_path": "hardware/controllers/seeed/xiao_nrf52840/definition.yml",
+      "legacy_aliases": [
+        "seeed_xiao_nrf52840"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "seeed/wio-sx1262-for-xiao",
+      "kind": "module",
+      "definition_path": "hardware/interfaces/seeed/wio_sx1262_for_xiao/definition.yml",
+      "legacy_aliases": [
+        "seeed_wio_sx1262_for_xiao",
+        "113010003"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "heltec/wifi-lora-32-v3",
+      "kind": "board",
+      "definition_path": "hardware/controllers/heltec/wifi_lora_32_v3/definition.yml",
+      "legacy_aliases": [
+        "heltec_wifi_lora_32_v3"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "lilygo/t3-s3-sx1262",
+      "kind": "board",
+      "definition_path": "hardware/controllers/lilygo/t3_s3_sx1262/definition.yml",
+      "legacy_aliases": [
+        "lilygo_t3_s3_sx1262"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "heltec/wireless-stick-lite-v3",
+      "kind": "board",
+      "definition_path": "hardware/controllers/heltec/wireless_stick_lite_v3/definition.yml",
+      "legacy_aliases": [
+        "heltec_wireless_stick_lite_v3"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
     }
   ]
 }

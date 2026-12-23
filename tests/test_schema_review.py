@@ -117,6 +117,7 @@ class SchemaReviewTests(unittest.TestCase):
         registry = json.loads((ROOT / 'schemas/identity-registry.json').read_text(encoding='utf-8'))
         self.assertEqual(list(validator('identity-registry.schema.json').iter_errors(registry)), [])
         expected = {'pololu/micro-metal-gearmotors', 'arduino/uno-q', 'arduino/uno-r3', 'arduino/ventuno-q', 'microchip/attiny-x5', 'ti/l293-family', 'generic/hc-sr04', 'holybro/pixhawk-6c'}
+        expected.update({'dfrobot/c4002', 'seeed/wio-sx1262-for-xiao', 'lilygo/t3-s3-sx1262', 'dfrobot/c1001', 'seeed/xiao-nrf52840', 'heltec/wifi-lora-32-v3', 'heltec/wireless-stick-lite-v3', 'seeed/xiao-esp32s3', 'adafruit/rfm95w-breakout'})
         self.assertEqual({entry['id'] for entry in registry['entries']}, expected)
         self.assertEqual(registry['status'], 'approved')
         review = runpy.run_path(str(ROOT / 'tests/schema_review_support.py'))
