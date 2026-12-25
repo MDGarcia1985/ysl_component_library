@@ -1,0 +1,295 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+
+schema_version: 1.0.0
+id: dfrobot/c4001-12m
+name: DFRobot Gravity C4001 24 GHz mmWave presence and ranging radar (12 m)
+category: sensors
+kind: module
+manufacturer:
+  status: known
+  name: DFRobot
+aliases:
+- dfrobot_c4001_12m
+- SEN0610
+- C4001-12m
+provenance:
+  status: documented
+  source_refs:
+  - manual
+  - product
+sources:
+  manual:
+    title: SEN0610 technical specifications and pinout
+    kind: manual
+    url: https://wiki.dfrobot.com/sen0610/
+  product:
+    title: SEN0610 product specifications
+    kind: other
+    url: https://www.dfrobot.com/product-2795.html
+  protocol:
+    title: SEN0610 communication reference
+    kind: manual
+    url: https://wiki.dfrobot.com/sen0610/docs/20949
+verification:
+  status: not_verified
+  records: {}
+  notes: Manufacturer documentation only. No bench verification.
+facts:
+  supply_voltage:
+    status: documented
+    value: 3.3 V or 5 V
+    source_refs:
+    - manual
+  radar_frequency:
+    status: documented
+    value:
+      dimension: frequency
+      unit: GHz
+      rating_kind: operating
+      value: 24
+    source_refs:
+    - manual
+  modulation:
+    status: documented
+    value: FMCW
+    source_refs:
+    - manual
+  operating_temperature:
+    status: documented
+    value:
+      dimension: temperature
+      unit: degC
+      rating_kind: operating
+      min: -40
+      max: 85
+    source_refs:
+    - manual
+  board_width:
+    status: documented
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: operating
+      value: 22
+    source_refs:
+    - manual
+  board_length:
+    status: documented
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: operating
+      value: 30
+    source_refs:
+    - manual
+  supply_option_3v3:
+    status: documented
+    value:
+      dimension: voltage
+      unit: V
+      rating_kind: nominal
+      value: 3.3
+    source_refs:
+    - manual
+  supply_option_5v:
+    status: documented
+    value:
+      dimension: voltage
+      unit: V
+      rating_kind: nominal
+      value: 5
+    source_refs:
+    - manual
+  presence_detection_range:
+    status: documented
+    value:
+      dimension: length
+      unit: m
+      rating_kind: maximum
+      max: 8
+    source_refs:
+    - product
+  motion_detection_range:
+    status: documented
+    value:
+      dimension: length
+      unit: m
+      rating_kind: maximum
+      max: 12
+    source_refs:
+    - product
+  distance_measurement_range:
+    status: documented
+    value:
+      dimension: length
+      unit: m
+      rating_kind: operating
+      min: 1.2
+      max: 12
+    source_refs:
+    - product
+  horizontal_fov:
+    status: documented
+    value:
+      dimension: angle
+      unit: deg
+      rating_kind: operating
+      value: 100
+    source_refs:
+    - manual
+  vertical_fov:
+    status: documented
+    value:
+      dimension: angle
+      unit: deg
+      rating_kind: operating
+      value: 80
+    source_refs:
+    - manual
+  uart_logic_thresholds:
+    status: unknown
+    notes: Supply options do not establish UART logic thresholds.
+  speed_measurement_range:
+    status: documented
+    value:
+      dimension: speed
+      unit: m/s
+      rating_kind: operating
+      min: 0.1
+      max: 10
+    source_refs:
+    - product
+pins:
+  VIN:
+    maps_to: +
+    direction: power_input
+    capabilities:
+    - power_input
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+    aliases:
+    - +
+  GND:
+    maps_to: '-'
+    direction: power_return
+    capabilities:
+    - ground_reference
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+    aliases:
+    - '-'
+  C_R:
+    maps_to: C/R
+    direction: bidirectional
+    capabilities:
+    - i2c_scl
+    - uart_rx
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+    notes: Clock in I2C mode, sensor input in UART mode.
+    aliases:
+    - C/R
+    - SCL
+    - RX
+  D_T:
+    maps_to: D/T
+    direction: bidirectional
+    capabilities:
+    - i2c_sda
+    - uart_tx
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+    notes: Data in I2C mode, sensor output in UART mode.
+    aliases:
+    - D/T
+    - SDA
+    - TX
+connectors:
+  HEADER:
+    type: gravity_ph2.0
+    positions: 4
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+      - product
+interfaces:
+  uart:
+    type: uart
+    signals:
+      rx: C_R
+      tx: D_T
+    facts:
+      baud_rate:
+        status: documented
+        value:
+          dimension: data_rate
+          unit: bit/s
+          rating_kind: nominal
+          value: 9600
+        source_refs:
+        - manual
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  power:
+    type: power
+    signals:
+      supply: VIN
+      ground: GND
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  i2c:
+    type: i2c
+    signals:
+      scl: C_R
+      sda: D_T
+    facts:
+      address_options:
+        status: documented
+        value: 0x2A or 0x2B
+        source_refs:
+        - manual
+        - protocol
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+module:
+  module_type: mmwave_presence_radar
+constraints:
+  supply:
+    kind: condition
+    rule: Use a documented supply option. Intermediate voltages are unspecified.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  shared_bus:
+    kind: exclusion
+    rule: Select I2C or UART. Both use the same two signal contacts.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+      - protocol

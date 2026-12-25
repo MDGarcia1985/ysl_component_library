@@ -1,5 +1,5 @@
-<!-- Generated from definition.yml; SHA-256: fa174d5e0e9ab2ca822142f031720a46ad30692066ad9ed2965f54b998e80305. Do not edit manually. -->
-# DFRobot C1001 60 GHz human detection radar
+<!-- Generated from definition.yml; SHA-256: 8eb4543ea5f88c636ceb3c9c12cb941e7fd0a21c94dda0dbd6d951a5072fdaf3. Do not edit manually. -->
+# DFRobot C1001 60 GHz mmWave human detection radar
 
 [Catalog](../../../../docs/catalog.md) · [Hardware YAML](definition.yml)
 
@@ -30,7 +30,7 @@ This reference preserves documented and uncited source statements. Schema valida
 | working_current | documented | dimension: current; unit: mA; rating kind: operating; max: 100 | [C1001 SEN0623 specifications and pinout](https://wiki.dfrobot.com/sen0623/) |
 | radar_frequency | documented | dimension: frequency; unit: GHz; rating kind: operating; min: 61; max: 61.5 | [C1001 SEN0623 specifications and pinout](https://wiki.dfrobot.com/sen0623/) |
 | transmit_power | derived | dimension: power; unit: mW; rating kind: unspecified; value: 3.981072 | [C1001 SEN0623 specifications and pinout](https://wiki.dfrobot.com/sen0623/) |
-| general_detection_range | documented | dimension: length; unit: m; rating kind: maximum; max: 11 | [C1001 SEN0623 specifications and pinout](https://wiki.dfrobot.com/sen0623/) |
+| general_detection_range | documented | dimension: length; unit: m; rating kind: maximum; max: 11 | [C1001 SEN0623 specifications and pinout](https://wiki.dfrobot.com/sen0623/); [SEN0623 product specifications](https://www.dfrobot.com/product-2861.html) |
 | fall_mode_horizontal_fov | documented | dimension: angle; unit: deg; rating kind: operating; value: 100 | [C1001 SEN0623 specifications and pinout](https://wiki.dfrobot.com/sen0623/) |
 | fall_mode_vertical_fov | documented | dimension: angle; unit: deg; rating kind: operating; value: 100 | [C1001 SEN0623 specifications and pinout](https://wiki.dfrobot.com/sen0623/) |
 | sleep_detection_range | documented | dimension: length; unit: m; rating kind: operating; min: 0.4; max: 2.5; conditions: Chest measurement in sleep mode | [C1001 SEN0623 specifications and pinout](https://wiki.dfrobot.com/sen0623/) |
@@ -58,7 +58,7 @@ This reference preserves documented and uncited source statements. Schema valida
 
 | Fact | Evidence state | Value / documented limits | Sources |
 | --- | --- | --- | --- |
-| baud_rate | documented | dimension: data_rate; unit: bit/s; rating kind: nominal; value: 115200 | [C1001 UART and sleep information](https://wiki.dfrobot.com/sen0623/docs/21572) |
+| baud_rate | documented | dimension: data_rate; unit: bit/s; rating kind: nominal; value: 115200 | [C1001 UART and sleep information](https://wiki.dfrobot.com/sen0623/docs/21572); [SEN0623 UART example](https://wiki.dfrobot.com/sen0623/docs/21573) |
 | framing | documented | 8N1 | [C1001 UART and sleep information](https://wiki.dfrobot.com/sen0623/docs/21572) |
 
 ## Connector summary
@@ -113,5 +113,7 @@ This reference preserves documented and uncited source statements. Schema valida
 - manual: [C1001 SEN0623 specifications and pinout](https://wiki.dfrobot.com/sen0623/)
 - protocol: [C1001 UART and sleep information](https://wiki.dfrobot.com/sen0623/docs/21572)
 - modes: [C1001 detection modes](https://wiki.dfrobot.com/sen0623/docs/21502)
+- product: [SEN0623 product specifications](https://www.dfrobot.com/product-2861.html)
+- example: [SEN0623 UART example](https://wiki.dfrobot.com/sen0623/docs/21573)
 
 Original source snapshots and the [migration field map](../../../../docs/evidence/migration-2026-11-19/field-map.json) preserve historical context. No unresolved source claim was silently corrected.

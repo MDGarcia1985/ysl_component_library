@@ -1,0 +1,335 @@
+# SPDX-FileCopyrightText: 2026 Michael Garcia and contributors
+# SPDX-License-Identifier: CC-BY-4.0
+
+schema_version: 1.0.0
+id: dfrobot/ld2410
+name: DFRobot SEN0557 LD2410 24 GHz mmWave human presence radar (6 m)
+category: sensors
+kind: module
+manufacturer:
+  status: known
+  name: DFRobot
+aliases:
+- dfrobot_ld2410
+- SEN0557
+- LD2410
+provenance:
+  status: documented
+  source_refs:
+  - manual
+  - product
+sources:
+  manual:
+    title: SEN0557 technical specifications and pinout
+    kind: manual
+    url: https://wiki.dfrobot.com/sen0557/
+  product:
+    title: SEN0557 product specifications
+    kind: other
+    url: https://www.dfrobot.com/product-2648.html
+  protocol:
+    title: SEN0557 communication reference
+    kind: manual
+    url: https://wiki.dfrobot.com/sen0557/docs/19746
+  guide:
+    title: LD2410 serial protocol and configuration guide
+    kind: manual
+    url: https://dfimg.dfrobot.com/nobody/wiki/3b1c7de28d8343b114c3ab6057f817e2.pdf
+verification:
+  status: not_verified
+  records: {}
+  notes: Manufacturer documentation only. No bench verification.
+facts:
+  supply_voltage:
+    status: documented
+    value:
+      dimension: voltage
+      unit: V
+      rating_kind: operating
+      min: 5
+      max: 12
+      nominal: 5
+    source_refs:
+    - manual
+  radar_frequency:
+    status: documented
+    value:
+      dimension: frequency
+      unit: GHz
+      rating_kind: operating
+      min: 24
+      max: 24.25
+    source_refs:
+    - manual
+  modulation:
+    status: documented
+    value: FMCW
+    source_refs:
+    - manual
+  operating_temperature:
+    status: documented
+    value:
+      dimension: temperature
+      unit: degC
+      rating_kind: operating
+      min: -40
+      max: 85
+    source_refs:
+    - manual
+  board_width:
+    status: documented
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: operating
+      value: 7
+    source_refs:
+    - manual
+  board_length:
+    status: documented
+    value:
+      dimension: length
+      unit: mm
+      rating_kind: operating
+      value: 35
+    source_refs:
+    - manual
+  average_current:
+    status: documented
+    value:
+      dimension: current
+      unit: mA
+      rating_kind: operating
+      value: 80
+      conditions: Average
+    source_refs:
+    - manual
+  general_detection_range:
+    status: documented
+    value:
+      dimension: length
+      unit: m
+      rating_kind: operating
+      min: 0.75
+      max: 6
+    source_refs:
+    - manual
+  blind_zone:
+    status: documented
+    value:
+      dimension: length
+      unit: m
+      rating_kind: operating
+      value: 0.3
+      conditions: Manufacturer measurement
+    source_refs:
+    - manual
+  detection_angle:
+    status: documented
+    value:
+      dimension: angle
+      unit: deg
+      rating_kind: operating
+      min: -60
+      max: 60
+    source_refs:
+    - manual
+  distance_resolution:
+    status: documented
+    value:
+      dimension: length
+      unit: m
+      rating_kind: resolution
+      value: 0.75
+    source_refs:
+    - manual
+  sweep_bandwidth:
+    status: documented
+    value:
+      dimension: frequency
+      unit: MHz
+      rating_kind: operating
+      value: 250
+    source_refs:
+    - manual
+  io_level:
+    status: documented
+    value:
+      dimension: voltage
+      unit: V
+      rating_kind: nominal
+      value: 3.3
+    source_refs:
+    - manual
+  gate_selection:
+    status: documented
+    value:
+      dimension: count
+      unit: count
+      rating_kind: operating
+      min: 1
+      max: 8
+      conditions: Independent maximum gate indices for moving and static targets.
+    source_refs:
+    - guide
+pins:
+  OUT:
+    maps_to: OUT
+    direction: output
+    capabilities:
+    - digital_output
+    facts:
+      wire_color:
+        status: documented
+        value: blue
+        source_refs:
+        - manual
+      presence_level:
+        status: documented
+        value:
+          dimension: voltage
+          unit: V
+          rating_kind: nominal
+          value: 3.3
+        source_refs:
+        - manual
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  TX:
+    maps_to: UART_Tx
+    direction: output
+    capabilities:
+    - uart_tx
+    facts:
+      wire_color:
+        status: documented
+        value: green
+        source_refs:
+        - manual
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+    aliases:
+    - UART_Tx
+  RX:
+    maps_to: UART_Rx
+    direction: input
+    capabilities:
+    - uart_rx
+    facts:
+      wire_color:
+        status: documented
+        value: yellow
+        source_refs:
+        - manual
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+    aliases:
+    - UART_Rx
+  GND:
+    maps_to: GND
+    direction: power_return
+    capabilities:
+    - ground_reference
+    facts:
+      wire_color:
+        status: documented
+        value: black
+        source_refs:
+        - manual
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  VCC:
+    maps_to: VCC
+    direction: power_input
+    capabilities:
+    - power_input
+    facts:
+      wire_color:
+        status: documented
+        value: red
+        source_refs:
+        - manual
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+connectors:
+  HEADER:
+    type: sh_1.27mm
+    positions: 5
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+interfaces:
+  uart:
+    type: uart
+    signals:
+      rx: RX
+      tx: TX
+    facts:
+      baud_rate:
+        status: documented
+        value:
+          dimension: data_rate
+          unit: bit/s
+          rating_kind: nominal
+          value: 57600
+        source_refs:
+        - manual
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  power:
+    type: power
+    signals:
+      supply: VCC
+      ground: GND
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+  status:
+    type: gpio
+    signals:
+      out: OUT
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+module:
+  module_type: mmwave_presence_radar
+constraints:
+  supply:
+    kind: warning
+    rule: The SEN0557 specifications list 5–12 V. The linked LD2410 guide calls for 5 V with supply capacity
+      above 200 mA. Use 5 V until the exact assembly is confirmed.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+      - product
+      - guide
+  pinout:
+    kind: source_conflict
+    rule: Use the SKU wire colors. The protocol PDF repeats TX for two contacts, so physical positions
+      are left unassigned.
+    facts: {}
+    provenance:
+      status: documented
+      source_refs:
+      - manual
+      - guide

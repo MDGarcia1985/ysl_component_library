@@ -22,9 +22,23 @@ DEFINITIONS = (
     'hardware/controllers/arduino/uno_q/definition.yml',
     'hardware/controllers/arduino/uno_r3/definition.yml',
     'hardware/controllers/arduino/ventuno_q/definition.yml',
+    'hardware/controllers/heltec/wifi_lora_32_v3/definition.yml',
+    'hardware/controllers/heltec/wireless_stick_lite_v3/definition.yml',
     'hardware/controllers/holybro/pixhawk_6c/definition.yml',
+    'hardware/controllers/lilygo/t3_s3_sx1262/definition.yml',
     'hardware/controllers/microchip/attiny_x5/definition.yml',
+    'hardware/controllers/seeed/xiao_esp32s3/definition.yml',
+    'hardware/controllers/seeed/xiao_nrf52840/definition.yml',
     'hardware/drivers/ti/l293_family/definition.yml',
+    'hardware/interfaces/adafruit/rfm95w_breakout/definition.yml',
+    'hardware/interfaces/seeed/wio_sx1262_for_xiao/definition.yml',
+    'hardware/sensors/dfrobot/c1001/definition.yml',
+    'hardware/sensors/dfrobot/c4001_12m/definition.yml',
+    'hardware/sensors/dfrobot/c4001_25m/definition.yml',
+    'hardware/sensors/dfrobot/c4002/definition.yml',
+    'hardware/sensors/dfrobot/ld2410/definition.yml',
+    'hardware/sensors/dfrobot/sen0306/definition.yml',
+    'hardware/sensors/dfrobot/sen0395/definition.yml',
     'hardware/sensors/generic/hc_sr04/definition.yml',
 )
 PAYLOAD = 'Board <script>alert(1)</script> | [click](javascript:alert(1))'
@@ -63,7 +77,7 @@ class PageContractTests(unittest.TestCase):
         cls.pages = renderer()['build_pages'](ROOT)
 
     def test_ac401_catalog_and_pages_match_the_fact_oracle(self):
-        """Purpose: Require the eight entries and the literal hardware facts.
+        """Purpose: Require all catalog entries and the literal hardware facts.
         Design: The oracle does not read renderer snapshots. Workflow: AC-401.
         Data Handoff: Assertion failure text lists every missed fact.
         """

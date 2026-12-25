@@ -29,7 +29,12 @@ CATALOG_IDS = [
     'arduino/uno-r3',
     'arduino/ventuno-q',
     'dfrobot/c1001',
+    'dfrobot/c4001-12m',
+    'dfrobot/c4001-25m',
     'dfrobot/c4002',
+    'dfrobot/ld2410',
+    'dfrobot/sen0306',
+    'dfrobot/sen0395',
     'generic/hc-sr04',
     'heltec/wifi-lora-32-v3',
     'heltec/wireless-stick-lite-v3',
@@ -196,7 +201,7 @@ class QueryContractTests(unittest.TestCase):
             ['microchip/attiny-x5', 'ti/l293-family'],
         )
         sensors = run_cli(['list', '--category', 'sensors'], ROOT)
-        self.assertEqual([item['id'] for item in parsed(sensors)[0]['result']['components']], ['dfrobot/c1001', 'dfrobot/c4002', 'generic/hc-sr04'])
+        self.assertEqual([item['id'] for item in parsed(sensors)[0]['result']['components']], ['dfrobot/c1001', 'dfrobot/c4001-12m', 'dfrobot/c4001-25m', 'dfrobot/c4002', 'dfrobot/ld2410', 'dfrobot/sen0306', 'dfrobot/sen0395', 'generic/hc-sr04'])
         arduino = run_cli(['list', '--manufacturer', 'Arduino'], ROOT)
         self.assertEqual([item['id'] for item in parsed(arduino)[0]['result']['components']], ['arduino/uno-q', 'arduino/ventuno-q'])
         unknown = run_cli(['search', '--manufacturer', 'unknown'], ROOT)
@@ -217,7 +222,7 @@ class QueryContractTests(unittest.TestCase):
         echo = run_cli(['search', '--interface-type', 'ultrasonic_time_of_flight'], ROOT)
         self.assertEqual([item['id'] for item in parsed(echo)[0]['result']['components']], ['generic/hc-sr04'])
         conflicts = run_cli(['search', '--fact-status', 'conflicting'], ROOT)
-        self.assertEqual([item['id'] for item in parsed(conflicts)[0]['result']['components']], ['arduino/uno-q', 'arduino/ventuno-q', 'dfrobot/c4002'])
+        self.assertEqual([item['id'] for item in parsed(conflicts)[0]['result']['components']], ['arduino/uno-q', 'arduino/ventuno-q', 'dfrobot/c4001-25m', 'dfrobot/c4002', 'dfrobot/sen0306', 'dfrobot/sen0395'])
         with tempfile.TemporaryDirectory() as temporary:
             other = Path(temporary)
             write_yaml(other, 'widget/definition.yml', MODULE)

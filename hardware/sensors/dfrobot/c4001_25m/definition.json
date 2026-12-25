@@ -1,0 +1,456 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dfrobot/c4001-25m",
+  "name": "DFRobot C4001 24 GHz mmWave presence and ranging radar (25 m)",
+  "category": "sensors",
+  "kind": "module",
+  "manufacturer": {
+    "status": "known",
+    "name": "DFRobot"
+  },
+  "aliases": [
+    "dfrobot_c4001_25m",
+    "SEN0609",
+    "C4001-25m"
+  ],
+  "provenance": {
+    "status": "documented",
+    "source_refs": [
+      "manual",
+      "product"
+    ]
+  },
+  "sources": {
+    "manual": {
+      "title": "SEN0609 technical specifications and pinout",
+      "kind": "manual",
+      "url": "https://wiki.dfrobot.com/sen0609/"
+    },
+    "product": {
+      "title": "SEN0609 product specifications",
+      "kind": "other",
+      "url": "https://www.dfrobot.com/product-2793.html"
+    },
+    "protocol": {
+      "title": "SEN0609 communication reference",
+      "kind": "manual",
+      "url": "https://wiki.dfrobot.com/sen0609/docs/20935"
+    },
+    "datasheet": {
+      "title": "SEN0609 C4001 25 m datasheet",
+      "kind": "datasheet",
+      "url": "https://dfimg.dfrobot.com/wiki/20522/SEN0609_gravity-c4001-24ghz-mmwave-human-presence-detection-sensor_datasheet_V1.pdf",
+      "revision": "V1"
+    }
+  },
+  "verification": {
+    "status": "not_verified",
+    "records": {},
+    "notes": "Manufacturer documentation only. No bench verification."
+  },
+  "facts": {
+    "supply_voltage": {
+      "status": "documented",
+      "value": "3.3 V or 5 V",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "radar_frequency": {
+      "status": "documented",
+      "value": {
+        "dimension": "frequency",
+        "unit": "GHz",
+        "rating_kind": "operating",
+        "value": 24
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "modulation": {
+      "status": "documented",
+      "value": "FMCW",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "operating_temperature": {
+      "status": "documented",
+      "value": {
+        "dimension": "temperature",
+        "unit": "degC",
+        "rating_kind": "operating",
+        "min": -40,
+        "max": 85
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "board_width": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "mm",
+        "rating_kind": "operating",
+        "value": 26
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "board_length": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "mm",
+        "rating_kind": "operating",
+        "value": 30
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "supply_option_3v3": {
+      "status": "documented",
+      "value": {
+        "dimension": "voltage",
+        "unit": "V",
+        "rating_kind": "nominal",
+        "value": 3.3
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "supply_option_5v": {
+      "status": "documented",
+      "value": {
+        "dimension": "voltage",
+        "unit": "V",
+        "rating_kind": "nominal",
+        "value": 5
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "presence_detection_range": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "m",
+        "rating_kind": "maximum",
+        "max": 16
+      },
+      "source_refs": [
+        "product"
+      ]
+    },
+    "motion_detection_range": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "m",
+        "rating_kind": "maximum",
+        "max": 25
+      },
+      "source_refs": [
+        "product"
+      ]
+    },
+    "distance_measurement_range": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "m",
+        "rating_kind": "operating",
+        "min": 1.2,
+        "max": 25
+      },
+      "source_refs": [
+        "product"
+      ]
+    },
+    "horizontal_fov": {
+      "status": "documented",
+      "value": {
+        "dimension": "angle",
+        "unit": "deg",
+        "rating_kind": "operating",
+        "value": 100
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "vertical_fov": {
+      "status": "documented",
+      "value": {
+        "dimension": "angle",
+        "unit": "deg",
+        "rating_kind": "operating",
+        "value": 40
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "uart_logic_thresholds": {
+      "status": "unknown",
+      "notes": "Supply options do not establish UART logic thresholds."
+    },
+    "speed_measurement_range": {
+      "status": "conflicting",
+      "notes": "Confirm the upper speed limit for the fitted revision.",
+      "claims": [
+        {
+          "value": {
+            "dimension": "speed",
+            "unit": "m/s",
+            "rating_kind": "operating",
+            "min": 0.1,
+            "max": 3
+          },
+          "source_refs": [
+            "datasheet"
+          ]
+        },
+        {
+          "value": {
+            "dimension": "speed",
+            "unit": "m/s",
+            "rating_kind": "operating",
+            "min": 0.1,
+            "max": 10
+          },
+          "source_refs": [
+            "product"
+          ]
+        }
+      ]
+    },
+    "i2c_exposure": {
+      "status": "conflicting",
+      "notes": "The SKU-specific pinout provides no SDA or SCL. No I2C wiring is assigned.",
+      "claims": [
+        {
+          "value": "Reference describes UART and I2C.",
+          "source_refs": [
+            "protocol"
+          ]
+        },
+        {
+          "value": "UART and digital I/O.",
+          "source_refs": [
+            "product"
+          ]
+        },
+        {
+          "value": "VIN, GND, RX, TX and OUT.",
+          "source_refs": [
+            "manual"
+          ]
+        }
+      ]
+    }
+  },
+  "pins": {
+    "VIN": {
+      "maps_to": "VIN",
+      "direction": "power_input",
+      "capabilities": [
+        "power_input"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "GND": {
+      "maps_to": "GND",
+      "direction": "power_return",
+      "capabilities": [
+        "ground_reference"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "RX": {
+      "maps_to": "RX",
+      "direction": "input",
+      "capabilities": [
+        "uart_rx"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "TX": {
+      "maps_to": "TX",
+      "direction": "output",
+      "capabilities": [
+        "uart_tx"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "OUT": {
+      "maps_to": "OUT",
+      "direction": "output",
+      "capabilities": [
+        "digital_output"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    }
+  },
+  "connectors": {
+    "HEADER": {
+      "type": "module_header",
+      "positions": 5,
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    }
+  },
+  "interfaces": {
+    "uart": {
+      "type": "uart",
+      "signals": {
+        "rx": "RX",
+        "tx": "TX"
+      },
+      "facts": {
+        "baud_rate": {
+          "status": "conflicting",
+          "notes": "The PDF disagrees internally. Try 9600 first and verify against the module configuration.",
+          "claims": [
+            {
+              "value": {
+                "dimension": "data_rate",
+                "unit": "bit/s",
+                "rating_kind": "nominal",
+                "value": 9600
+              },
+              "source_refs": [
+                "manual"
+              ]
+            },
+            {
+              "value": {
+                "dimension": "data_rate",
+                "unit": "bit/s",
+                "rating_kind": "nominal",
+                "value": 9600
+              },
+              "source_refs": [
+                "product"
+              ]
+            },
+            {
+              "value": "Pages 2 and 13 give 9600. Page 4 gives 115200.",
+              "source_refs": [
+                "datasheet"
+              ]
+            }
+          ]
+        },
+        "framing": {
+          "status": "documented",
+          "value": "8N1, no flow control",
+          "source_refs": [
+            "datasheet"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "power": {
+      "type": "power",
+      "signals": {
+        "supply": "VIN",
+        "ground": "GND"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "status": {
+      "type": "gpio",
+      "signals": {
+        "out": "OUT"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    }
+  },
+  "module": {
+    "module_type": "mmwave_presence_radar"
+  },
+  "constraints": {
+    "supply": {
+      "kind": "condition",
+      "rule": "Use a documented supply option. Intermediate voltages are unspecified.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "configuration": {
+      "kind": "condition",
+      "rule": "Stop sensing before parameter changes. Save the parameters and restart sensing to apply them.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "datasheet"
+        ]
+      }
+    }
+  }
+}
