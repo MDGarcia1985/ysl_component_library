@@ -196,6 +196,64 @@
       ],
       "variant_selectors": [],
       "profile_selectors": []
+    },
+    {
+      "id": "dfrobot/c4001-12m",
+      "kind": "module",
+      "definition_path": "hardware/sensors/dfrobot/c4001_12m/definition.yml",
+      "legacy_aliases": [
+        "dfrobot_c4001_12m",
+        "SEN0610",
+        "C4001-12m"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "dfrobot/c4001-25m",
+      "kind": "module",
+      "definition_path": "hardware/sensors/dfrobot/c4001_25m/definition.yml",
+      "legacy_aliases": [
+        "dfrobot_c4001_25m",
+        "SEN0609",
+        "C4001-25m"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "dfrobot/ld2410",
+      "kind": "module",
+      "definition_path": "hardware/sensors/dfrobot/ld2410/definition.yml",
+      "legacy_aliases": [
+        "dfrobot_ld2410",
+        "SEN0557",
+        "LD2410"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "dfrobot/sen0306",
+      "kind": "module",
+      "definition_path": "hardware/sensors/dfrobot/sen0306/definition.yml",
+      "legacy_aliases": [
+        "dfrobot_sen0306",
+        "SEN0306"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
+    },
+    {
+      "id": "dfrobot/sen0395",
+      "kind": "module",
+      "definition_path": "hardware/sensors/dfrobot/sen0395/definition.yml",
+      "legacy_aliases": [
+        "dfrobot_sen0395",
+        "SEN0395"
+      ],
+      "variant_selectors": [],
+      "profile_selectors": []
     }
   ]
 }

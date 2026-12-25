@@ -59,11 +59,31 @@
     },
     {
       "path": "hardware/sensors/dfrobot/c1001/definition.yml",
-      "sha256": "fa174d5e0e9ab2ca822142f031720a46ad30692066ad9ed2965f54b998e80305"
+      "sha256": "8eb4543ea5f88c636ceb3c9c12cb941e7fd0a21c94dda0dbd6d951a5072fdaf3"
+    },
+    {
+      "path": "hardware/sensors/dfrobot/c4001_12m/definition.yml",
+      "sha256": "78ce3486b13d93627a63a0e9e7687251ffa5f8cc07f2ba391f99aef1b17db42a"
+    },
+    {
+      "path": "hardware/sensors/dfrobot/c4001_25m/definition.yml",
+      "sha256": "3e247fbda13658bef3dbdd32ce4c2a69fed824aa9d853613c6e491ac7ad90138"
     },
     {
       "path": "hardware/sensors/dfrobot/c4002/definition.yml",
-      "sha256": "da88003698ee2853a7b4ccca46099f3d95a3910889632834126819a977e62ab1"
+      "sha256": "ee63c6b3e9bf049317e6df7a390ac525e85a8d3c72427748820180e44321f0fb"
+    },
+    {
+      "path": "hardware/sensors/dfrobot/ld2410/definition.yml",
+      "sha256": "5db95dba7ff30f5d26233fa880d0d08f8efe1d625f6cabd05925fe114144d292"
+    },
+    {
+      "path": "hardware/sensors/dfrobot/sen0306/definition.yml",
+      "sha256": "79e3e1f27176ab19b6778ce668988d158150b07c70295b2216a987d609fb9846"
+    },
+    {
+      "path": "hardware/sensors/dfrobot/sen0395/definition.yml",
+      "sha256": "9815185aedb3e2ec75942e47149f03f4d02fe4dc977618fc7068d71db8fe6098"
     },
     {
       "path": "hardware/sensors/generic/hc_sr04/definition.yml",

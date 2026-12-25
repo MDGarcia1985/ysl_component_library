@@ -3,7 +3,7 @@
 
 schema_version: 1.0.0
 id: dfrobot/c1001
-name: DFRobot C1001 60 GHz human detection radar
+name: DFRobot C1001 60 GHz mmWave human detection radar
 category: sensors
 kind: module
 manufacturer:
@@ -30,6 +30,14 @@ sources:
     title: C1001 detection modes
     kind: manual
     url: https://wiki.dfrobot.com/sen0623/docs/21502
+  product:
+    title: SEN0623 product specifications
+    kind: other
+    url: https://www.dfrobot.com/product-2861.html
+  example:
+    title: SEN0623 UART example
+    kind: manual
+    url: https://wiki.dfrobot.com/sen0623/docs/21573
 verification:
   status: not_verified
   records: {}
@@ -82,6 +90,7 @@ facts:
       max: 11
     source_refs:
     - manual
+    - product
   fall_mode_horizontal_fov:
     status: documented
     value:
@@ -283,6 +292,7 @@ interfaces:
           value: 115200
         source_refs:
         - protocol
+        - example
       framing:
         status: documented
         value: 8N1

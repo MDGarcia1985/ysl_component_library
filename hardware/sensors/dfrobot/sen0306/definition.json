@@ -1,0 +1,477 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dfrobot/sen0306",
+  "name": "DFRobot SEN0306 24 GHz mmWave distance and spectrum radar",
+  "category": "sensors",
+  "kind": "module",
+  "manufacturer": {
+    "status": "known",
+    "name": "DFRobot"
+  },
+  "aliases": [
+    "dfrobot_sen0306",
+    "SEN0306"
+  ],
+  "provenance": {
+    "status": "documented",
+    "source_refs": [
+      "manual",
+      "product"
+    ]
+  },
+  "sources": {
+    "manual": {
+      "title": "SEN0306 technical specifications and pinout",
+      "kind": "manual",
+      "url": "https://wiki.dfrobot.com/sen0306/"
+    },
+    "product": {
+      "title": "SEN0306 product specifications",
+      "kind": "other",
+      "url": "https://www.dfrobot.com/product-1882.html"
+    },
+    "protocol": {
+      "title": "SEN0306 communication reference",
+      "kind": "manual",
+      "url": "https://wiki.dfrobot.com/sen0306/docs/20390"
+    }
+  },
+  "verification": {
+    "status": "not_verified",
+    "records": {},
+    "notes": "Manufacturer documentation only. No bench verification."
+  },
+  "facts": {
+    "supply_voltage": {
+      "status": "documented",
+      "value": {
+        "dimension": "voltage",
+        "unit": "V",
+        "rating_kind": "operating",
+        "min": 4,
+        "max": 8
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "radar_frequency": {
+      "status": "documented",
+      "value": {
+        "dimension": "frequency",
+        "unit": "GHz",
+        "rating_kind": "operating",
+        "value": 24
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "modulation": {
+      "status": "documented",
+      "value": "FMCW",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "operating_temperature": {
+      "status": "documented",
+      "value": {
+        "dimension": "temperature",
+        "unit": "degC",
+        "rating_kind": "operating",
+        "min": 0,
+        "max": 70
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "board_width": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "mm",
+        "rating_kind": "operating",
+        "value": 34
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "board_length": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "mm",
+        "rating_kind": "operating",
+        "value": 44
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "board_height": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "mm",
+        "rating_kind": "operating",
+        "value": 5
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "input_current": {
+      "status": "documented",
+      "value": "Greater than 100 mA",
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "distance_measurement_range": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "m",
+        "rating_kind": "operating",
+        "min": 0.5,
+        "max": 20
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "range_resolution": {
+      "status": "documented",
+      "value": {
+        "dimension": "length",
+        "unit": "m",
+        "rating_kind": "resolution",
+        "value": 0.01
+      },
+      "source_refs": [
+        "product"
+      ]
+    },
+    "distance_accuracy": {
+      "status": "documented",
+      "value": "±0.1 m",
+      "source_refs": [
+        "product"
+      ]
+    },
+    "update_rate": {
+      "status": "documented",
+      "value": {
+        "dimension": "frequency",
+        "unit": "Hz",
+        "rating_kind": "operating",
+        "value": 10
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "horizontal_half_power_beamwidth": {
+      "status": "documented",
+      "value": {
+        "dimension": "angle",
+        "unit": "deg",
+        "rating_kind": "operating",
+        "value": 78,
+        "conditions": "-3 dB"
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "vertical_half_power_beamwidth": {
+      "status": "documented",
+      "value": {
+        "dimension": "angle",
+        "unit": "deg",
+        "rating_kind": "operating",
+        "value": 23,
+        "conditions": "-3 dB"
+      },
+      "source_refs": [
+        "manual"
+      ]
+    },
+    "storage_temperature": {
+      "status": "conflicting",
+      "notes": "Different storage upper limits.",
+      "claims": [
+        {
+          "value": {
+            "dimension": "temperature",
+            "unit": "degC",
+            "rating_kind": "operating",
+            "min": -40,
+            "max": 80
+          },
+          "source_refs": [
+            "manual"
+          ]
+        },
+        {
+          "value": {
+            "dimension": "temperature",
+            "unit": "degC",
+            "rating_kind": "operating",
+            "min": -40,
+            "max": 85
+          },
+          "source_refs": [
+            "product"
+          ]
+        }
+      ]
+    },
+    "transmit_power": {
+      "status": "documented",
+      "value": "6 dBm, maximum 10 dBm",
+      "source_refs": [
+        "manual"
+      ]
+    }
+  },
+  "pins": {
+    "VIN": {
+      "maps_to": "VIN",
+      "direction": "power_input",
+      "capabilities": [
+        "power_input"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      },
+      "location": {
+        "connector": "HEADER",
+        "position": 1
+      }
+    },
+    "GND": {
+      "maps_to": "GND",
+      "direction": "power_return",
+      "capabilities": [
+        "ground_reference"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      },
+      "location": {
+        "connector": "HEADER",
+        "position": 2
+      }
+    },
+    "AUX": {
+      "maps_to": "AUX",
+      "direction": "power_output",
+      "capabilities": [
+        "power_output"
+      ],
+      "facts": {
+        "voltage": {
+          "status": "documented",
+          "value": {
+            "dimension": "voltage",
+            "unit": "V",
+            "rating_kind": "nominal",
+            "value": 3.3
+          },
+          "source_refs": [
+            "manual"
+          ]
+        },
+        "current_limit": {
+          "status": "documented",
+          "value": {
+            "dimension": "current",
+            "unit": "mA",
+            "rating_kind": "maximum",
+            "max": 100
+          },
+          "source_refs": [
+            "manual"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      },
+      "location": {
+        "connector": "HEADER",
+        "position": 3
+      }
+    },
+    "TX": {
+      "maps_to": "TX",
+      "direction": "output",
+      "capabilities": [
+        "uart_tx"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      },
+      "location": {
+        "connector": "HEADER",
+        "position": 4
+      }
+    },
+    "RX": {
+      "maps_to": "RX",
+      "direction": "input",
+      "capabilities": [
+        "reserved"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      },
+      "notes": "Reserved UART input.",
+      "location": {
+        "connector": "HEADER",
+        "position": 5
+      }
+    },
+    "MODE": {
+      "maps_to": "MODE",
+      "direction": "input",
+      "capabilities": [
+        "mode_select"
+      ],
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      },
+      "location": {
+        "connector": "HEADER",
+        "position": 6
+      }
+    }
+  },
+  "connectors": {
+    "HEADER": {
+      "type": "module_header",
+      "positions": 6,
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    }
+  },
+  "interfaces": {
+    "uart": {
+      "type": "uart",
+      "signals": {
+        "tx": "TX"
+      },
+      "facts": {
+        "baud_rate": {
+          "status": "documented",
+          "value": {
+            "dimension": "data_rate",
+            "unit": "bit/s",
+            "rating_kind": "nominal",
+            "value": 57600
+          },
+          "source_refs": [
+            "manual"
+          ]
+        },
+        "framing": {
+          "status": "documented",
+          "value": "8N1",
+          "source_refs": [
+            "protocol"
+          ]
+        },
+        "logic_level": {
+          "status": "documented",
+          "value": "3.3 V TTL",
+          "source_refs": [
+            "product"
+          ]
+        },
+        "spectral_lines": {
+          "status": "documented",
+          "value": {
+            "dimension": "count",
+            "unit": "count",
+            "rating_kind": "nominal",
+            "value": 126,
+            "conditions": "MODE grounded"
+          },
+          "source_refs": [
+            "protocol"
+          ]
+        }
+      },
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    },
+    "power": {
+      "type": "power",
+      "signals": {
+        "supply": "VIN",
+        "ground": "GND",
+        "auxiliary": "AUX"
+      },
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual"
+        ]
+      }
+    }
+  },
+  "module": {
+    "module_type": "mmwave_distance_radar"
+  },
+  "constraints": {
+    "mode": {
+      "kind": "condition",
+      "rule": "Float pin 6 for distance alone or ground it to include spectral amplitudes. Pin 5 is reserved.",
+      "facts": {},
+      "provenance": {
+        "status": "documented",
+        "source_refs": [
+          "manual",
+          "protocol"
+        ]
+      }
+    }
+  }
+}

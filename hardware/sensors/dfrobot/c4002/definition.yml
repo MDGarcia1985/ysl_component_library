@@ -3,7 +3,7 @@
 
 schema_version: 1.0.0
 id: dfrobot/c4002
-name: DFRobot Fermion C4002 24 GHz presence radar
+name: DFRobot Fermion C4002 24 GHz mmWave presence radar
 category: sensors
 kind: module
 manufacturer:
@@ -34,6 +34,10 @@ sources:
     title: DFRobot C4002 manufacturer interface reference
     kind: manual
     url: https://github.com/DFRobot/DFRobot_C4002
+  product:
+    title: SEN0691 product specifications
+    kind: other
+    url: https://www.dfrobot.com/product-3081.html
 verification:
   status: not_verified
   records: {}
@@ -68,6 +72,7 @@ facts:
       max: 11
     source_refs:
     - manual
+    - product
   static_detection_range:
     status: conflicting
     notes: Product wiki specifies 10 m; manufacturer library README specifies 11 m. No selected value.
@@ -79,6 +84,7 @@ facts:
         max: 10
       source_refs:
       - manual
+      - product
     - value:
         dimension: length
         unit: m
@@ -166,6 +172,44 @@ facts:
   uart_and_out_logic_levels:
     status: unknown
     notes: Verify logic thresholds before connecting; the supply voltage does not establish IO tolerance.
+  gate_count_coarse:
+    status: documented
+    value:
+      dimension: count
+      unit: count
+      rating_kind: maximum
+      max: 15
+    source_refs:
+    - gates
+  gate_span_coarse:
+    status: documented
+    value:
+      dimension: length
+      unit: m
+      rating_kind: maximum
+      max: 11.6
+      conditions: Configuration span only. Detection range depends on the target.
+    source_refs:
+    - gates
+  gate_count_fine:
+    status: documented
+    value:
+      dimension: count
+      unit: count
+      rating_kind: maximum
+      max: 25
+    source_refs:
+    - gates
+  gate_span_fine:
+    status: documented
+    value:
+      dimension: length
+      unit: m
+      rating_kind: maximum
+      max: 4.9
+      conditions: Configuration span only. Detection range depends on the target.
+    source_refs:
+    - gates
 pins:
   VIN:
     maps_to: VIN
@@ -279,6 +323,8 @@ constraints:
       status: documented
       source_refs:
       - manual
+      - product
+      - library
   vital_sign_use:
     kind: warning
     rule: Do not infer calibrated vital-sign data from stationary presence detection.

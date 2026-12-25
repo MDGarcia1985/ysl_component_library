@@ -88,8 +88,15 @@ and in the guide.
 | Controllers | [Seeed Studio XIAO nRF52840](hardware/controllers/seeed/xiao_nrf52840/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/controllers/seeed/xiao_nrf52840/definition.json) |
 | Interfaces | [Adafruit RFM95W LoRa radio breakout (3072)](hardware/interfaces/adafruit/rfm95w_breakout/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/interfaces/adafruit/rfm95w_breakout/definition.json) |
 | Interfaces | [Seeed Studio Wio-SX1262 for XIAO (113010003)](hardware/interfaces/seeed/wio_sx1262_for_xiao/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/interfaces/seeed/wio_sx1262_for_xiao/definition.json) |
-| Sensors | [DFRobot C1001 60 GHz human detection radar](hardware/sensors/dfrobot/c1001/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/sensors/dfrobot/c1001/definition.json) |
-| Sensors | [DFRobot Fermion C4002 24 GHz presence radar](hardware/sensors/dfrobot/c4002/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/sensors/dfrobot/c4002/definition.json) |
+| Sensors | [DFRobot C1001 60 GHz mmWave human detection radar](hardware/sensors/dfrobot/c1001/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/sensors/dfrobot/c1001/definition.json) |
+| Sensors | [DFRobot Gravity C4001 24 GHz mmWave presence and ranging radar (12 m)](hardware/sensors/dfrobot/c4001_12m/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/sensors/dfrobot/c4001_12m/definition.json) |
+| Sensors | [DFRobot C4001 24 GHz mmWave presence and ranging radar (25 m)](hardware/sensors/dfrobot/c4001_25m/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/sensors/dfrobot/c4001_25m/definition.json) |
+| Sensors | [DFRobot Fermion C4002 24 GHz mmWave presence radar](hardware/sensors/dfrobot/c4002/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/sensors/dfrobot/c4002/definition.json) |
+| Sensors | [DFRobot SEN0557 LD2410 24 GHz mmWave human presence radar (6 m)](hardware/sensors/dfrobot/ld2410/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/sensors/dfrobot/ld2410/definition.json) |
+| Sensors | [DFRobot SEN0306 24 GHz mmWave distance and spectrum radar](hardware/sensors/dfrobot/sen0306/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/sensors/dfrobot/sen0306/definition.json) |
+| Sensors | [DFRobot SEN0395 24 GHz mmWave human presence radar (9 m)](hardware/sensors/dfrobot/sen0395/definition.yml) | Manufacturer-documented hardware facts, interfaces, constraints, and [JSON](hardware/sensors/dfrobot/sen0395/definition.json) |
+
+Compare [DFRobot mmWave modules by SKU, range and interface](docs/dfrobot-mmwave.md).
 
 Browse the generated [hardware catalog](docs/catalog.md) or open the README beside
 each definition. The VENTUNO Q definition is transcribed from the included

@@ -1,5 +1,5 @@
-<!-- Generated from definition.yml; SHA-256: da88003698ee2853a7b4ccca46099f3d95a3910889632834126819a977e62ab1. Do not edit manually. -->
-# DFRobot Fermion C4002 24 GHz presence radar
+<!-- Generated from definition.yml; SHA-256: ee63c6b3e9bf049317e6df7a390ac525e85a8d3c72427748820180e44321f0fb. Do not edit manually. -->
+# DFRobot Fermion C4002 24 GHz mmWave presence radar
 
 [Catalog](../../../../docs/catalog.md) · [Hardware YAML](definition.yml)
 
@@ -28,8 +28,8 @@ This reference preserves documented and uncited source statements. Schema valida
 | --- | --- | --- | --- |
 | supply_voltage | documented | dimension: voltage; unit: V; rating kind: operating; min: 3.6; max: 5.5 | [C4002 SEN0691 specifications and pinout](https://wiki.dfrobot.com/sen0691/) |
 | radar_frequency | documented | dimension: frequency; unit: GHz; rating kind: operating; min: 24; max: 24.25 | [C4002 SEN0691 specifications and pinout](https://wiki.dfrobot.com/sen0691/) |
-| motion_detection_range | documented | dimension: length; unit: m; rating kind: maximum; max: 11 | [C4002 SEN0691 specifications and pinout](https://wiki.dfrobot.com/sen0691/) |
-| static_detection_range | conflicting | Conflicting claims: dimension: length; unit: m; rating kind: maximum; max: 10; dimension: length; unit: m; rating kind: maximum; max: 11 | [DFRobot C4002 manufacturer interface reference](https://github.com/DFRobot/DFRobot_C4002); [C4002 SEN0691 specifications and pinout](https://wiki.dfrobot.com/sen0691/) |
+| motion_detection_range | documented | dimension: length; unit: m; rating kind: maximum; max: 11 | [C4002 SEN0691 specifications and pinout](https://wiki.dfrobot.com/sen0691/); [SEN0691 product specifications](https://www.dfrobot.com/product-3081.html) |
+| static_detection_range | conflicting | Conflicting claims: dimension: length; unit: m; rating kind: maximum; max: 10; dimension: length; unit: m; rating kind: maximum; max: 11 | [DFRobot C4002 manufacturer interface reference](https://github.com/DFRobot/DFRobot_C4002); [C4002 SEN0691 specifications and pinout](https://wiki.dfrobot.com/sen0691/); [SEN0691 product specifications](https://www.dfrobot.com/product-3081.html) |
 | horizontal_fov | documented | dimension: angle; unit: deg; rating kind: operating; value: 120 | [C4002 SEN0691 specifications and pinout](https://wiki.dfrobot.com/sen0691/) |
 | vertical_fov | documented | dimension: angle; unit: deg; rating kind: operating; value: 120 | [C4002 SEN0691 specifications and pinout](https://wiki.dfrobot.com/sen0691/) |
 | light_detection_range | documented | 0–50 lux | [C4002 SEN0691 specifications and pinout](https://wiki.dfrobot.com/sen0691/) |
@@ -41,6 +41,10 @@ This reference preserves documented and uncited source statements. Schema valida
 | measurement_outputs | documented | Motion, micromotion/static presence and configurable range-gate information. | [DFRobot C4002 manufacturer interface reference](https://github.com/DFRobot/DFRobot_C4002) |
 | vital_sign_measurement | unknown | No calibrated respiration or heart-rate output documented. | No source citation |
 | uart_and_out_logic_levels | unknown | Verify logic thresholds before connecting; the supply voltage does not establish IO tolerance. | No source citation |
+| gate_count_coarse | documented | dimension: count; unit: count; rating kind: maximum; max: 15 | [C4002 range gate configuration](https://wiki.dfrobot.com/sen0691/docs/23398) |
+| gate_span_coarse | documented | dimension: length; unit: m; rating kind: maximum; max: 11.6; conditions: Configuration span only. Detection range depends on the target. | [C4002 range gate configuration](https://wiki.dfrobot.com/sen0691/docs/23398) |
+| gate_count_fine | documented | dimension: count; unit: count; rating kind: maximum; max: 25 | [C4002 range gate configuration](https://wiki.dfrobot.com/sen0691/docs/23398) |
+| gate_span_fine | documented | dimension: length; unit: m; rating kind: maximum; max: 4.9; conditions: Configuration span only. Detection range depends on the target. | [C4002 range gate configuration](https://wiki.dfrobot.com/sen0691/docs/23398) |
 
 ## Power and electrical summary
 
@@ -98,5 +102,6 @@ This reference preserves documented and uncited source statements. Schema valida
 - protocol: [C4002 UART configuration](https://wiki.dfrobot.com/sen0691/docs/23478)
 - gates: [C4002 range gate configuration](https://wiki.dfrobot.com/sen0691/docs/23398)
 - library: [DFRobot C4002 manufacturer interface reference](https://github.com/DFRobot/DFRobot_C4002)
+- product: [SEN0691 product specifications](https://www.dfrobot.com/product-3081.html)
 
 Original source snapshots and the [migration field map](../../../../docs/evidence/migration-2026-11-19/field-map.json) preserve historical context. No unresolved source claim was silently corrected.

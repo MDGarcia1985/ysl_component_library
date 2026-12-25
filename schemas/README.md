@@ -2,7 +2,7 @@
 
 **Version** `1.0.0` · **Status** Approved · **Dialect** JSON Schema Draft 2020-12
 
-All seventeen [catalog entries](../docs/catalog.md) use the same schema version.
+All 22 [catalog entries](../docs/catalog.md) use the same schema version.
 Use `schema_version: 1.0.0` in YAML and `"schema_version": "1.0.0"` in JSON.
 The source CLI accepts this version only. To migrate a local copy of a previous
 definition, update its version, regenerate the catalog and validate it using the
@@ -23,7 +23,7 @@ remain available. The Python package has a separate release cycle.
 | [relations.schema.json](relations.schema.json) | Connections, resource conflicts, power domains, and constraints |
 | [provenance.schema.json](provenance.schema.json) | Source locators, provenance, and scoped verification records |
 | [identity-registry.schema.json](identity-registry.schema.json) | Identity registry contract |
-| [identity-registry.json](identity-registry.json) | Seventeen catalog IDs, current paths, legacy aliases, variant/profile selectors |
+| [identity-registry.json](identity-registry.json) | 22 catalog IDs, current paths, legacy aliases, variant/profile selectors |
 
 Each schema has a distinct URN. Register the six resources locally for offline
 validation. All YSL IDs and cross-schema references end in `:1.0.0` before
@@ -41,9 +41,13 @@ any fragment. The registry status and schema review annotations are `approved`.
 | `ti/l293-family` | ic_family | `l293_family` |
 | `pololu/micro-metal-gearmotors` | module | `pololu_micro_metal_gearmotors` |
 | `generic/hc-sr04` | module | `hc_sr04` |
-
 | `dfrobot/c1001` | module | `dfrobot_c1001` |
+| `dfrobot/c4001-12m` | module | `dfrobot_c4001_12m` |
+| `dfrobot/c4001-25m` | module | `dfrobot_c4001_25m` |
 | `dfrobot/c4002` | module | `dfrobot_c4002` |
+| `dfrobot/ld2410` | module | `dfrobot_ld2410` |
+| `dfrobot/sen0306` | module | `dfrobot_sen0306` |
+| `dfrobot/sen0395` | module | `dfrobot_sen0395` |
 | `adafruit/rfm95w-breakout` | module | `adafruit_rfm95w_breakout` |
 | `seeed/xiao-esp32s3` | board | `seeed_xiao_esp32s3` |
 | `seeed/xiao-nrf52840` | board | `seeed_xiao_nrf52840` |

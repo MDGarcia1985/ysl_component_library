@@ -2386,3 +2386,63 @@ TEST-2026-12-15-002
 #### Disposition
 
 Proposed source catalog additions for review; run full suite on a complete checkout before merge. No hardware verification or package publication.
+
+### TEST-2026-12-25-001 — DFRobot mmWave catalog and source CLI
+
+**Date:** 2026-12-25
+**Time:** 08:14 EST
+**Tester:** Codex
+**Level:** T0
+**Result:** PASS (source catalog)
+
+#### Scope
+
+Five new DFRobot module definitions and two existing entries, their JSON mirrors, registry, generated pages and CLI queries across the 22-entry catalog.
+
+#### Files Under Validation
+
+- hardware/sensors/dfrobot/
+- schemas/identity-registry.json
+- catalog-index.json and docs/catalog.md
+
+#### Objective
+
+Check SKU selection, wiring, measurement limits, source conflicts and deterministic generation.
+
+#### Preconditions
+
+Linux and Python with source dependencies. The source snapshot matches main at 01eb0078939d499f6d45e8ffb530fbef1cd0f161.
+
+#### Procedure
+
+- Run tools/refresh_catalog.py with --component for each of the seven DFRobot IDs and repeat with --check.
+- Run python -m ysl_components --catalog . validate with PYTHONPATH=src.
+- Run unittest discovery in tests for each test_*.py module, including test_dfrobot_mmwave.py.
+
+#### Expected Result
+
+Seven radar modules, two separate C4001 boards, no stale generated files and no schema diagnostics.
+
+#### Actual Result
+
+All 22 definitions validated with zero diagnostics. The generation check passed. Across ten test modules, 61 tests passed and one packaging test was skipped.
+
+#### Evidence
+
+All six radar tests passed, including family search, SKU-specific interfaces, reserved RX, measurement limits and YAML/JSON agreement.
+
+#### Failures / Observations
+
+Initial radar assertions assumed show returned complete interface and fact objects. Corrected the tests to query interface details and read the JSON mirrors. The existing packaging gate skips the installed-package build for the expanded catalog.
+
+#### Related DEVNOTES
+
+None.
+
+#### Related Tests
+
+TEST-2026-12-22-001
+
+#### Disposition
+
+Source catalog tested. No physical hardware tests or package publication.
